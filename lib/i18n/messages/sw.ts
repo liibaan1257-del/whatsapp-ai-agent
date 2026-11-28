@@ -350,6 +350,8 @@ export const sw: Messages = {
     outBadge: "Imekwisha",
     empty: "Hakuna bidhaa zinazofuatiliwa bado. Anza na bidhaa zako hapa chini.",
     notTracked: "Bado hazijafuatiliwa",
+    trackHint: "Andika kiasi ulicho nacho kando ya kila bidhaa (acha tupu kuruka), kisha hifadhi mara moja.",
+    saveAll: "Hifadhi zote",
     startTracking: "Fuatilia",
     addItem: "Ongeza bidhaa nyingine",
     itemName: "Jina la bidhaa",

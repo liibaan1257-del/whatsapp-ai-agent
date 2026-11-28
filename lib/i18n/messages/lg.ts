@@ -352,6 +352,8 @@ export const lg: Messages = {
     outBadge: "Kiweddewo",
     empty: "Tewali kintu kigobererwa. Tandika n'ebintu byo wansi.",
     notTracked: "Tebinnagobererwa",
+    trackHint: "Wandiika bimeka by'olina ku buli kintu (leka nga kikalu bw'otayagala), olwo tereka omulundi gumu.",
+    saveAll: "Tereka byonna",
     startTracking: "Goberera",
     addItem: "Gattako ekintu ekirala",
     itemName: "Erinnya ly'ekintu",

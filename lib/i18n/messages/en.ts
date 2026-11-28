@@ -348,6 +348,8 @@ export const en = {
     outBadge: "Finished",
     empty: "No items tracked yet. Start with your menu items below.",
     notTracked: "Not tracked yet",
+    trackHint: "Type how many you have next to each item (leave empty to skip), then save once.",
+    saveAll: "Save all",
     startTracking: "Track",
     addItem: "Add another item",
     itemName: "Item name",

@@ -349,6 +349,8 @@ export const de: Messages = {
     outBadge: "Ausverkauft",
     empty: "Noch keine Artikel im Lager. Beginne unten mit deinen Artikeln.",
     notTracked: "Noch nicht verfolgt",
+    trackHint: "Trage neben jedem Artikel die Menge ein (leer lassen zum Überspringen) und speichere einmal.",
+    saveAll: "Alle speichern",
     startTracking: "Verfolgen",
     addItem: "Weiteren Artikel hinzufügen",
     itemName: "Artikelname",

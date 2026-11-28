@@ -349,6 +349,8 @@ export const fr: Messages = {
     outBadge: "Épuisé",
     empty: "Aucun article suivi pour l'instant. Commencez par vos articles ci-dessous.",
     notTracked: "Pas encore suivis",
+    trackHint: "Indiquez la quantité à côté de chaque article (laissez vide pour ignorer), puis enregistrez une seule fois.",
+    saveAll: "Tout enregistrer",
     startTracking: "Suivre",
     addItem: "Ajouter un autre article",
     itemName: "Nom de l'article",

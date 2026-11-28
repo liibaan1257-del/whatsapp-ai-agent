@@ -51,3 +51,26 @@ export async function deleteStock(formData: FormData): Promise<void> {
   if (error) logger.error("stock_delete_failed", { code: error.code });
   refresh();
 }
+
+/** Start tracking several items at once: one form with an `item` and `quantity` per row; empty quantities are skipped. */
+export async function saveStockBulk(formData: FormData): Promise<void> {
+  const owner = await getOwner();
+  if (!owner || !(isPaid(owner.plan, owner.accessUntil) && hasInventory(owner.plan))) return;
+  const items = formData.getAll("item").map((v) => String(v).trim().slice(0, 120));
+  const qtys = formData.getAll("quantity").map((v) => String(v).trim());
+  const rows = items
+    .map((item, i) => ({ item, raw: qtys[i] ?? "" }))
+    .filter((r) => r.item && r.raw !== "")
+    .map((r) => ({ business_id: owner.businessId, item: r.item, quantity: toInt(r.raw, 0), low_at: 5 }))
+    .slice(0, 200);
+  if (!rows.length) return;
+  const supabase = await createClient();
+  const { data: existing } = await supabase.from("inventory").select("item");
+  const have = new Set((existing ?? []).map((r) => r.item.toLowerCase()));
+  const fresh = rows.filter((r) => !have.has(r.item.toLowerCase()));
+  if (fresh.length) {
+    const { error } = await supabase.from("inventory").insert(fresh);
+    if (error) logger.error("stock_bulk_insert_failed", { code: error.code });
+  }
+  refresh();
+}

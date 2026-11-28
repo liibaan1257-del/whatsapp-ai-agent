@@ -349,6 +349,8 @@ export const so: Messages = {
     outBadge: "Wuu dhammaaday",
     empty: "Weli alaab lama raacin. Ka bilow alaabta liiskaaga hoose.",
     notTracked: "Weli lama raacin",
+    trackHint: "Ku qor inta aad haysato alaab kasta agteeda (ka tag madhan haddii aadan rabin), kadib hal mar kaydi.",
+    saveAll: "Kaydi dhammaan",
     startTracking: "Raac",
     addItem: "Ku dar alaab kale",
     itemName: "Magaca alaabta",

@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { requireOwner } from "@/lib/auth/session";
 import { hasInventory, isPaid } from "@/lib/billing";
 import { getKnowledge } from "@/lib/dashboard/data";
-import { deleteStock, saveStock } from "@/lib/dashboard/stock-actions";
+import { deleteStock, saveStock, saveStockBulk } from "@/lib/dashboard/stock-actions";
 import { fmt, type Locale } from "@/lib/i18n/config";
 import { getMessages, type Messages } from "@/lib/i18n/dictionaries";
 import { localeFrom } from "@/lib/i18n/server";
@@ -152,29 +152,24 @@ async function Stock({ locale, m }: { locale: Locale; m: Messages }) {
       )}
 
       {untracked.length ? (
-        <div className="space-y-2">
+        <form action={saveStockBulk} className="space-y-2">
           <h2 className="text-sm font-semibold text-muted-foreground">{t.notTracked}</h2>
+          <p className="text-xs text-muted-foreground">{t.trackHint}</p>
           <Card>
             <CardContent className="divide-y p-0">
               {untracked.map((name) => (
-                <form key={name} action={saveStock} className="flex flex-wrap items-end justify-between gap-2 px-4 py-3">
+                <label key={name} className="flex items-center justify-between gap-2 px-4 py-2">
                   <input type="hidden" name="item" value={name} />
-                  <input type="hidden" name="mode" value="set" />
                   <span className="font-medium">{name}</span>
-                  <div className="flex items-end gap-2">
-                    <label className="grid gap-1 text-xs text-muted-foreground">
-                      {t.quantity}
-                      <Input name="quantity" type="number" inputMode="numeric" min={0} required placeholder="0" className="h-9 w-24" />
-                    </label>
-                    <Button type="submit" size="sm" variant="outline">
-                      {t.startTracking}
-                    </Button>
-                  </div>
-                </form>
+                  <Input name="quantity" type="number" inputMode="numeric" min={0} placeholder="—" aria-label={`${t.quantity}: ${name}`} className="h-9 w-24" />
+                </label>
               ))}
             </CardContent>
           </Card>
-        </div>
+          <Button type="submit" variant="brand" className="w-full sm:w-auto">
+            {t.saveAll}
+          </Button>
+        </form>
       ) : null}
 
       <Card>

@@ -350,6 +350,8 @@ export const zh: Messages = {
     outBadge: "售罄",
     empty: "还没有跟踪任何商品。从下面的商品开始。",
     notTracked: "尚未跟踪",
+    trackHint: "在每件商品旁填写数量（留空则跳过），然后一次保存。",
+    saveAll: "全部保存",
     startTracking: "跟踪",
     addItem: "添加其他商品",
     itemName: "商品名称",

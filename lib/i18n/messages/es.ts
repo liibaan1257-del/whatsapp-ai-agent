@@ -349,6 +349,8 @@ export const es: Messages = {
     outBadge: "Agotado",
     empty: "Aún no controlas ningún artículo. Empieza con tus artículos abajo.",
     notTracked: "Aún sin controlar",
+    trackHint: "Escribe cuántos tienes junto a cada artículo (déjalo vacío para omitir) y guarda una sola vez.",
+    saveAll: "Guardar todo",
     startTracking: "Controlar",
     addItem: "Añadir otro artículo",
     itemName: "Nombre del artículo",

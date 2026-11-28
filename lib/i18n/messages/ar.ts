@@ -349,6 +349,8 @@ export const ar: Messages = {
     outBadge: "نفد",
     empty: "لا توجد أصناف متتبعة بعد. ابدأ بأصنافك أدناه.",
     notTracked: "غير متتبعة بعد",
+    trackHint: "اكتب الكمية بجانب كل صنف (اتركه فارغًا للتخطي)، ثم احفظ مرة واحدة.",
+    saveAll: "حفظ الكل",
     startTracking: "تتبع",
     addItem: "إضافة صنف آخر",
     itemName: "اسم الصنف",
