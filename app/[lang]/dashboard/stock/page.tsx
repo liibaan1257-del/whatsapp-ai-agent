@@ -117,7 +117,8 @@ async function Stock({ locale, m }: { locale: Locale; m: Messages }) {
                   <p className="text-sm text-muted-foreground tabular-nums">{fmt(t.left, { n: num.format(r.quantity) })}</p>
                 </div>
                 <div className="flex flex-wrap items-end gap-2">
-                  <form action={saveStock} className="flex flex-wrap items-end gap-2">
+                  {/* Keyed by the counts so the inputs reset after a sale or save changes them. */}
+                  <form key={`${r.quantity}-${r.low_at}`} action={saveStock} className="flex flex-wrap items-end gap-2">
                     <input type="hidden" name="item" value={r.item} />
                     <label className="grid gap-1 text-xs text-muted-foreground">
                       {t.quantity}
