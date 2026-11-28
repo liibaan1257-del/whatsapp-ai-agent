@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CalendarCheck, Check, MessageCircle } from "lucide-react";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
-import { WhatsAppCta, WhatsAppFloat } from "@/components/marketing/whatsapp-cta";
+import { WhatsAppCta } from "@/components/marketing/whatsapp-cta";
 import { Button } from "@/components/ui/button";
 import { getMessages } from "@/lib/i18n/dictionaries";
 import { siteUrl } from "@/lib/site";
@@ -82,10 +82,10 @@ export function SomaliLanding({ slug }: { slug: SomaliPageSlug }) {
             <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{p.title}</h1>
             <p className="max-w-xl text-lg text-pretty text-muted-foreground">{p.intro}</p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <WhatsAppCta label={waLabel} text={waText} className="w-full py-4 text-lg sm:w-auto" />
-              <Button variant="outline" size="lg" asChild>
+              <Button variant="brand" size="lg" className="w-full py-6 text-lg sm:w-auto" asChild>
                 <Link href="/signup">{m.landing.ctaStart}</Link>
               </Button>
+              <WhatsAppCta label={waLabel} text={waText} className="w-full bg-[#25d366]/15 py-3 text-[#0b5d2f] shadow-none hover:bg-[#25d366]/25 sm:w-auto dark:text-[#5ee08f]" />
             </div>
             <p className="text-sm text-muted-foreground">{m.landing.noCard}</p>
           </div>
@@ -195,16 +195,15 @@ export function SomaliLanding({ slug }: { slug: SomaliPageSlug }) {
             <h2 className="text-3xl font-semibold tracking-tight">{en ? "Start today · 7-day money-back guarantee" : "Maanta bilow · dammaanad 7 maalmood"}</h2>
             <p className="mt-2 text-muted-foreground">{m.landing.finalBody}</p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <WhatsAppCta label={waLabel} text={waText} className="py-4 text-lg" />
-              <Button variant="outline" size="lg" asChild>
+              <Button variant="brand" size="lg" className="py-6 text-lg" asChild>
                 <Link href="/signup">{m.landing.ctaStart}</Link>
               </Button>
+              <WhatsAppCta label={waLabel} text={waText} className="bg-[#25d366]/15 py-3 text-[#0b5d2f] shadow-none hover:bg-[#25d366]/25 dark:text-[#5ee08f]" />
             </div>
           </div>
         </section>
       </main>
       <SiteFooter m={m} />
-      <WhatsAppFloat label={waLabel} text={waText} />
     </div>
   );
 }

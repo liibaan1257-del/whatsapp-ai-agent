@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SocialProof } from "@/components/marketing/social-proof";
-import { WhatsAppCta, WhatsAppFloat } from "@/components/marketing/whatsapp-cta";
+import { WhatsAppCta } from "@/components/marketing/whatsapp-cta";
 import { Button } from "@/components/ui/button";
 import { PRICES_USD } from "@/lib/billing";
 import { LOCALES } from "@/lib/i18n/config";
@@ -163,10 +163,10 @@ export default function SomaliChatbotPage() {
               sheegaa qiimahaaga, wuxuuna u qabtaa ballamaha, xataa marka aad seexato.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <WhatsAppCta label={WA_LABEL} text={WA_TEXT} className="w-full py-4 text-lg sm:w-auto" />
-              <Button variant="outline" size="lg" asChild>
+              <Button variant="brand" size="lg" className="w-full py-6 text-lg sm:w-auto" asChild>
                 <Link href="/signup">{m.landing.ctaStart}</Link>
               </Button>
+              <WhatsAppCta label={WA_LABEL} text={WA_TEXT} className="w-full bg-[#25d366]/15 py-3 text-[#0b5d2f] shadow-none hover:bg-[#25d366]/25 sm:w-auto dark:text-[#5ee08f]" />
             </div>
             <p className="text-sm text-muted-foreground">{m.landing.noCard}</p>
             <Suspense fallback={null}>
@@ -289,16 +289,15 @@ export default function SomaliChatbotPage() {
             <h2 className="text-3xl font-semibold tracking-tight">Maanta bilow · dammaanad 7 maalmood</h2>
             <p className="mt-2 text-muted-foreground">{m.landing.finalBody}</p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <WhatsAppCta label={WA_LABEL} text={WA_TEXT} className="py-4 text-lg" />
-              <Button variant="outline" size="lg" asChild>
+              <Button variant="brand" size="lg" className="py-6 text-lg" asChild>
                 <Link href="/signup">{m.landing.ctaStart}</Link>
               </Button>
+              <WhatsAppCta label={WA_LABEL} text={WA_TEXT} className="bg-[#25d366]/15 py-3 text-[#0b5d2f] shadow-none hover:bg-[#25d366]/25 dark:text-[#5ee08f]" />
             </div>
           </div>
         </section>
       </main>
       <SiteFooter m={m} />
-      <WhatsAppFloat label={WA_LABEL} text={WA_TEXT} />
     </div>
   );
 }
