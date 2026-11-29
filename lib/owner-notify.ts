@@ -77,3 +77,38 @@ export async function notifyOwnerOfOrder(
     logger.warn("owner_order_notify_failed", { error: String(error) });
   }
 }
+
+export type LowStockItem = { item: string; quantity: number; low_at: number };
+
+/**
+ * Tells the owner that items just ran low or out: by email, and on WhatsApp
+ * from the business's own number when one is connected (WhatsApp only delivers
+ * that while the owner has messaged the bot in the last 24 hours). Best effort.
+ */
+export async function notifyOwnerOfLowStock(businessId: string, items: LowStockItem[]): Promise<void> {
+  if (!items.length) return;
+  try {
+    const lines = items.map((i) => (i.quantity <= 0 ? `• ${i.item}: 0 (finished / dhammaaday)` : `• ${i.item}: ${i.quantity} left / ayaa haray`));
+    const text = [
+      "⚠️ Low stock / Stock-gu wuu yaraaday",
+      "",
+      ...lines,
+      "",
+      `Restock / Ku dar: ${siteUrl()}/dashboard/stock`,
+    ].join("\n");
+
+    const to = await ownerEmail(businessId);
+    if (to) {
+      await sendEmail({ to, subject: `Low stock / Stock yar: ${items.map((i) => i.item).join(", ")}`, text });
+    }
+
+    const db = createAdminClient();
+    const { data: biz } = await db.from("business_knowledge").select("whatsapp_phone_number_id, owner_whatsapp").eq("id", businessId).maybeSingle();
+    if (biz?.whatsapp_phone_number_id && biz?.owner_whatsapp) {
+      const { sendText } = await import("@/lib/whatsapp/meta");
+      await sendText(String(biz.whatsapp_phone_number_id), String(biz.owner_whatsapp), text);
+    }
+  } catch (error) {
+    logger.warn("owner_low_stock_notify_failed", { error: String(error) });
+  }
+}

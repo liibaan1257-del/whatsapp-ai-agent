@@ -40,6 +40,11 @@ export function hasInventory(plan: string): boolean {
   return plan === "starter" || plan === "pro";
 }
 
+/** Plans with sales reports and expenses (profit). */
+export function hasReports(plan: string): boolean {
+  return plan === "starter" || plan === "pro";
+}
+
 /** On a paid plan that hasn't run out (the free trial doesn't count). Paid-only features check this. */
 export function isPaid(plan: string, accessUntil: string | Date, now: Date = new Date()): boolean {
   return plan !== "trial" && isPlan(plan) && new Date(accessUntil).getTime() > now.getTime();

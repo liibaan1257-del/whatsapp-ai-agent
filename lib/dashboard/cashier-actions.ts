@@ -1,10 +1,12 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { after } from "next/server";
 import { getOwner } from "@/lib/auth/session";
 import { hasCashier, hasInventory, isPaid } from "@/lib/billing";
 import { getKnowledge } from "@/lib/dashboard/data";
 import { logger } from "@/lib/logger";
+import { notifyOwnerOfLowStock, type LowStockItem } from "@/lib/owner-notify";
 import { createClient } from "@/lib/supabase/server";
 
 export type SaleItemInput = { name: string; quantity: number; unitPrice: number | null };
@@ -99,11 +101,15 @@ export async function recordSale(input: RecordSaleInput): Promise<RecordSaleResu
 
   // Take the sold items out of stock (items without a stock row are ignored).
   if (hasInventory(owner.plan)) {
-    const { error: stockError } = await supabase.rpc("inventory_deduct", {
+    const { data: lowNow, error: stockError } = await supabase.rpc("inventory_deduct", {
       p_business: owner.businessId,
       p_items: lines.map((l) => ({ name: l.name, quantity: l.quantity })),
     });
     if (stockError) logger.error("stock_deduct_failed", { code: stockError.code });
+    else if (Array.isArray(lowNow) && lowNow.length) {
+      const businessId = owner.businessId;
+      after(() => notifyOwnerOfLowStock(businessId, lowNow as LowStockItem[]));
+    }
   }
 
   // A simple running receipt number: how many cashier sales this business has now

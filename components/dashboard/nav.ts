@@ -1,4 +1,4 @@
-import { BookOpen, Calculator, CalendarCheck, LayoutDashboard, MessagesSquare, NotebookPen, Package, Settings, ShieldCheck, ShoppingBag, Store } from "lucide-react";
+import { BarChart3, BookOpen, Calculator, CalendarCheck, LayoutDashboard, MessagesSquare, NotebookPen, Package, Settings, ShieldCheck, ShoppingBag, Store } from "lucide-react";
 
 export const NAV = [
   { href: "/dashboard", key: "overview", icon: LayoutDashboard, exact: true },
@@ -8,6 +8,7 @@ export const NAV = [
   { href: "/dashboard/orders", key: "orders", icon: ShoppingBag, exact: false },
   { href: "/dashboard/cashier", key: "cashier", icon: Calculator, exact: false },
   { href: "/dashboard/stock", key: "stock", icon: Package, exact: false },
+  { href: "/dashboard/reports", key: "reports", icon: BarChart3, exact: false },
   { href: "/dashboard/debts", key: "debts", icon: NotebookPen, exact: false },
   { href: "/dashboard/shop", key: "shop", icon: Store, exact: false },
   { href: "/dashboard/settings", key: "settings", icon: Settings, exact: false },

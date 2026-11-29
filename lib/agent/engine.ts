@@ -6,7 +6,7 @@ import { checkOrder } from "@/lib/ai/order";
 import { hasInventory, isActive, monthStart, replyLimit } from "@/lib/billing";
 import { parseKnowledge } from "@/lib/knowledge";
 import { logger } from "@/lib/logger";
-import { notifyOwnerOfBooking, notifyOwnerOfOrder } from "@/lib/owner-notify";
+import { notifyOwnerOfBooking, notifyOwnerOfLowStock, notifyOwnerOfOrder, type LowStockItem } from "@/lib/owner-notify";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
@@ -247,11 +247,12 @@ export async function handleCustomerMessage(msg: IncomingMessage): Promise<Engin
       } else {
         orderId = saved.id;
         if (tracksStock) {
-          const { error: stockError } = await db.rpc("inventory_deduct", {
+          const { data: lowNow, error: stockError } = await db.rpc("inventory_deduct", {
             p_business: msg.businessId,
             p_items: check.lines.map((l) => ({ name: l.name, quantity: l.quantity })),
           });
           if (stockError) logger.error("stock_deduct_failed", { code: stockError.code });
+          else if (Array.isArray(lowNow) && lowNow.length) after(() => notifyOwnerOfLowStock(msg.businessId, lowNow as LowStockItem[]));
         }
         if (msg.channel === "whatsapp") {
           const placed = { customerName: check.customerName, phone: msg.customerPhone, lines: check.lines, total: check.total, currency: check.currency, note: check.note };
