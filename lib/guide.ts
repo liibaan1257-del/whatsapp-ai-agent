@@ -45,7 +45,7 @@ const so: Guide = {
   faq: [
     { q: "Ma u baahanahay computer?", a: "Maya. ReplyBooker wuxuu ku shaqeeyaa taleefan kasta oo browser leh (Chrome, Safari). Computer wuu fududeeyaa, laakiin looma baahna." },
     { q: "Bot-ku ma ku hadlaa af-Soomaali iyo Luganda?", a: "Haa. Bot-ku wuxuu ugu jawaabaa macmiilka luqadda uu ku qoro: af-Soomaali, Luganda, Swahili, English iyo 10 luqadood." },
-    { q: "Cashirku ma shaqeeyaa internet la'aan?", a: "Haa, qorshaha Starter iyo Pro. Iibka waa la kaydiyaa, marka internet-ku soo noqdona si toos ah ayaa loo diraa." },
+    { q: "Cashirku ma shaqeeyaa internet la'aan?", a: "Haa, qorshaha Full. Iibka waa la kaydiyaa, marka internet-ku soo noqdona si toos ah ayaa loo diraa." },
     { q: "Sidee lacag u bixiyaa?", a: "MTN MoMo, Airtel Money, EVC Plus, Salaam Bank, Premier Bank ama Dahabshiil. Habaynta → Qorshaha ayaa ku jira lambarada." },
     { q: "Haddii aan dhib la kulmo, yaa i caawinaya?", a: "Nagala soo xiriir WhatsApp, waan kuu dejinaynaa bilaash." },
   ],
@@ -78,7 +78,7 @@ const so: Guide = {
       steps: [
         "Dashboard → Tijaabi chat-ka: u qor sidii macmiil (\"Imisa Burger?\"), kana daawo jawaabta.",
         "Haddii jawaabtu khaldan tahay, Xogta ganacsiga ka sax, ka dibna mar kale tijaabi.",
-        "Habaynta → WhatsApp: ku xir lambarkaaga WhatsApp (qorshaha Starter/Pro). Waan kugu caawinaynaa.",
+        "Habaynta → WhatsApp: ku xir lambarkaaga WhatsApp (qorshaha Full). Waan kugu caawinaynaa.",
         "Wada-hadallada oo dhan waxaad ka arkaysaa Guud ahaan → wada-hadallada dhowaan.",
       ],
       tip: "Bot-ku waligiis qiimo ma sameeyo. Wuxuu isticmaalaa oo kaliya qiimaha aad gelisay.",
@@ -122,7 +122,7 @@ const so: Guide = {
         "Riix \"Diiwaangeli iibka\": rasiid lambar leh ayaa soo baxaya, kana dooro Daabac ama U dir WhatsApp.",
         "Kor waxaa ka muuqda iibka maanta iyo tirada iibka.",
       ],
-      tip: "Starter/Pro: internet-ku haddii uu go'o, sii iibi. Marka uu soo noqdo, iibka ayaa si toos ah loo diraa.",
+      tip: "Full: internet-ku haddii uu go'o, sii iibi. Marka uu soo noqdo, iibka ayaa si toos ah loo diraa.",
       href: "/dashboard/cashier",
     },
     {
@@ -170,8 +170,7 @@ const so: Guide = {
       intro: "Dooro qorshaha ku habboon ganacsigaaga.",
       steps: [
         "Cashier $5/bishii: cashir online + rasiid.",
-        "Starter $20/bishii: bot WhatsApp + cashir online iyo offline + stock + wax walba.",
-        "Pro $49/bishii: ganacsiyo waaweyn, jawaabo badan.",
+        "Full $15/bishii ($150 sannadkii): bot WhatsApp + cashir online iyo offline + stock + warbixin + wax walba.",
         "Habaynta → Qorshaha: dir lacagta (MTN, Airtel, EVC, bangi), kadibna noo soo dir rasiidka WhatsApp.",
       ],
       tip: "Bil kasta, sannadkii waxaad helaysaa 2 bilood oo bilaash ah.",
@@ -193,7 +192,7 @@ const en: Guide = {
   faq: [
     { q: "Do I need a computer?", a: "No. ReplyBooker works on any phone with a browser (Chrome, Safari). A computer is handy but not required." },
     { q: "Does the bot speak Somali and Luganda?", a: "Yes. The bot replies in the customer's language: Somali, Luganda, Swahili, English and more — 10 languages." },
-    { q: "Does the cashier work without internet?", a: "Yes, on Starter and Pro. Sales are saved on the device and sent automatically when the internet is back." },
+    { q: "Does the cashier work without internet?", a: "Yes, on the Full plan. Sales are saved on the device and sent automatically when the internet is back." },
     { q: "How do I pay?", a: "MTN MoMo, Airtel Money, EVC Plus, Salaam Bank, Premier Bank or Dahabshiil. The numbers are in Settings → Plan." },
     { q: "Who helps me if I get stuck?", a: "Message us on WhatsApp — we'll set it up with you for free." },
   ],
@@ -226,7 +225,7 @@ const en: Guide = {
       steps: [
         "Dashboard → Chat tester: write like a customer (\"How much is a burger?\") and see the reply.",
         "If a reply is wrong, fix it in the Knowledge base and test again.",
-        "Settings → WhatsApp: connect your WhatsApp number (Starter/Pro). We'll help you.",
+        "Settings → WhatsApp: connect your WhatsApp number (Full). We'll help you.",
         "See every conversation on the Overview page.",
       ],
       tip: "The bot never invents prices. It only uses the prices you entered.",
@@ -270,7 +269,7 @@ const en: Guide = {
         "Tap \"Record sale\": a numbered receipt appears — Print it or Send on WhatsApp.",
         "Today's total and number of sales are shown at the top.",
       ],
-      tip: "Starter/Pro: keep selling when the internet drops. Sales sync automatically when it's back.",
+      tip: "Full: keep selling when the internet drops. Sales sync automatically when it's back.",
       href: "/dashboard/cashier",
     },
     {
@@ -318,8 +317,7 @@ const en: Guide = {
       intro: "Choose the plan that fits your business.",
       steps: [
         "Cashier $5/month: online cashier + receipts.",
-        "Starter $20/month: WhatsApp bot + online and offline cashier + stock + everything.",
-        "Pro $49/month: bigger businesses, more replies.",
+        "Full $15/month ($150/year): WhatsApp bot + online and offline cashier + stock + reports + everything.",
         "Settings → Plan: send the payment (MTN, Airtel, EVC, bank) and send us the receipt on WhatsApp.",
       ],
       tip: "Pay yearly and get 2 months free.",
@@ -341,7 +339,7 @@ const lg: Guide = {
   faq: [
     { q: "Nneetaaga kompyuta?", a: "Nedda. ReplyBooker ekola ku ssimu yonna erimu browser (Chrome, Safari). Kompyuta eyamba naye tekyetaagisa." },
     { q: "Bot eyogera Oluganda?", a: "Yee. Bot eddamu mu lulimi bakasitoma lwe bawandiise: Oluganda, Oluswayiri, Olungereza, Olusomali n'endala, ennimi 10." },
-    { q: "Cashier ekola nga tewali yintaneti?", a: "Yee, ku Starter ne Pro. Okutunda kuterekebwa ku ssimu, ne kusindikibwa yintaneti bw'edda." },
+    { q: "Cashier ekola nga tewali yintaneti?", a: "Yee, ku Full. Okutunda kuterekebwa ku ssimu, ne kusindikibwa yintaneti bw'edda." },
     { q: "Nsasula ntya?", a: "MTN MoMo, Airtel Money, EVC Plus oba bbanka. Ennamba ziri mu Settings → Plan." },
     { q: "Ani anaanyamba bwe nzibuwalirwa?", a: "Tuwandiikire ku WhatsApp, tujja kukuteekerawo bwereere." },
   ],
@@ -374,7 +372,7 @@ const lg: Guide = {
       steps: [
         "Dashboard → Chat tester: wandiika nga kasitoma (\"Burger meka?\") olabe eky'okuddamu.",
         "Bwe kiba kikyamu, kitereeze mu Knowledge base, olwo gezaako nate.",
-        "Settings → WhatsApp: yunga ennamba yo eya WhatsApp (Starter/Pro). Tujja kukuyamba.",
+        "Settings → WhatsApp: yunga ennamba yo eya WhatsApp (Full). Tujja kukuyamba.",
         "Laba emboozi zonna ku lupapula Overview.",
       ],
       tip: "Bot tekola miwendo gyayo. Ekozesa emiwendo gy'otaddeyo gyokka.",
@@ -416,7 +414,7 @@ const lg: Guide = {
         "Bw'oba oyagala, teekamu erinnya ne WhatsApp ya kasitoma.",
         "Nyiga \"Record sale\": lisiiti erina ennamba evaayo — Print oba sindika ku WhatsApp.",
       ],
-      tip: "Starter/Pro: weeyongere okutunda yintaneti bw'evaawo. Okutunda kusindikibwa yo bw'edda.",
+      tip: "Full: weeyongere okutunda yintaneti bw'evaawo. Okutunda kusindikibwa yo bw'edda.",
       href: "/dashboard/cashier",
     },
     {
@@ -463,8 +461,7 @@ const lg: Guide = {
       intro: "Londa enteekateeka egwanira bizinensi yo.",
       steps: [
         "Cashier $5/omwezi: cashier ku yintaneti + lisiiti.",
-        "Starter $20/omwezi: bot ya WhatsApp + cashier ku yintaneti ne awatali + sitooka + byonna.",
-        "Pro $49/omwezi: bizinensi ennene.",
+        "Full $15/omwezi ($150/omwaka): bot ya WhatsApp + cashier + sitooka + lipoota + byonna.",
         "Settings → Plan: sasula (MTN, Airtel), otuweereze lisiiti ku WhatsApp.",
       ],
       href: "/dashboard/settings#plan",

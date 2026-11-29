@@ -16,7 +16,7 @@ import { SiteFooter } from "@/components/marketing/site-footer";
 import { NewsletterForm } from "@/components/marketing/newsletter-form";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { Button } from "@/components/ui/button";
-import { contactWhatsappLink, PLAN_NAMES, PLANS, PRICES_USD, YEARLY_PRICES_USD } from "@/lib/billing";
+import { contactWhatsappLink, PLANS, PRICES_USD, PUBLIC_PLANS, YEARLY_PRICES_USD } from "@/lib/billing";
 import { PAYMENT_ACCOUNTS } from "@/lib/contact";
 import { PayButton } from "@/components/marketing/pay-button";
 import { fmt } from "@/lib/i18n/config";
@@ -56,7 +56,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         inLanguage: locale,
-        offers: PLAN_NAMES.map((plan) => ({ "@type": "Offer", name: m.billing.plans[plan], price: PRICES_USD[plan], priceCurrency: "USD" })),
+        offers: PUBLIC_PLANS.map((plan) => ({ "@type": "Offer", name: m.billing.plans[plan], price: PRICES_USD[plan], priceCurrency: "USD" })),
       },
     ],
   };
@@ -171,8 +171,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <p className="mt-2 text-muted-foreground">{t.pricingSubtitle}</p>
               <p className="mt-1 text-sm font-medium text-brand">{t.guarantee}</p>
             </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PLAN_NAMES.filter((plan) => plan !== "trial").map((plan) => {
+            <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+              {PUBLIC_PLANS.map((plan) => {
                 const popular = plan === "starter";
                 return (
                   <div key={plan} className={cn("flex flex-col rounded-xl border bg-card p-6", popular && "border-brand ring-1 ring-brand")}>

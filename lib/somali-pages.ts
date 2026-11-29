@@ -32,7 +32,7 @@ export type SomaliPage = {
 
 /** Shared setup steps (also the HowTo structured data). */
 export const SOMALI_STEPS: { title: string; text: string }[] = [
-  { title: "Isdiiwaangeli oo dooro qorshe", text: "Gal replybooker.com oo samee akoon, kadib dooro qorshe (Buug $5 ama Starter $20) oo ku bixi EVC / Mobile Money. Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa." },
+  { title: "Isdiiwaangeli oo dooro qorshe", text: "Gal replybooker.com oo samee akoon, kadib dooro qorshe (Cashir $5 ama Full $15) oo ku bixi EVC / Mobile Money. Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa." },
   {
     title: "Ku qor ganacsigaaga",
     text: "\"Xogta ganacsiga\" → \"Dejin degdeg ah\": dhowr jumladood ku qor waxa aad iibiso, qiimaha, saacadaha iyo goobta. AI-ga ayaa buuxinaya adeegyada iyo su'aalaha.",
@@ -43,7 +43,7 @@ export const SOMALI_STEPS: { title: string; text: string }[] = [
 
 const PRICE_FAQ: Faq = {
   q: "Immisa ayay ku kacaysaa?",
-  a: `Buug (Buugga Deynta) waa $${PRICES_USD.book} bishii, Starter waa $${PRICES_USD.starter} bishii (500 jawaabood AI), Pro-na waa $${PRICES_USD.pro} bishii (2,000 jawaabood AI). Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada oo dhan ayaa laguu celinayaa. Ku xidhidda WhatsApp-ku waxay bilaabantaa marka aad bixiso bisha 1aad.`,
+  a: `Cashir (cashir + buugga deynta) waa $${PRICES_USD.cashier} bishii, Full (wax walba, bot AI-na ku jiro) waa $${PRICES_USD.starter} bishii ama $${YEARLY_PRICES_USD.starter} sannadkii (500 jawaabood AI). Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada oo dhan ayaa laguu celinayaa. Ku xidhidda WhatsApp-ku waxay bilaabantaa marka aad bixiso bisha 1aad.`,
 };
 
 const NUMBER_FAQ: Faq = {
@@ -354,7 +354,7 @@ export const SOMALI_PAGES = {
       },
       {
         q: "Immisa ayay ku kacaysaa?",
-        a: `Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa. Qorshaha Buug (Buugga Deynta oo keliya) waa $${PRICES_USD.book} bishii ama $${YEARLY_PRICES_USD.book} sannadkii. Haddii aad bot-ka AI-na rabto, Starter waa $${PRICES_USD.starter} bishii, Buugga Deyntana wuu ku jiraa.`,
+        a: `Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa. Qorshaha Cashir (cashir + Buugga Deynta) waa $${PRICES_USD.cashier} bishii ama $${YEARLY_PRICES_USD.cashier} sannadkii. Haddii aad bot-ka AI-na rabto, Full waa $${PRICES_USD.starter} bishii, Buugga Deyntana wuu ku jiraa.`,
       },
     ],
   },
@@ -411,7 +411,7 @@ export const SOMALI_PAGES = {
       },
       {
         q: "How much does it cost?",
-        a: `7-day money-back guarantee. The Debt book plan is $${PRICES_USD.book}/month or $${YEARLY_PRICES_USD.book}/year. If you also want the AI bot, Starter is $${PRICES_USD.starter}/month and includes the debt book.`,
+        a: `7-day money-back guarantee. The Cashier plan (cashier + debt book) is $${PRICES_USD.cashier}/month or $${YEARLY_PRICES_USD.cashier}/year. If you also want the AI bot, Full is $${PRICES_USD.starter}/month and includes the debt book.`,
       },
     ],
   },

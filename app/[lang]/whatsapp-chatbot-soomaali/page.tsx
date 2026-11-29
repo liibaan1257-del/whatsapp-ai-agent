@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/marketing/site-header";
 import { SocialProof } from "@/components/marketing/social-proof";
 import { WhatsAppCta, WhatsAppFloat } from "@/components/marketing/whatsapp-cta";
 import { Button } from "@/components/ui/button";
-import { PRICES_USD } from "@/lib/billing";
+import { PRICES_USD, YEARLY_PRICES_USD } from "@/lib/billing";
 import { LOCALES } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/dictionaries";
 import { siteUrl } from "@/lib/site";
@@ -89,7 +89,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Immisa ayay ku kacaysaa?",
-    a: `Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa. Starter waa $${PRICES_USD.starter} bishii (500 jawaabood AI), Pro-na waa $${PRICES_USD.pro} bishii (2,000 jawaabood AI). Ku xidhidda WhatsApp-ku waxay bilaabantaa marka aad bixiso bisha 1aad.`,
+    a: `Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa. Full (wax walba) waa $${PRICES_USD.starter} bishii ama $${YEARLY_PRICES_USD.starter} sannadkii (500 jawaabood AI), Cashir-kuna waa $${PRICES_USD.cashier} bishii. Ku xidhidda WhatsApp-ku waxay bilaabantaa marka aad bixiso bisha 1aad.`,
   },
   {
     q: "Ma joojin karaa AI-ga haddii aan rabo inaan anigu jawaabo?",
