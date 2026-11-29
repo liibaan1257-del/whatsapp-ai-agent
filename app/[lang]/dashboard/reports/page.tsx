@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/dashboard/
 
 const PERIODS = { today: 1, "7": 7, "30": 30 } as const;
 type Period = keyof typeof PERIODS;
+/** Display order (JS puts numeric-like object keys first, so Object.keys would give 7, 30, today). */
+const PERIOD_ORDER: Period[] = ["today", "7", "30"];
 
 type OrderRow = { total: number | null; source: string | null; created_at: string; items: { name?: string; quantity?: number; lineTotal?: number | null }[] | null };
 type ExpenseRow = { id: string; amount: number; category: ExpenseCategory; note: string; spent_on: string };
@@ -143,7 +145,7 @@ async function Reports({ locale, m, period }: { locale: Locale; m: Messages; per
       <PageHeader title={t.title} description={t.subtitle} />
 
       <nav className="inline-flex rounded-lg border bg-card p-1" aria-label={t.period}>
-        {(Object.keys(PERIODS) as Period[]).map((p) => (
+        {PERIOD_ORDER.map((p) => (
           <Link
             key={p}
             href={`/dashboard/reports?p=${p}`}
