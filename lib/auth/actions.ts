@@ -79,7 +79,7 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   const businessName = String(formData.get("businessName") ?? "").replace(/\s+/g, " ").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
-  // Optional and never blocks signup: a number we can't read is simply not saved.
+  // Required: the operator follows up on WhatsApp to help new owners set up.
   const whatsappTyped = String(formData.get("whatsapp") ?? "").replace(/[^+\d\s().-]/g, "").trim().slice(0, 40);
   // Only a name the runtime knows is passed on; the database checks it again.
   const tz = String(formData.get("timezone") ?? "").trim();
@@ -88,9 +88,11 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   const fieldErrors: AuthState["fieldErrors"] = { email: checkEmail(email, m) };
   if (fullName.length > 100) fieldErrors.fullName = e.nameTooLong;
   if (businessName.length > 100) fieldErrors.businessName = e.nameTooLong;
+  const whatsappOk = Boolean(normalizeWhatsapp(whatsappTyped, ((await headers()).get("x-vercel-ip-country") ?? "").toUpperCase()));
+  if (!whatsappOk) fieldErrors.whatsapp = e.whatsappInvalid;
   if (password.length < MIN_PASSWORD) fieldErrors.password = fmt(e.passwordShort, { min: MIN_PASSWORD });
   else if (password.length > 72) fieldErrors.password = e.passwordLong;
-  if (fieldErrors.email || fieldErrors.password || fieldErrors.fullName || fieldErrors.businessName) return { fieldErrors };
+  if (fieldErrors.email || fieldErrors.password || fieldErrors.fullName || fieldErrors.businessName || fieldErrors.whatsapp) return { fieldErrors };
   if (!isSupabaseConfigured()) return { error: e.signUpNotConfigured };
 
   const visitor = await visitorKey();

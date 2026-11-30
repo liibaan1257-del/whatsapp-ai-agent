@@ -219,7 +219,7 @@ export const zh: Messages = {
     createAccount: "创建账户",
     creatingAccount: "正在创建账户…",
     yourName: "您的姓名",
-    whatsapp: "WhatsApp 号码（选填）",
+    whatsapp: "WhatsApp 号码",
     whatsappHint: "方便我们协助您完成设置。请包含国家代码，例如 +86 138 0013 8000。",
     addWhatsappOptional: "添加 WhatsApp 号码（可选）",
     email: "电子邮箱",

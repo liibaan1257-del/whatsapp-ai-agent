@@ -217,7 +217,7 @@ export const en = {
     createAccount: "Create account",
     creatingAccount: "Creating account…",
     yourName: "Your name",
-    whatsapp: "WhatsApp number (optional)",
+    whatsapp: "WhatsApp number",
     whatsappHint: "So we can help you set up. Include the country code, e.g. +252 61 234 5678.",
     addWhatsappOptional: "Add a WhatsApp number (optional)",
     email: "Email",

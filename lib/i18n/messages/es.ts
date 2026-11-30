@@ -218,7 +218,7 @@ export const es: Messages = {
     createAccount: "Crear cuenta",
     creatingAccount: "Creando cuenta…",
     yourName: "Tu nombre",
-    whatsapp: "Número de WhatsApp (opcional)",
+    whatsapp: "Número de WhatsApp",
     whatsappHint: "Para ayudarte con la configuración. Incluye el código de país, p. ej. +34 612 345 678.",
     addWhatsappOptional: "Añadir un número de WhatsApp (opcional)",
     email: "Correo electrónico",

@@ -219,7 +219,7 @@ export const sw: Messages = {
     createAccount: "Fungua akaunti",
     creatingAccount: "Inafungua akaunti…",
     yourName: "Jina lako",
-    whatsapp: "Namba ya WhatsApp (si lazima)",
+    whatsapp: "Namba ya WhatsApp",
     whatsappHint: "Ili tukusaidie kuweka mipangilio. Weka msimbo wa nchi, mfano +254 712 345 678.",
     addWhatsappOptional: "Ongeza namba ya WhatsApp (hiari)",
     email: "Barua pepe",

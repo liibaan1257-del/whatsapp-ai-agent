@@ -218,7 +218,7 @@ export const ar: Messages = {
     createAccount: "إنشاء الحساب",
     creatingAccount: "جارٍ إنشاء الحساب…",
     yourName: "اسمك",
-    whatsapp: "رقم واتساب (اختياري)",
+    whatsapp: "رقم واتساب",
     whatsappHint: "لنساعدك في الإعداد. أضف رمز الدولة، مثل +252 61 234 5678.",
     addWhatsappOptional: "أضف رقم واتساب (اختياري)",
     email: "البريد الإلكتروني",

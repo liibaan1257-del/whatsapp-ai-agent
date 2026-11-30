@@ -221,7 +221,7 @@ export const lg: Messages = {
     createAccount: "Kola akawunti",
     creatingAccount: "Kola akawunti…",
     yourName: "Erinnya lyo",
-    whatsapp: "Ennamba ya WhatsApp (teri ya buyinza)",
+    whatsapp: "Ennamba ya WhatsApp",
     whatsappHint: "Tusobole okukuyamba okuteekateeka. Yongeramu koodi ya ensi, okugeza +256 788 653 618.",
     addWhatsappOptional: "Yongeramu ennamba ya WhatsApp (teri ya buyinza)",
     email: "Email",

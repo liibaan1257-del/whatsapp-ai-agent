@@ -22,7 +22,6 @@ export function SignupForm() {
   const [state, action, pending] = useActionState<AuthState, FormData>(signup, {});
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [showWhatsapp, setShowWhatsapp] = useState(false);
 
   if (state.notice) {
     return (
@@ -33,9 +32,8 @@ export function SignupForm() {
   }
 
   return (
-    // Only email + password are required to create the account; the business
-    // name and other details are collected later in the dashboard. Keeping the
-    // form this short is deliberate: cold visitors from ads abandon long forms.
+    // Email, password and a WhatsApp number are required (the number lets the
+    // operator help new owners set up); the business details come later.
     <form action={(fd) => action(withTimeZone(fd))} className="space-y-4" noValidate>
       <Field
         id="email"
@@ -56,32 +54,23 @@ export function SignupForm() {
         minLength={8}
         error={state.fieldErrors?.password}
       />
-      {showWhatsapp ? (
-        <div className="space-y-1">
-          <Field
-            id="whatsapp"
-            label={m.auth.whatsapp}
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            dir="ltr"
-            placeholder="+252 61 234 5678"
-            maxLength={40}
-            value={whatsapp}
-            onChange={(e) => setWhatsapp(e.target.value)}
-            error={state.fieldErrors?.whatsapp}
-          />
-          {!state.fieldErrors?.whatsapp && <p className="text-xs text-muted-foreground">{m.auth.whatsappHint}</p>}
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setShowWhatsapp(true)}
-          className="text-sm font-medium text-brand underline-offset-4 hover:underline"
-        >
-          {m.auth.addWhatsappOptional}
-        </button>
-      )}
+      <div className="space-y-1">
+        <Field
+          id="whatsapp"
+          label={m.auth.whatsapp}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          dir="ltr"
+          placeholder="+252 61 234 5678"
+          maxLength={40}
+          required
+          value={whatsapp}
+          onChange={(e) => setWhatsapp(e.target.value)}
+          error={state.fieldErrors?.whatsapp}
+        />
+        {!state.fieldErrors?.whatsapp && <p className="text-xs text-muted-foreground">{m.auth.whatsappHint}</p>}
+      </div>
       {state.error ? (
         <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
           {state.error}
