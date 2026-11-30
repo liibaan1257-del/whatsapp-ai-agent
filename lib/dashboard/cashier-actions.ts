@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { after } from "next/server";
 import { getOwner } from "@/lib/auth/session";
-import { hasCashier, hasInventory, isPaid } from "@/lib/billing";
+import { hasCashier, hasInventory, hasTeam, isPaid } from "@/lib/billing";
 import { getKnowledge } from "@/lib/dashboard/data";
 import { logger } from "@/lib/logger";
 import { notifyOwnerOfLowStock, type LowStockItem } from "@/lib/owner-notify";
@@ -145,7 +145,7 @@ export async function recordSale(input: RecordSaleInput): Promise<RecordSaleResu
   let loyalty: LoyaltyInfo | null = null;
   const phoneDigits = String(input.phone ?? "").replace(/\D/g, "");
   const every = Number(biz?.loyalty_every ?? 0);
-  if (every >= 2 && phoneDigits.length >= 7 && hasInventory(owner.plan)) {
+  if (every >= 2 && phoneDigits.length >= 7 && hasTeam(owner.plan)) {
     const { count: visits } = await supabase
       .from("orders")
       .select("id", { count: "exact", head: true })

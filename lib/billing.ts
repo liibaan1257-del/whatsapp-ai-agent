@@ -15,11 +15,11 @@ export const PLANS = {
 } as const;
 export type Plan = keyof typeof PLANS;
 /** Monthly price in USD shown on the home page (payment itself is manual). */
-export const PRICES_USD: Record<Plan, number> = { trial: 0, book: 5, cashier: 5, starter: 15, pro: 49 };
+export const PRICES_USD: Record<Plan, number> = { trial: 0, book: 5, cashier: 10, starter: 20, pro: 49 };
 /** Yearly price in USD: two months free. */
-export const YEARLY_PRICES_USD: Record<Plan, number> = { trial: 0, book: 50, cashier: 50, starter: 150, pro: 490 };
+export const YEARLY_PRICES_USD: Record<Plan, number> = { trial: 0, book: 50, cashier: 100, starter: 200, pro: 490 };
 export const PLAN_NAMES = Object.keys(PLANS) as Plan[];
-/** Plans offered on the public pricing: Cashier ($5) and Full ("starter", everything). Book and Pro stay for existing customers and the admin. */
+/** Plans offered on the public pricing: Cashier ($10) and Full ("starter", everything). Book and Pro stay for existing customers and the admin. */
 export const PUBLIC_PLANS: Plan[] = ["cashier", "starter"];
 
 /** Plans that include the WhatsApp AI bot (and so may connect a WhatsApp number). */
@@ -32,18 +32,23 @@ export function hasCashier(plan: string): boolean {
   return plan === "cashier" || plan === "starter" || plan === "pro";
 }
 
-/** Plans where the cashier keeps working offline (a Starter/Pro upsell; the $5 cashier is online-only). */
+/** Plans where the cashier keeps working offline (Cashier $10 and Full/Pro). */
 export function hasOfflineCashier(plan: string): boolean {
-  return plan === "starter" || plan === "pro";
+  return plan === "cashier" || plan === "starter" || plan === "pro";
 }
 
 /** Plans with inventory (stock counts that the cashier and AI orders deduct from). */
 export function hasInventory(plan: string): boolean {
-  return plan === "starter" || plan === "pro";
+  return plan === "cashier" || plan === "starter" || plan === "pro";
 }
 
 /** Plans with sales reports and expenses (profit). */
 export function hasReports(plan: string): boolean {
+  return plan === "cashier" || plan === "starter" || plan === "pro";
+}
+
+/** Plans with staff, branches, loyalty and broadcast (Full and Pro). */
+export function hasTeam(plan: string): boolean {
   return plan === "starter" || plan === "pro";
 }
 

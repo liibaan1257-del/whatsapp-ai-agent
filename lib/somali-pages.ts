@@ -32,7 +32,7 @@ export type SomaliPage = {
 
 /** Shared setup steps (also the HowTo structured data). */
 export const SOMALI_STEPS: { title: string; text: string }[] = [
-  { title: "Isdiiwaangeli oo dooro qorshe", text: "Gal replybooker.com oo samee akoon, kadib dooro qorshe (Cashir $5 ama Full $15) oo ku bixi EVC / Mobile Money. Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa." },
+  { title: "Isdiiwaangeli oo dooro qorshe", text: "Gal replybooker.com oo samee akoon, kadib dooro qorshe (Cashir $10 ama Full $20) oo ku bixi EVC / Mobile Money. Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa." },
   {
     title: "Ku qor ganacsigaaga",
     text: "\"Xogta ganacsiga\" → \"Dejin degdeg ah\": dhowr jumladood ku qor waxa aad iibiso, qiimaha, saacadaha iyo goobta. AI-ga ayaa buuxinaya adeegyada iyo su'aalaha.",
@@ -153,7 +153,7 @@ export const SOMALI_PAGES = {
     ],
     benefitsTitle: "Waxa aad u baahan tahay",
     benefits: [
-      "Akoon ReplyBooker (laga bilaabo $5 bishii).",
+      "Akoon ReplyBooker (laga bilaabo $10 bishii).",
       "Liiska waxa aad iibiso iyo qiimayaashooda.",
       "Saacadaha aad furan tahay iyo goobta.",
       "Lambar WhatsApp ah oo ganacsiga u gaar ah (SIM cusub ayaa fiican).",

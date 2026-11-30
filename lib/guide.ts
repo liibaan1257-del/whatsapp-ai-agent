@@ -169,8 +169,8 @@ const so: Guide = {
       title: "9. Qorshayaasha iyo lacag bixinta",
       intro: "Dooro qorshaha ku habboon ganacsigaaga.",
       steps: [
-        "Cashier $5/bishii: cashir online + rasiid.",
-        "Full $15/bishii ($150 sannadkii): bot WhatsApp + cashir online iyo offline + stock + warbixin + wax walba.",
+        "Cashier $10/bishii ($100 sannadkii): cashir online iyo offline + rasiid + stock + warbixin.",
+        "Full $20/bishii ($200 sannadkii): bot WhatsApp + cashir online iyo offline + stock + warbixin + wax walba.",
         "Habaynta → Qorshaha: dir lacagta (MTN, Airtel, EVC, bangi), kadibna noo soo dir rasiidka WhatsApp.",
       ],
       tip: "Bil kasta, sannadkii waxaad helaysaa 2 bilood oo bilaash ah.",
@@ -316,8 +316,8 @@ const en: Guide = {
       title: "9. Plans and payment",
       intro: "Choose the plan that fits your business.",
       steps: [
-        "Cashier $5/month: online cashier + receipts.",
-        "Full $15/month ($150/year): WhatsApp bot + online and offline cashier + stock + reports + everything.",
+        "Cashier $10/month ($100/year): online and offline cashier + receipts + stock + reports.",
+        "Full $20/month ($200/year): WhatsApp bot + online and offline cashier + stock + reports + everything.",
         "Settings → Plan: send the payment (MTN, Airtel, EVC, bank) and send us the receipt on WhatsApp.",
       ],
       tip: "Pay yearly and get 2 months free.",
@@ -460,8 +460,8 @@ const lg: Guide = {
       title: "9. Enteekateeka n'okusasula",
       intro: "Londa enteekateeka egwanira bizinensi yo.",
       steps: [
-        "Cashier $5/omwezi: cashier ku yintaneti + lisiiti.",
-        "Full $15/omwezi ($150/omwaka): bot ya WhatsApp + cashier + sitooka + lipoota + byonna.",
+        "Cashier $10/omwezi ($100/omwaka): cashier ku yintaneti ne awatali + lisiiti + sitooka.",
+        "Full $20/omwezi ($200/omwaka): bot ya WhatsApp + cashier + sitooka + lipoota + byonna.",
         "Settings → Plan: sasula (MTN, Airtel), otuweereze lisiiti ku WhatsApp.",
       ],
       href: "/dashboard/settings#plan",

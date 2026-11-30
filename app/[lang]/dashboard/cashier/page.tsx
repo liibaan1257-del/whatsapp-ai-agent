@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/dashboard/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { hasCashier, hasInventory, hasOfflineCashier, isPaid } from "@/lib/billing";
+import { hasCashier, hasInventory, hasOfflineCashier, hasTeam, isPaid } from "@/lib/billing";
 import { requireOwner } from "@/lib/auth/session";
 import { getKnowledge } from "@/lib/dashboard/data";
 import { formatDateTime } from "@/lib/format";
@@ -113,8 +113,10 @@ async function Cashier({ locale }: { locale: Locale }) {
       stock[r.item.toLowerCase()] = r.quantity;
       if (r.barcode) barcodes[r.barcode] = r.item;
     }
-    staff = (staffRows ?? []) as typeof staff;
-    branches = (biz?.branches as string[] | null) ?? [];
+    if (hasTeam(owner.plan)) {
+      staff = (staffRows ?? []) as typeof staff;
+      branches = (biz?.branches as string[] | null) ?? [];
+    }
   }
 
   return (

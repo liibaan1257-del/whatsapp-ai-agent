@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireOwner } from "@/lib/auth/session";
-import { hasReports, isPaid } from "@/lib/billing";
+import { hasTeam, isPaid } from "@/lib/billing";
 import { getKnowledge } from "@/lib/dashboard/data";
 import { getMessages, type Messages } from "@/lib/i18n/dictionaries";
 import { localeFrom } from "@/lib/i18n/server";
@@ -35,7 +35,7 @@ function since24h(): string {
 async function Broadcast({ m }: { m: Messages }) {
   const t = m.broadcast;
   const owner = await requireOwner("/dashboard/broadcast");
-  if (!(isPaid(owner.plan, owner.accessUntil) && hasReports(owner.plan))) {
+  if (!(isPaid(owner.plan, owner.accessUntil) && hasTeam(owner.plan))) {
     return (
       <div className="space-y-6">
         <PageHeader title={t.title} description={t.subtitle} />

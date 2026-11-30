@@ -39,7 +39,7 @@ export function CashierClient({
   currency: string;
   businessName: string;
   businessId: string;
-  /** Whether this plan keeps selling offline (Starter/Pro). The $5 cashier is online-only. */
+  /** Whether this plan keeps selling offline (Cashier, Full and Pro). */
   offline: boolean;
   /** Units left per item (lower-cased name → count), for plans with inventory. */
   stock?: Record<string, number>;
@@ -276,7 +276,7 @@ export function CashierClient({
 
     if (!navigator.onLine) {
       if (offline) saveOffline(lines);
-      else setError(t.offlineUpgrade); // online-only plan ($5): can't sell without internet
+      else setError(t.offlineUpgrade); // online-only plan: can't sell without internet
       setSubmitting(false);
       return;
     }

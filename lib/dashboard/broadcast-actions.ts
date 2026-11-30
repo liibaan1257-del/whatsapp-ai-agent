@@ -1,7 +1,7 @@
 "use server";
 
 import { getOwner } from "@/lib/auth/session";
-import { hasReports, isPaid } from "@/lib/billing";
+import { hasTeam, isPaid } from "@/lib/billing";
 import { getKnowledge } from "@/lib/dashboard/data";
 import { logger } from "@/lib/logger";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -20,7 +20,7 @@ const MAX = 200;
  */
 export async function sendBroadcast(message: string): Promise<BroadcastResult> {
   const owner = await getOwner();
-  if (!owner || !(isPaid(owner.plan, owner.accessUntil) && hasReports(owner.plan))) return { ok: false, error: "plan" };
+  if (!owner || !(isPaid(owner.plan, owner.accessUntil) && hasTeam(owner.plan))) return { ok: false, error: "plan" };
   const text = String(message ?? "").trim().slice(0, 1000);
   if (!text) return { ok: false, error: "empty" };
   const knowledge = await getKnowledge();

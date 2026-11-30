@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { requireOwner } from "@/lib/auth/session";
-import { hasReports, isPaid } from "@/lib/billing";
+import { hasTeam, isPaid } from "@/lib/billing";
 import { addStaff, deleteStaff, saveBranches, saveLoyalty } from "@/lib/dashboard/team-actions";
 import { getMessages, type Messages } from "@/lib/i18n/dictionaries";
 import { localeFrom } from "@/lib/i18n/server";
@@ -31,7 +31,7 @@ export default async function TeamPage({ params }: PageProps<"/[lang]/dashboard/
 async function Team({ m }: { m: Messages }) {
   const t = m.team;
   const owner = await requireOwner("/dashboard/team");
-  if (!(isPaid(owner.plan, owner.accessUntil) && hasReports(owner.plan))) {
+  if (!(isPaid(owner.plan, owner.accessUntil) && hasTeam(owner.plan))) {
     return (
       <div className="space-y-6">
         <PageHeader title={t.title} description={t.subtitle} />

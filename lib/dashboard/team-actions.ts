@@ -2,14 +2,14 @@
 
 import { refresh } from "next/cache";
 import { getOwner } from "@/lib/auth/session";
-import { hasReports, isPaid } from "@/lib/billing";
+import { hasTeam, isPaid } from "@/lib/billing";
 import { logger } from "@/lib/logger";
 import { PIN_RE, pinHash } from "@/lib/staff";
 import { createClient } from "@/lib/supabase/server";
 
 async function paidOwner() {
   const owner = await getOwner();
-  return owner && isPaid(owner.plan, owner.accessUntil) && hasReports(owner.plan) ? owner : null;
+  return owner && isPaid(owner.plan, owner.accessUntil) && hasTeam(owner.plan) ? owner : null;
 }
 
 /** Add a staff member with a 4–6 digit PIN (optionally tied to a branch). */
