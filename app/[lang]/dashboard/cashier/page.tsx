@@ -100,9 +100,21 @@ async function Cashier({ locale }: { locale: Locale }) {
     .limit(8);
 
   const stock: Record<string, number> = {};
+  const barcodes: Record<string, string> = {};
+  let staff: { id: string; name: string; branch: string | null }[] = [];
+  let branches: string[] = [];
   if (hasInventory(owner.plan)) {
-    const { data: inv } = await supabase.from("inventory").select("item, quantity").limit(500);
-    for (const r of inv ?? []) stock[r.item.toLowerCase()] = r.quantity;
+    const [{ data: inv }, { data: staffRows }, { data: biz }] = await Promise.all([
+      supabase.from("inventory").select("item, quantity, barcode").limit(500),
+      supabase.from("staff").select("id, name, branch").order("name"),
+      supabase.from("business_knowledge").select("branches").eq("id", owner.businessId).maybeSingle(),
+    ]);
+    for (const r of inv ?? []) {
+      stock[r.item.toLowerCase()] = r.quantity;
+      if (r.barcode) barcodes[r.barcode] = r.item;
+    }
+    staff = (staffRows ?? []) as typeof staff;
+    branches = (biz?.branches as string[] | null) ?? [];
   }
 
   return (
@@ -125,7 +137,7 @@ async function Cashier({ locale }: { locale: Locale }) {
         </Card>
       </div>
 
-      <CashierClient services={services} currency={currency} businessName={businessName} businessId={owner.businessId} offline={hasOfflineCashier(owner.plan)} stock={stock} />
+      <CashierClient services={services} currency={currency} businessName={businessName} businessId={owner.businessId} offline={hasOfflineCashier(owner.plan)} stock={stock} staff={staff} branches={branches} barcodes={barcodes} />
 
       {recent && recent.length > 0 ? (
         <div className="space-y-2">

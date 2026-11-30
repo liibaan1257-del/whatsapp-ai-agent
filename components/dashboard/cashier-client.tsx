@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Plus, Minus, Trash2, Receipt, Check, Printer, Send, WifiOff, RefreshCw } from "lucide-react";
+import { Plus, Minus, Trash2, Receipt, Check, Printer, Send, WifiOff, RefreshCw, ScanLine, Star, X } from "lucide-react";
 import { useI18n } from "@/components/i18n/provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { fmt } from "@/lib/i18n/config";
-import { recordSale, type SaleLine } from "@/lib/dashboard/cashier-actions";
+import { recordSale, type LoyaltyInfo, type SaleLine } from "@/lib/dashboard/cashier-actions";
 
 type Service = { name: string; price: number | null };
 type CartLine = { name: string; unitPrice: number | null; quantity: number };
@@ -18,7 +18,11 @@ type QueuedSale = {
   total: number;
   customer: string;
   phone: string;
+  staffId?: string;
+  staffPin?: string;
+  branch?: string;
 };
+type StaffMember = { id: string; name: string; branch: string | null };
 
 export function CashierClient({
   services,
@@ -27,6 +31,9 @@ export function CashierClient({
   businessId,
   offline,
   stock = {},
+  staff = [],
+  branches = [],
+  barcodes = {},
 }: {
   services: Service[];
   currency: string;
@@ -36,6 +43,10 @@ export function CashierClient({
   offline: boolean;
   /** Units left per item (lower-cased name → count), for plans with inventory. */
   stock?: Record<string, number>;
+  /** Staff who can sell (each picks themselves with a PIN), branch names, and barcode → item name. */
+  staff?: StaffMember[];
+  branches?: string[];
+  barcodes?: Record<string, string>;
 }) {
   const { m, locale } = useI18n();
   const t = m.cashier;
@@ -67,7 +78,34 @@ export function CashierClient({
   const [customAmount, setCustomAmount] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [receipt, setReceipt] = useState<{ receiptNo: number | string; createdAt: string; lines: SaleLine[]; total: number; pending: boolean } | null>(null);
+  const [receipt, setReceipt] = useState<{ receiptNo: number | string; createdAt: string; lines: SaleLine[]; total: number; pending: boolean; loyalty?: LoyaltyInfo | null } | null>(null);
+  // Who is selling and where (remembered on this device; the PIN only for this session).
+  const WHO_KEY = `rb_cashier_who_${businessId}`;
+  const [staffId, setStaffId] = useState("");
+  const [staffPin, setStaffPin] = useState("");
+  const [branch, setBranch] = useState("");
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(WHO_KEY) ?? "{}") as { staffId?: string; branch?: string };
+      /* eslint-disable react-hooks/set-state-in-effect */
+      if (saved.staffId && staff.some((s) => s.id === saved.staffId)) setStaffId(saved.staffId);
+      if (saved.branch && branches.includes(saved.branch)) setBranch(saved.branch);
+      /* eslint-enable react-hooks/set-state-in-effect */
+    } catch {
+      /* storage unavailable */
+    }
+  }, [WHO_KEY, staff, branches]);
+  function rememberWho(next: { staffId?: string; branch?: string }) {
+    try {
+      localStorage.setItem(WHO_KEY, JSON.stringify({ staffId, branch, ...next }));
+    } catch {
+      /* ignore */
+    }
+  }
+  const [scanCode, setScanCode] = useState("");
+  const [scanMsg, setScanMsg] = useState<string | null>(null);
+  const [camera, setCamera] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const [online, setOnline] = useState(true);
   const [pending, setPending] = useState(0);
@@ -118,6 +156,9 @@ export function CashierClient({
           phone: s.phone,
           clientId: s.clientId,
           at: s.at,
+          staffId: s.staffId,
+          staffPin: s.staffPin,
+          branch: s.branch,
         });
         if (!res.ok) left.push(s);
       } catch {
@@ -218,6 +259,8 @@ export function CashierClient({
       total: Number(total.toFixed(2)),
       customer,
       phone,
+      ...(staffId ? { staffId, staffPin } : {}),
+      ...(branch ? { branch } : {}),
     };
     writeQueue([...readQueue(), sale]);
     setReceipt({ receiptNo: `L${nextLocalNo()}`, createdAt: sale.at, lines, total: sale.total, pending: true });
@@ -243,11 +286,17 @@ export function CashierClient({
         customerName: customer,
         phone,
         clientId: uuid(),
+        staffId: staffId || undefined,
+        staffPin: staffId ? staffPin : undefined,
+        branch: branch || undefined,
       });
       if (res.ok) {
-        setReceipt({ receiptNo: res.receiptNo, createdAt: res.createdAt, lines: res.lines, total: res.total, pending: false });
+        setReceipt({ receiptNo: res.receiptNo, createdAt: res.createdAt, lines: res.lines, total: res.total, pending: false, loyalty: res.loyalty });
         setCart([]);
         setCustomer("");
+      } else if (res.error === "pin") {
+        setStaffPin("");
+        setError(t.wrongPin);
       } else {
         setError(t.error);
       }
@@ -262,7 +311,8 @@ export function CashierClient({
   function receiptText(r: { receiptNo: number | string; createdAt: string; lines: SaleLine[]; total: number }): string {
     const d = new Date(r.createdAt).toLocaleString(locale);
     const items = r.lines.map((l) => `${l.quantity} x ${l.name}${l.lineTotal != null ? "  " + money(l.lineTotal) : ""}`).join("\n");
-    return `${businessName}\n${t.receipt} #${r.receiptNo} - ${d}\n\n${items}\n\n${t.total}: ${money(r.total)}\n\n${t.thankYou}`;
+    const lo = receipt?.loyalty ? `\n\n⭐ ${loyaltyLine(receipt.loyalty)}` : "";
+    return `${businessName}\n${t.receipt} #${r.receiptNo} - ${d}\n\n${items}\n\n${t.total}: ${money(r.total)}${lo}\n\n${t.thankYou}`;
   }
 
   function printReceipt(r: { receiptNo: number | string; createdAt: string; lines: SaleLine[]; total: number }) {
@@ -288,6 +338,69 @@ export function CashierClient({
     w.print();
   }
 
+  function loyaltyLine(l: LoyaltyInfo): string {
+    return l.earned ? fmt(t.loyaltyEarned, { reward: l.reward || "🎁" }) : fmt(t.loyaltyProgress, { n: l.count, every: l.every, left: l.every - l.count, reward: l.reward || "🎁" });
+  }
+
+  /** Add the item a barcode belongs to (barcodes are set on the Stock page). */
+  function addByBarcode(code: string) {
+    const c = code.trim();
+    if (!c) return;
+    const item = barcodes[c];
+    const s = item ? svc.find((x) => x.name.toLowerCase() === item.toLowerCase()) : undefined;
+    if (s) {
+      addService(s);
+      setScanMsg(`✓ ${s.name}`);
+    } else if (item) {
+      addService({ name: item, price: null });
+      setScanMsg(`✓ ${item}`);
+    } else {
+      setScanMsg(fmt(t.barcodeNotFound, { code: c }));
+    }
+    setScanCode("");
+  }
+
+  // Camera scanning where the browser has a barcode detector (Chrome on Android); USB scanners type into the box.
+  useEffect(() => {
+    if (!camera) return;
+    type Detector = { detect: (v: HTMLVideoElement) => Promise<{ rawValue: string }[]> };
+    const BD = (window as unknown as { BarcodeDetector?: new () => Detector }).BarcodeDetector;
+    let stream: MediaStream | null = null;
+    let timer: ReturnType<typeof setInterval> | null = null;
+    let stopped = false;
+    (async () => {
+      if (!BD || !navigator.mediaDevices?.getUserMedia) {
+        setScanMsg(t.cameraUnsupported);
+        setCamera(false);
+        return;
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        if (stopped || !videoRef.current) return;
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play();
+        const detector = new BD();
+        timer = setInterval(async () => {
+          if (!videoRef.current) return;
+          const found = await detector.detect(videoRef.current).catch(() => []);
+          if (found[0]?.rawValue) {
+            addByBarcode(found[0].rawValue);
+            setCamera(false);
+          }
+        }, 400);
+      } catch {
+        setScanMsg(t.cameraUnsupported);
+        setCamera(false);
+      }
+    })();
+    return () => {
+      stopped = true;
+      if (timer) clearInterval(timer);
+      stream?.getTracks().forEach((tr) => tr.stop());
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [camera]);
+
   const waPhone = phone.replace(/[^0-9]/g, "");
 
   return (
@@ -307,8 +420,85 @@ export function CashierClient({
         </div>
       ) : null}
 
+      {/* Who is selling, and where */}
+      {staff.length || branches.length ? (
+        <div className="lg:col-span-2 flex flex-wrap items-end gap-2 rounded-xl border bg-card p-3">
+          {staff.length ? (
+            <label className="grid gap-1 text-xs text-muted-foreground">
+              {t.staffLabel}
+              <select
+                value={staffId}
+                onChange={(e) => {
+                  setStaffId(e.target.value);
+                  setStaffPin("");
+                  rememberWho({ staffId: e.target.value });
+                }}
+                className="h-9 rounded-md border border-input bg-transparent px-2 text-sm text-foreground dark:bg-input/30"
+              >
+                <option value="">—</option>
+                {staff.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          {staffId ? (
+            <label className="grid gap-1 text-xs text-muted-foreground">
+              {t.pinLabel}
+              <Input type="password" inputMode="numeric" maxLength={6} value={staffPin} onChange={(e) => setStaffPin(e.target.value.replace(/\D/g, ""))} className="h-9 w-24" />
+            </label>
+          ) : null}
+          {branches.length ? (
+            <label className="grid gap-1 text-xs text-muted-foreground">
+              {t.branchLabel}
+              <select
+                value={branch}
+                onChange={(e) => {
+                  setBranch(e.target.value);
+                  rememberWho({ branch: e.target.value });
+                }}
+                className="h-9 rounded-md border border-input bg-transparent px-2 text-sm text-foreground dark:bg-input/30"
+              >
+                <option value="">—</option>
+                {branches.map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+        </div>
+      ) : null}
+
       {/* Menu / items */}
       <div className="space-y-3">
+        {Object.keys(barcodes).length ? (
+          <div className="space-y-2">
+            <div className="flex gap-2">
+              <Input
+                value={scanCode}
+                onChange={(e) => setScanCode(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addByBarcode(scanCode);
+                  }
+                }}
+                placeholder={t.barcodePlaceholder}
+                aria-label={t.barcodePlaceholder}
+                inputMode="numeric"
+              />
+              <Button type="button" variant="outline" onClick={() => setCamera((v) => !v)} aria-label={t.scan}>
+                {camera ? <X className="size-4" /> : <ScanLine className="size-4" />} {t.scan}
+              </Button>
+            </div>
+            {camera ? <video ref={videoRef} className="aspect-video w-full rounded-xl bg-black object-cover" muted playsInline /> : null}
+            {scanMsg ? <p className="text-xs text-muted-foreground" role="status">{scanMsg}</p> : null}
+          </div>
+        ) : null}
         <p className="text-sm text-muted-foreground">{svc.length ? t.tapHint : t.noItems}</p>
         {svc.length === 0 ? (
           <Card>
@@ -439,6 +629,12 @@ export function CashierClient({
                 <span>{t.total}</span>
                 <span className="tabular-nums">{money(receipt.total)}</span>
               </div>
+              {receipt.loyalty ? (
+                <p className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${receipt.loyalty.earned ? "bg-amber-500/15 font-semibold text-amber-700 dark:text-amber-400" : "bg-muted"}`}>
+                  <Star className="size-4 shrink-0" aria-hidden="true" />
+                  {loyaltyLine(receipt.loyalty)}
+                </p>
+              ) : null}
 
               <div className="grid grid-cols-2 gap-2">
                 <Button type="button" variant="outline" onClick={() => printReceipt(receipt)}>

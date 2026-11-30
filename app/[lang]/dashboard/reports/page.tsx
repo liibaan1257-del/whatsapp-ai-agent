@@ -27,7 +27,7 @@ type Period = keyof typeof PERIODS;
 /** Display order (JS puts numeric-like object keys first, so Object.keys would give 7, 30, today). */
 const PERIOD_ORDER: Period[] = ["today", "7", "30"];
 
-type OrderRow = { total: number | null; source: string | null; created_at: string; items: { name?: string; quantity?: number; lineTotal?: number | null }[] | null };
+type OrderRow = { total: number | null; source: string | null; staff_name: string | null; branch: string | null; created_at: string; items: { name?: string; quantity?: number; lineTotal?: number | null }[] | null };
 type ExpenseRow = { id: string; amount: number; category: ExpenseCategory; note: string; spent_on: string };
 
 export default async function ReportsPage({ params, searchParams }: PageProps<"/[lang]/dashboard/reports">) {
@@ -91,7 +91,7 @@ async function Reports({ locale, m, period }: { locale: Locale; m: Messages; per
 
   const supabase = await createClient();
   const [{ data: orderData }, { data: expenseData }] = await Promise.all([
-    supabase.from("orders").select("total, source, created_at, items").gte("created_at", start.toISOString()).order("created_at").limit(5000),
+    supabase.from("orders").select("total, source, staff_name, branch, created_at, items").gte("created_at", start.toISOString()).order("created_at").limit(5000),
     supabase.from("expenses").select("id, amount, category, note, spent_on").gte("spent_on", dayList[0]).order("spent_on", { ascending: false }).limit(500),
   ]);
   const orders = (orderData ?? []) as OrderRow[];
@@ -132,6 +132,14 @@ async function Reports({ locale, m, period }: { locale: Locale; m: Messages; per
     }
   }
   const topItems = [...itemMap.values()].sort((a, b) => b.revenue - a.revenue || b.qty - a.qty).slice(0, 8);
+
+  const sumBy = (key: "staff_name" | "branch") => {
+    const map = new Map<string, number>();
+    for (const o of orders) if (o[key]) map.set(o[key] as string, (map.get(o[key] as string) ?? 0) + Number(o.total ?? 0));
+    return [...map.entries()].sort((a, b) => b[1] - a[1]);
+  };
+  const byStaff = sumBy("staff_name");
+  const byBranch = sumBy("branch");
 
   const byCategory = new Map<ExpenseCategory, number>();
   for (const e of expenses) byCategory.set(e.category, (byCategory.get(e.category) ?? 0) + Number(e.amount));
@@ -256,6 +264,33 @@ async function Reports({ locale, m, period }: { locale: Locale; m: Messages; per
           </CardContent>
         </Card>
       </div>
+
+      {byStaff.length || byBranch.length ? (
+        <div className="grid gap-4 lg:grid-cols-2">
+          {[
+            { title: t.byStaff, rows: byStaff },
+            { title: t.byBranch, rows: byBranch },
+          ]
+            .filter((g) => g.rows.length)
+            .map((g) => (
+              <Card key={g.title}>
+                <CardHeader>
+                  <CardTitle className="text-base">{g.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <ul className="divide-y">
+                    {g.rows.map(([name, v]) => (
+                      <li key={name} className="flex justify-between gap-3 px-6 py-2.5 text-sm">
+                        <span className="font-medium">{name}</span>
+                        <span className="font-semibold tabular-nums">{money(v)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+        </div>
+      ) : null}
 
       <Card>
         <CardHeader>

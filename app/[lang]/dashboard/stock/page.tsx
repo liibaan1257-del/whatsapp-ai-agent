@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/dashboard/
   return { title: getMessages(localeFrom((await params).lang)).stock.title };
 }
 
-type Row = { id: string; item: string; quantity: number; low_at: number };
+type Row = { id: string; item: string; quantity: number; low_at: number; barcode: string | null };
 
 export default async function StockPage({ params }: PageProps<"/[lang]/dashboard/stock">) {
   const locale = localeFrom((await params).lang);
@@ -60,7 +60,7 @@ async function Stock({ locale, m }: { locale: Locale; m: Messages }) {
 
   const knowledge = await getKnowledge();
   const supabase = await createClient();
-  const { data } = await supabase.from("inventory").select("id, item, quantity, low_at").order("item").limit(500);
+  const { data } = await supabase.from("inventory").select("id, item, quantity, low_at, barcode").order("item").limit(500);
   const rows = (data ?? []) as Row[];
   const tracked = new Set(rows.map((r) => r.item.toLowerCase()));
   const untracked = (knowledge?.services ?? []).map((s) => s.name).filter((n) => !tracked.has(n.toLowerCase()));
@@ -118,7 +118,7 @@ async function Stock({ locale, m }: { locale: Locale; m: Messages }) {
                 </div>
                 <div className="flex flex-wrap items-end gap-2">
                   {/* Keyed by the counts so the inputs reset after a sale or save changes them. */}
-                  <form key={`${r.quantity}-${r.low_at}`} action={saveStock} className="flex flex-wrap items-end gap-2">
+                  <form key={`${r.quantity}-${r.low_at}-${r.barcode ?? ""}`} action={saveStock} className="flex flex-wrap items-end gap-2">
                     <input type="hidden" name="item" value={r.item} />
                     <label className="grid gap-1 text-xs text-muted-foreground">
                       {t.quantity}
@@ -127,6 +127,10 @@ async function Stock({ locale, m }: { locale: Locale; m: Messages }) {
                     <label className="grid gap-1 text-xs text-muted-foreground">
                       {t.lowAt}
                       <Input name="low_at" type="number" inputMode="numeric" min={0} defaultValue={r.low_at} className="h-9 w-20" />
+                    </label>
+                    <label className="grid gap-1 text-xs text-muted-foreground">
+                      {t.barcode}
+                      <Input name="barcode" defaultValue={r.barcode ?? ""} maxLength={64} pattern="[0-9A-Za-z\-]{4,64}" className="h-9 w-36" />
                     </label>
                     <Button type="submit" name="mode" value="set" size="sm" variant="outline">
                       {t.set}

@@ -23,6 +23,9 @@ export async function saveStock(formData: FormData): Promise<void> {
   const mode = formData.get("mode") === "add" ? "add" : "set";
   const qty = toInt(formData.get("quantity"), 0);
   const lowAt = toInt(formData.get("low_at"), 5);
+  const rawCode = formData.get("barcode");
+  const barcode = rawCode == null ? undefined : String(rawCode).trim().replace(/\s+/g, "") || null;
+  if (barcode && !/^[0-9A-Za-z-]{4,64}$/.test(barcode)) return;
 
   const supabase = await createClient();
   const { data: rows } = await supabase.from("inventory").select("id, item, quantity").ilike("item", item.replace(/[%_\\]/g, "\\$&"));
@@ -31,11 +34,11 @@ export async function saveStock(formData: FormData): Promise<void> {
     const quantity = mode === "add" ? Math.min(existing.quantity + qty, 1_000_000) : qty;
     const { error } = await supabase
       .from("inventory")
-      .update({ quantity, low_at: lowAt, updated_at: new Date().toISOString() })
+      .update({ quantity, low_at: lowAt, updated_at: new Date().toISOString(), ...(barcode !== undefined ? { barcode } : {}) })
       .eq("id", existing.id);
     if (error) logger.error("stock_update_failed", { code: error.code });
   } else {
-    const { error } = await supabase.from("inventory").insert({ business_id: owner.businessId, item, quantity: qty, low_at: lowAt });
+    const { error } = await supabase.from("inventory").insert({ business_id: owner.businessId, item, quantity: qty, low_at: lowAt, ...(barcode ? { barcode } : {}) });
     if (error) logger.error("stock_insert_failed", { code: error.code });
   }
   refresh();
