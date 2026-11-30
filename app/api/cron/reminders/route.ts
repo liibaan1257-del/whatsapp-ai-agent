@@ -4,6 +4,7 @@ import { logger } from "@/lib/logger";
 import { sendMonthlyReports } from "@/lib/monthly-report";
 import { sendSecurityDigest } from "@/lib/security/events";
 import { sendDueReminders } from "@/lib/reminders";
+import { sendSetupNudges } from "@/lib/setup-nudges";
 import { sendTrialEndingEmails } from "@/lib/trial-reminders";
 import { safeEqual } from "@/lib/whatsapp/meta";
 
@@ -29,6 +30,10 @@ export async function GET(request: NextRequest) {
     logger.error("trial_ending_failed", { error: String(error) });
     return { trialEnding: 0 };
   });
+  const nudges = await sendSetupNudges().catch((error) => {
+    logger.error("setup_nudges_failed", { error: String(error) });
+    return { setupNudges: 0 };
+  });
   const monthly = await sendMonthlyReports().catch((error) => {
     logger.error("monthly_report_failed", { error: String(error) });
     return { monthlyReports: 0 };
@@ -37,5 +42,5 @@ export async function GET(request: NextRequest) {
     logger.warn("security_digest_failed", { error: String(error) });
     return { securityDigest: false };
   });
-  return Response.json({ ...summary, ...trial, ...monthly, ...security });
+  return Response.json({ ...summary, ...trial, ...nudges, ...monthly, ...security });
 }
