@@ -1,40 +1,46 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { useFormStatus } from "react-dom";
 import { Sparkles } from "lucide-react";
 import { useI18n } from "@/components/i18n/provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { quickSetup, type QuickSetupState } from "@/lib/dashboard/quick-setup-actions";
+import { TEMPLATE_EMOJI, TEMPLATE_KINDS, type TemplateKind } from "@/lib/business-templates";
+import { applyTemplate, quickSetup, type QuickSetupState } from "@/lib/dashboard/quick-setup-actions";
 import { cn } from "@/lib/utils";
 
-type Kind = "shop" | "restaurant" | "salon" | "phoneRepair" | "clinic" | "cargo" | "other";
-const KINDS: { kind: Kind; emoji: string }[] = [
-  { kind: "shop", emoji: "🛒" },
-  { kind: "restaurant", emoji: "🍛" },
-  { kind: "salon", emoji: "💇‍♀️" },
-  { kind: "phoneRepair", emoji: "📱" },
-  { kind: "clinic", emoji: "🏥" },
-  { kind: "cargo", emoji: "📦" },
-  { kind: "other", emoji: "➕" },
-];
+/** One business type: a single tap fills the knowledge base from its template. */
+function KindButton({ kind, label, busyLabel }: { kind: TemplateKind; label: string; busyLabel: string }) {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      name="kind"
+      value={kind}
+      disabled={pending}
+      className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border bg-background px-2 py-2 text-center text-sm font-medium transition hover:border-brand hover:bg-brand/5 disabled:opacity-60"
+    >
+      <span className="text-2xl" aria-hidden="true">
+        {TEMPLATE_EMOJI[kind]}
+      </span>
+      <span className="leading-tight">{pending ? busyLabel : label}</span>
+    </button>
+  );
+}
 
 /**
  * First thing a new owner sees on the dashboard while the bot knows nothing:
- * pick a business type, edit a ready example, and the AI fills the knowledge
- * base (same action as Quick setup). Then straight to the Chat tester.
+ * tap a business type and typical items, prices (in the local currency) and
+ * hours are filled in at once, then the Chat tester opens. "Other" keeps the
+ * describe-it-in-words flow, which the AI turns into a knowledge base.
  */
 export function StartWizard() {
   const t = useI18n().m.onboarding;
-  const [kind, setKind] = useState<Kind | null>(null);
+  const [other, setOther] = useState(false);
   const [text, setText] = useState("");
   const [state, action, pending] = useActionState<QuickSetupState, FormData>(quickSetup, {});
-
-  const choose = (k: Kind) => {
-    setKind(k);
-    setText(t.examples[k]);
-  };
 
   return (
     <Card className="mb-6 border-brand/50 bg-brand/5">
@@ -43,30 +49,34 @@ export function StartWizard() {
           <Sparkles className="size-5 text-brand" aria-hidden="true" />
           {t.title}
         </CardTitle>
-        <CardDescription>{t.subtitle}</CardDescription>
+        <CardDescription>{t.oneTapHint}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div>
-          <p className="mb-2 text-sm font-medium">{t.step1}</p>
-          <div className="flex flex-wrap gap-2">
-            {KINDS.map(({ kind: k, emoji }) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => choose(k)}
-                aria-pressed={kind === k}
-                className={cn(
-                  "rounded-full border px-3 py-1.5 text-sm transition-colors",
-                  kind === k ? "border-brand bg-brand text-brand-foreground" : "bg-background hover:border-brand",
-                )}
-              >
-                <span aria-hidden="true">{emoji}</span> {t.kinds[k]}
-              </button>
-            ))}
-          </div>
-        </div>
+        <p className="text-sm font-medium">{t.step1}</p>
+        <form action={applyTemplate} className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+          {TEMPLATE_KINDS.map((k) => (
+            <KindButton key={k} kind={k} label={t.kinds[k]} busyLabel={t.working} />
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              setOther(true);
+              setText((v) => v || t.examples.other);
+            }}
+            aria-pressed={other}
+            className={cn(
+              "flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center text-sm font-medium transition",
+              other ? "border-brand bg-brand text-brand-foreground" : "bg-background hover:border-brand",
+            )}
+          >
+            <span className="text-2xl" aria-hidden="true">
+              ➕
+            </span>
+            <span className="leading-tight">{t.kinds.other}</span>
+          </button>
+        </form>
 
-        {kind ? (
+        {other ? (
           <form action={action} className="space-y-3">
             <input type="hidden" name="then" value="chat-test" />
             <div>

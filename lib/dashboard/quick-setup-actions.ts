@@ -1,10 +1,12 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { describeAiError, isAiConfigured } from "@/lib/ai/agent";
 import { draftKnowledge } from "@/lib/ai/quick-setup";
 import { getOwner } from "@/lib/auth/session";
+import { formatTemplatePrice, TEMPLATE_KINDS, TEMPLATES, templateCurrency, type TemplateKind } from "@/lib/business-templates";
 import { getKnowledge } from "@/lib/dashboard/data";
 import { requestMessages } from "@/lib/i18n/server";
 import { DAYS, faqSchema, openingSchema, serviceSchema, type Knowledge } from "@/lib/knowledge";
@@ -91,4 +93,48 @@ export async function quickSetup(_prev: QuickSetupState, formData: FormData): Pr
   if (formData.get("then") === "chat-test") redirect("/dashboard/chat-test");
   refresh();
   return { ok: true, added: { services: services.length, faqs: faqs.length } };
+}
+
+/**
+ * One click: fill an empty knowledge base from a starter template (typical
+ * items, prices in the owner's local currency, and hours), then open the Chat
+ * tester so the owner sees the bot answer at once. Never overwrites services
+ * or hours the owner already entered.
+ */
+export async function applyTemplate(formData: FormData): Promise<void> {
+  const owner = await getOwner();
+  if (!owner) return;
+  const kind = String(formData.get("kind") ?? "");
+  if (!(TEMPLATE_KINDS as readonly string[]).includes(kind)) return;
+  const tpl = TEMPLATES[kind as TemplateKind];
+  const current = await getKnowledge();
+  if (!current) return;
+
+  const country = ((await headers()).get("x-vercel-ip-country") ?? "").toUpperCase();
+  const { currency, perUsd, step } = templateCurrency(current.currency, country);
+  const services =
+    current.services.length > 0
+      ? current.services
+      : tpl.items.map((i) => ({
+          name: i.name,
+          price: formatTemplatePrice(i.usd, perUsd, step),
+          duration_minutes: i.minutes ?? 30,
+          description: "",
+        }));
+  const noHoursYet = DAYS.every((d) => !current.working_hours[d]);
+  const working_hours = noHoursYet
+    ? Object.fromEntries(DAYS.map((d) => [d, (tpl.hours.days as readonly string[]).includes(d) ? { open: tpl.hours.open, close: tpl.hours.close } : null]))
+    : Object.fromEntries(DAYS.map((d) => [d, current.working_hours[d] ?? null]));
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("business_knowledge")
+    .update({ services, working_hours, ...(current.services.length === 0 ? { currency } : {}) })
+    .eq("owner_id", owner.id);
+  if (error) {
+    logger.error("template_apply_failed", { ownerId: owner.id, code: error.code });
+    return;
+  }
+  logger.info("template_applied", { ownerId: owner.id, kind, currency });
+  redirect("/dashboard/chat-test");
 }
