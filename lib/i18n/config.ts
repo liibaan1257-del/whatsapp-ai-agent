@@ -16,7 +16,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   ar: "العربية",
   so: "Soomaali",
   sw: "Kiswahili",
-  lg: "Luganda (Uganda)",
+  lg: "Uganda",
   ru: "Русский",
   zh: "中文",
 };
