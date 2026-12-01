@@ -5,6 +5,7 @@ import { refresh } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getOwner } from "@/lib/auth/session";
+import { AYUUTO_CURRENCIES } from "@/lib/ayuuto";
 import { logger } from "@/lib/logger";
 import { normalizeWhatsapp } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
@@ -21,7 +22,7 @@ export async function createAyuutoGroup(formData: FormData): Promise<void> {
   const currency = String(formData.get("currency") ?? "USD").trim().toUpperCase();
   const frequency = formData.get("frequency") === "weekly" ? "weekly" : "monthly";
   const start = String(formData.get("start_date") ?? "");
-  if (!name || !(amount > 0 && amount < 1e9) || !/^[A-Z]{3}$/.test(currency)) return;
+  if (!name || !(amount > 0 && amount < 1e9) || !AYUUTO_CURRENCIES.includes(currency)) return;
   const { data, error } = await (await createClient())
     .from("ayuuto_groups")
     .insert({ business_id: owner.businessId, name, amount, currency, frequency, ...(/^\d{4}-\d{2}-\d{2}$/.test(start) ? { start_date: start } : {}) })

@@ -1,5 +1,8 @@
 /** Ayuuto (rotating savings group) helpers, safe on server and client. */
 
+/** Currencies offered when creating a group. */
+export const AYUUTO_CURRENCIES = ["USD", "UGX", "KES", "SOS", "ETB", "TZS", "RWF", "DJF", "EUR", "GBP", "SAR", "AED"];
+
 export type AyuutoGroup = {
   id: string;
   name: string;

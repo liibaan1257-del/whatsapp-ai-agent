@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireOwner } from "@/lib/auth/session";
-import { ayuutoMoney, type AyuutoGroup } from "@/lib/ayuuto";
+import { AYUUTO_CURRENCIES, ayuutoMoney, type AyuutoGroup } from "@/lib/ayuuto";
 import { getKnowledge } from "@/lib/dashboard/data";
 import { createAyuutoGroup } from "@/lib/dashboard/ayuuto-actions";
 import { fmt, type Locale } from "@/lib/i18n/config";
@@ -90,7 +90,13 @@ async function Groups({ locale, m }: { locale: Locale; m: Messages }) {
             </label>
             <label className="grid gap-1 text-xs text-muted-foreground">
               {t.currency}
-              <Input name="currency" defaultValue={knowledge?.currency ?? "USD"} maxLength={3} required className="uppercase" />
+              <select name="currency" defaultValue={AYUUTO_CURRENCIES.includes(knowledge?.currency ?? "") ? knowledge?.currency : "USD"} className="h-9 rounded-md border border-input bg-transparent px-2 text-sm text-foreground dark:bg-input/30">
+                {AYUUTO_CURRENCIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
             </label>
             <label className="grid gap-1 text-xs text-muted-foreground">
               {t.frequency}
