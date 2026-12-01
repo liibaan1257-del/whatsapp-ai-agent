@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Megaphone, UsersRound, Calculator, CalendarCheck, LayoutDashboard, MessagesSquare, NotebookPen, Package, Settings, ShieldCheck, ShoppingBag, Store } from "lucide-react";
+import { BarChart3, BookOpen, HandCoins, Megaphone, UsersRound, Calculator, CalendarCheck, LayoutDashboard, MessagesSquare, NotebookPen, Package, Settings, ShieldCheck, ShoppingBag, Store } from "lucide-react";
 
 export const NAV = [
   { href: "/dashboard", key: "overview", icon: LayoutDashboard, exact: true },
@@ -12,6 +12,7 @@ export const NAV = [
   { href: "/dashboard/broadcast", key: "broadcast", icon: Megaphone, exact: false },
   { href: "/dashboard/team", key: "team", icon: UsersRound, exact: false },
   { href: "/dashboard/debts", key: "debts", icon: NotebookPen, exact: false },
+  { href: "/dashboard/ayuuto", key: "ayuuto", icon: HandCoins, exact: false },
   { href: "/dashboard/shop", key: "shop", icon: Store, exact: false },
   { href: "/dashboard/settings", key: "settings", icon: Settings, exact: false },
   // Shown only to the operator (the page itself checks again on the server).
