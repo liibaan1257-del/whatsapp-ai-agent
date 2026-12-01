@@ -322,7 +322,7 @@ export const SOMALI_PAGES = {
     ],
     stepsTitle: "Sidee loo isticmaalaa Buugga Deynta?",
     steps: [
-      { title: "Isdiiwaangeli oo dooro Buug", text: "Gal replybooker.com oo samee akoon, kadib dooro qorshaha Buug ($5 bishii). Dammaanad 7 maalmood: lacag-celin." },
+      { title: "Isdiiwaangeli oo dooro Cashier", text: "Gal replybooker.com oo samee akoon, kadib dooro qorshaha Cashier ($10 bishii: cashir, stock iyo buugga deynta). Dammaanad 7 maalmood: lacag-celin." },
       { title: "Fur \"Buugga Deynta\"", text: "Dashboard-ka menu-giisa ka dooro \"Buugga Deynta\"." },
       { title: "Ku dar deyn", text: "Qor magaca macmiilka, WhatsApp-kiisa, lacagta, waxa uu qaatay iyo goorta uu bixinayo." },
       { title: "Xasuusi oo xir", text: "\"Xasuusi\" riix si fariinta WhatsApp-ka ugu furmo. Marka uu bixiyo, \"Waa la bixiyay\" riix." },
@@ -387,7 +387,7 @@ export const SOMALI_PAGES = {
     ],
     stepsTitle: "How to use the debt book",
     steps: [
-      { title: "Sign up and pick a plan", text: "Create an account at replybooker.com and choose the Debt book plan ($5/month). 7-day money-back guarantee." },
+      { title: "Sign up and pick a plan", text: "Create an account at replybooker.com and choose the Cashier plan ($10/month: cashier, stock and debt book). 7-day money-back guarantee." },
       { title: "Open \"Debt book\"", text: "Pick \"Debt book\" in the dashboard menu." },
       { title: "Add a debt", text: "Enter the customer's name, WhatsApp number, amount, note and due date." },
       { title: "Remind and close", text: "Tap Remind to open the WhatsApp message. When they pay, tap Paid." },
