@@ -343,6 +343,7 @@ export const de: Messages = {
   stock: {
     title: "Lager",
     subtitle: "Wie viel von jedem Artikel noch da ist. Verkäufe werden automatisch abgezogen.",
+    barcodeTaken: "Dieser Barcode gehört schon zu einem anderen Artikel. Verwende einen anderen.",
     barcode: "Barcode",
     lockedTitle: "Lager ist in Cashier und Full enthalten",
     lockedBody: "Behalte den Bestand jedes Artikels im Blick: Kasse und WhatsApp-Bestellungen ziehen Verkäufe automatisch ab, du siehst, was knapp wird, und der Bot verkauft nichts mehr, was ausverkauft ist.",
@@ -945,7 +946,42 @@ export const de: Messages = {
         service: "Autoservices",
         c1: "Was kostet ein Ölwechsel?",
         a1: "Ein Ölwechsel kostet 35 $ und dauert etwa 30 Minuten. Morgen um 10 Uhr ist frei. Buchen?"
-      }
+      },
+      restaurant: {
+        name: "Restaurants",
+        plural: "restaurants",
+        service: "food orders and table bookings",
+        c1: "Hi! Do you have pilau today? Can you deliver?",
+        a1: "Yes 😊 Pilau with chicken is UGX 15,000. Where should we deliver, and how many plates?",
+      },
+      shop: {
+        name: "Shops",
+        plural: "shops",
+        service: "orders and deliveries",
+        c1: "Do you have sugar 2kg? How much?",
+        a1: "Yes 😊 Sugar 2kg is UGX 9,000. Shall I write your order?",
+      },
+      supermarket: {
+        name: "Supermarkets",
+        plural: "supermarkets",
+        service: "orders, stock and receipts",
+        c1: "Do you have milk 1L and bread?",
+        a1: "Yes 😊 Milk 1L is UGX 4,000 and bread UGX 5,000. Delivery or pick-up?",
+      },
+      pharmacy: {
+        name: "Pharmacies",
+        plural: "pharmacies",
+        service: "medicine questions and orders",
+        c1: "Do you have Panadol? Are you open now?",
+        a1: "Yes 😊 Panadol is UGX 2,000. We're open until 10 PM. Shall I keep it for you?",
+      },
+      school: {
+        name: "Schools",
+        plural: "schools",
+        service: "fees, enrolment and parent questions",
+        c1: "How much are the fees for primary?",
+        a1: "Primary fees are UGX 450,000 per term 😊 Would you like to book a visit?",
+      },
     }
   },
   referral: {

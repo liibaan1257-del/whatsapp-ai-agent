@@ -346,6 +346,7 @@ export const lg: Messages = {
   stock: {
     title: "Sitooka",
     subtitle: "Bimeka ebisigaddewo ku buli kintu. Okutunda kukyendeeza mu ngeri ey'obwengula.",
+    barcodeTaken: "Barcode eno erina ekintu ekirala. Kozesa endala.",
     barcode: "Barcode",
     lockedTitle: "Sitooka eri mu Cashier ne Full",
     lockedBody: "Manya bimeka by'osigazza ku buli kintu: cashier n'okulagira ku WhatsApp bikendeeza mu ngeri ey'obwengula, olaba ebiggwaawo, era bot telitunda bintu ebiweddewo.",
@@ -950,7 +951,42 @@ export const lg: Messages = {
         service: "okuddaabiriza emmotoka",
         c1: "Okukyusa amafuta kuli meka?",
         a1: "Okukyusa amafuta $35 era kutwala ng'ddakiika 30. Tulina ekiseera enkya essaawa 4 ez'enkya. Nkukuumire?"
-      }
+      },
+      restaurant: {
+        name: "Restaurant",
+        plural: "restaurant",
+        service: "okulagira emmere n'okulagaana emmeeza",
+        c1: "Ki kati! Leero mulina pilau? Mutuusa?",
+        a1: "Yee 😊 Pilau n'enkoko UGX 15,000. Tugituuse wa, ebibya bimeka?",
+      },
+      shop: {
+        name: "Amaduuka",
+        plural: "amaduuka",
+        service: "okulagira n'okutuusa",
+        c1: "Mulina sukaali 2kg? Ssente meka?",
+        a1: "Yee 😊 Sukaali 2kg UGX 9,000. Nkuwandiikire order?",
+      },
+      supermarket: {
+        name: "Supamaketi",
+        plural: "supamaketi",
+        service: "okulagira, sitooka ne lisiiti",
+        c1: "Mulina amata 1L n'omugaati?",
+        a1: "Yee 😊 Amata 1L UGX 4,000, omugaati UGX 5,000. Tuguleete oba onojja?",
+      },
+      pharmacy: {
+        name: "Famasi",
+        plural: "famasi",
+        service: "ebibuuzo by'eddagala n'okulagira",
+        c1: "Mulina Panadol? Muggudde kati?",
+        a1: "Yee 😊 Panadol UGX 2,000. Tuggudde okutuusa essaawa 4 ez'ekiro. Nkukuumire?",
+      },
+      school: {
+        name: "Amasomero",
+        plural: "amasomero",
+        service: "ebisale, okwewandiisa n'ebibuuzo by'abazadde",
+        c1: "Ebisale bya pulayimale bimeka?",
+        a1: "Ebisale UGX 450,000 buli lusoma 😊 Oyagala okulambula?",
+      },
     }
   },
   referral: {

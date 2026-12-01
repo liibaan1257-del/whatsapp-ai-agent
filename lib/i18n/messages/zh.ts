@@ -344,6 +344,7 @@ export const zh: Messages = {
   stock: {
     title: "库存",
     subtitle: "每件商品还剩多少。销售会自动扣减。",
+    barcodeTaken: "该条码已属于其他商品，请换一个。",
     barcode: "条码",
     lockedTitle: "库存功能包含在 Cashier 和 Full 中",
     lockedBody: "跟踪每件商品的数量：收银和 WhatsApp 订单会自动扣减，您能看到哪些快卖完了，机器人也不会再卖已售罄的商品。",
@@ -948,7 +949,42 @@ export const zh: Messages = {
         service: "汽车保养",
         c1: "换机油多少钱？",
         a1: "换机油 35 美元，约需 30 分钟。明天上午 10 点有空位。需要为您预约吗？"
-      }
+      },
+      restaurant: {
+        name: "Restaurants",
+        plural: "restaurants",
+        service: "food orders and table bookings",
+        c1: "Hi! Do you have pilau today? Can you deliver?",
+        a1: "Yes 😊 Pilau with chicken is UGX 15,000. Where should we deliver, and how many plates?",
+      },
+      shop: {
+        name: "Shops",
+        plural: "shops",
+        service: "orders and deliveries",
+        c1: "Do you have sugar 2kg? How much?",
+        a1: "Yes 😊 Sugar 2kg is UGX 9,000. Shall I write your order?",
+      },
+      supermarket: {
+        name: "Supermarkets",
+        plural: "supermarkets",
+        service: "orders, stock and receipts",
+        c1: "Do you have milk 1L and bread?",
+        a1: "Yes 😊 Milk 1L is UGX 4,000 and bread UGX 5,000. Delivery or pick-up?",
+      },
+      pharmacy: {
+        name: "Pharmacies",
+        plural: "pharmacies",
+        service: "medicine questions and orders",
+        c1: "Do you have Panadol? Are you open now?",
+        a1: "Yes 😊 Panadol is UGX 2,000. We're open until 10 PM. Shall I keep it for you?",
+      },
+      school: {
+        name: "Schools",
+        plural: "schools",
+        service: "fees, enrolment and parent questions",
+        c1: "How much are the fees for primary?",
+        a1: "Primary fees are UGX 450,000 per term 😊 Would you like to book a visit?",
+      },
     }
   },
   referral: {

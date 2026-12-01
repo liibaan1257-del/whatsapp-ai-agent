@@ -23,16 +23,17 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/dashboard/
 
 type Row = { id: string; item: string; quantity: number; low_at: number; barcode: string | null };
 
-export default async function StockPage({ params }: PageProps<"/[lang]/dashboard/stock">) {
+export default async function StockPage({ params, searchParams }: PageProps<"/[lang]/dashboard/stock">) {
   const locale = localeFrom((await params).lang);
+  const barcodeTaken = (await searchParams).err === "barcode";
   return (
     <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
-      <Stock locale={locale} m={getMessages(locale)} />
+      <Stock locale={locale} m={getMessages(locale)} barcodeTaken={barcodeTaken} />
     </Suspense>
   );
 }
 
-async function Stock({ locale, m }: { locale: Locale; m: Messages }) {
+async function Stock({ locale, m, barcodeTaken = false }: { locale: Locale; m: Messages; barcodeTaken?: boolean }) {
   const t = m.stock;
   const owner = await requireOwner("/dashboard/stock");
 
@@ -80,6 +81,12 @@ async function Stock({ locale, m }: { locale: Locale; m: Messages }) {
   return (
     <div className="space-y-6">
       <PageHeader title={t.title} description={t.subtitle} />
+
+      {barcodeTaken ? (
+        <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          {t.barcodeTaken}
+        </p>
+      ) : null}
 
       <div className="grid grid-cols-3 gap-3 sm:max-w-lg">
         <Card>

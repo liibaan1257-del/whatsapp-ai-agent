@@ -343,6 +343,7 @@ export const so: Messages = {
   stock: {
     title: "Stock (Kayd)",
     subtitle: "Inta ka hartay alaab kasta. Iibku si toos ah ayuu uga jarayaa.",
+    barcodeTaken: "Barcode-kan alaab kale ayaa leh. Mid kale isticmaal.",
     barcode: "Barcode",
     lockedTitle: "Stock-gu wuxuu ku jiraa Cashier iyo Full",
     lockedBody: "La soco inta alaab kasta ka hartay: cashirka iyo dalabyada WhatsApp si toos ah ayay uga jaraan, waxaad arkaysaa waxa yaraanaya, bot-kuna ma iibiyo alaabta dhammaatay.",
@@ -945,7 +946,42 @@ export const so: Messages = {
         service: "adeegyada baabuurta",
         c1: "Beddelka saliidda waa immisa?",
         a1: "Beddelka saliiddu waa $35, wuxuuna qaataa 30 daqiiqo. Berri 10:00 ayaa bannaan. Ma kuu qabtaa?"
-      }
+      },
+      restaurant: {
+        name: "Makhaayadaha",
+        plural: "makhaayadaha",
+        service: "dalabyada cuntada iyo miisaska",
+        c1: "Asc! Bariis ma jiraa maanta? Ma keenaysaan?",
+        a1: "Haa 😊 Bariis iyo digaag waa $5. Xaggee ayaan u keenaa, imisa saxan?",
+      },
+      shop: {
+        name: "Dukaamada",
+        plural: "dukaamada",
+        service: "dalabyada iyo keenista",
+        c1: "Sonkor 2kg ma haysaan? Imisa?",
+        a1: "Haa 😊 Sonkor 2kg waa $3. Ma kuu qoraa dalabka?",
+      },
+      supermarket: {
+        name: "Supermarket-yada",
+        plural: "supermarket-yada",
+        service: "dalabyada, stock-ga iyo rasiidka",
+        c1: "Caano 1L iyo rooti ma haysaan?",
+        a1: "Haa 😊 Caano 1L waa $1, rootigu waa $1. Keenis mise adigaa qaadanaya?",
+      },
+      pharmacy: {
+        name: "Farmashiyayaasha",
+        plural: "farmashiyayaasha",
+        service: "su'aalaha daawada iyo dalabyada",
+        c1: "Panadol ma haysaan? Hadda ma furan tihiin?",
+        a1: "Haa 😊 Panadol waa $1. Waxaan furan nahay ilaa 10-ka habeennimo. Ma kuu hayaa?",
+      },
+      school: {
+        name: "Iskuullada",
+        plural: "iskuullada",
+        service: "fiiska, isdiiwaangelinta iyo su'aalaha waalidiinta",
+        c1: "Fiiska dugsiga hoose waa imisa?",
+        a1: "Fiiska dugsiga hoose waa $20 bishii 😊 Ma rabtaa inaad booqato?",
+      },
     }
   },
   referral: {

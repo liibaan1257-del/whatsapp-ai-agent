@@ -344,6 +344,7 @@ export const ru: Messages = {
   stock: {
     title: "Склад",
     subtitle: "Сколько осталось каждого товара. Продажи списываются автоматически.",
+    barcodeTaken: "Этот штрихкод уже у другого товара. Используйте другой.",
     barcode: "Штрихкод",
     lockedTitle: "Склад входит в Cashier и Full",
     lockedBody: "Следите за остатками: касса и заказы в WhatsApp списывают продажи автоматически, вы видите, что заканчивается, а бот перестаёт продавать закончившиеся товары.",
@@ -948,7 +949,42 @@ export const ru: Messages = {
         service: "обслуживание автомобилей",
         c1: "Сколько стоит замена масла?",
         a1: "Замена масла стоит $35 и занимает около 30 минут. Завтра есть место в 10:00. Записать вас?"
-      }
+      },
+      restaurant: {
+        name: "Restaurants",
+        plural: "restaurants",
+        service: "food orders and table bookings",
+        c1: "Hi! Do you have pilau today? Can you deliver?",
+        a1: "Yes 😊 Pilau with chicken is UGX 15,000. Where should we deliver, and how many plates?",
+      },
+      shop: {
+        name: "Shops",
+        plural: "shops",
+        service: "orders and deliveries",
+        c1: "Do you have sugar 2kg? How much?",
+        a1: "Yes 😊 Sugar 2kg is UGX 9,000. Shall I write your order?",
+      },
+      supermarket: {
+        name: "Supermarkets",
+        plural: "supermarkets",
+        service: "orders, stock and receipts",
+        c1: "Do you have milk 1L and bread?",
+        a1: "Yes 😊 Milk 1L is UGX 4,000 and bread UGX 5,000. Delivery or pick-up?",
+      },
+      pharmacy: {
+        name: "Pharmacies",
+        plural: "pharmacies",
+        service: "medicine questions and orders",
+        c1: "Do you have Panadol? Are you open now?",
+        a1: "Yes 😊 Panadol is UGX 2,000. We're open until 10 PM. Shall I keep it for you?",
+      },
+      school: {
+        name: "Schools",
+        plural: "schools",
+        service: "fees, enrolment and parent questions",
+        c1: "How much are the fees for primary?",
+        a1: "Primary fees are UGX 450,000 per term 😊 Would you like to book a visit?",
+      },
     }
   },
   referral: {

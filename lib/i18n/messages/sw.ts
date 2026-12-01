@@ -344,6 +344,7 @@ export const sw: Messages = {
   stock: {
     title: "Stoku",
     subtitle: "Kiasi kilichobaki cha kila bidhaa. Mauzo hupunguza moja kwa moja.",
+    barcodeTaken: "Barcode hii tayari ni ya bidhaa nyingine. Tumia nyingine.",
     barcode: "Barcode",
     lockedTitle: "Stoku iko kwenye Cashier na Full",
     lockedBody: "Fuatilia kiasi cha kila bidhaa: keshia na oda za WhatsApp hupunguza mauzo moja kwa moja, unaona kinachopungua, na bot huacha kuuza bidhaa zilizokwisha.",
@@ -948,7 +949,42 @@ export const sw: Messages = {
         service: "huduma za magari",
         c1: "Kubadilisha oili ni bei gani?",
         a1: "Kubadilisha oili ni $35 na huchukua takriban dakika 30. Kesho saa 4 asubuhi kuna nafasi. Nikupangie?"
-      }
+      },
+      restaurant: {
+        name: "Migahawa",
+        plural: "migahawa",
+        service: "oda za chakula na kuhifadhi meza",
+        c1: "Habari! Leo kuna pilau? Mnaleta?",
+        a1: "Ndiyo 😊 Pilau na kuku ni KES 500. Tulete wapi, sahani ngapi?",
+      },
+      shop: {
+        name: "Maduka",
+        plural: "maduka",
+        service: "oda na usafirishaji",
+        c1: "Mna sukari 2kg? Bei gani?",
+        a1: "Ndiyo 😊 Sukari 2kg ni KES 350. Niandike oda yako?",
+      },
+      supermarket: {
+        name: "Supamaketi",
+        plural: "supamaketi",
+        service: "oda, stoku na risiti",
+        c1: "Mna maziwa 1L na mkate?",
+        a1: "Ndiyo 😊 Maziwa 1L ni KES 120 na mkate KES 70. Tulete au utachukua?",
+      },
+      pharmacy: {
+        name: "Maduka ya dawa",
+        plural: "maduka ya dawa",
+        service: "maswali ya dawa na oda",
+        c1: "Mna Panadol? Mko wazi sasa?",
+        a1: "Ndiyo 😊 Panadol ni KES 50. Tuko wazi hadi saa 4 usiku. Nikuwekee?",
+      },
+      school: {
+        name: "Shule",
+        plural: "shule",
+        service: "ada, usajili na maswali ya wazazi",
+        c1: "Ada ya shule ya msingi ni kiasi gani?",
+        a1: "Ada ni KES 15,000 kwa muhula 😊 Ungependa kuweka miadi ya kutembelea?",
+      },
     }
   },
   referral: {

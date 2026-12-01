@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { redirect } from "next/navigation";
 import { getOwner } from "@/lib/auth/session";
 import { hasInventory, isPaid } from "@/lib/billing";
 import { logger } from "@/lib/logger";
@@ -36,9 +37,11 @@ export async function saveStock(formData: FormData): Promise<void> {
       .from("inventory")
       .update({ quantity, low_at: lowAt, updated_at: new Date().toISOString(), ...(barcode !== undefined ? { barcode } : {}) })
       .eq("id", existing.id);
+    if (error?.code === "23505") redirect("/dashboard/stock?err=barcode");
     if (error) logger.error("stock_update_failed", { code: error.code });
   } else {
     const { error } = await supabase.from("inventory").insert({ business_id: owner.businessId, item, quantity: qty, low_at: lowAt, ...(barcode ? { barcode } : {}) });
+    if (error?.code === "23505") redirect(barcode ? "/dashboard/stock?err=barcode" : "/dashboard/stock");
     if (error) logger.error("stock_insert_failed", { code: error.code });
   }
   refresh();
