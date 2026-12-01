@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { LogOut, Menu, MessageCircle, X } from "lucide-react";
+import { InstallApp } from "@/components/dashboard/install-app";
 import { NAV } from "@/components/dashboard/nav";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { useI18n } from "@/components/i18n/provider";
@@ -63,6 +64,7 @@ function SignOut({ email }: { email: string | null }) {
   const { m } = useI18n();
   return (
     <div className="space-y-3 border-t p-4">
+      <InstallApp />
       <LanguageSwitcher />
       <ThemeToggle />
       <p className="truncate text-xs text-muted-foreground" title={email ?? undefined}>

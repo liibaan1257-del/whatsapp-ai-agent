@@ -508,6 +508,13 @@ export const ar: Messages = {
     deleteGroup: "حذف المجموعة",
     poweredBy: "أيوتو بسيط مع",
   },
+  install: {
+    title: "ثبّت ReplyBooker على هاتفك",
+    button: "تثبيت التطبيق",
+    iosBefore: "اضغط",
+    iosAfter: "ثم \"إضافة إلى الشاشة الرئيسية\".",
+    dismiss: "إغلاق",
+  },
   nav: {
     label: "لوحة التحكم",
     overview: "نظرة عامة",

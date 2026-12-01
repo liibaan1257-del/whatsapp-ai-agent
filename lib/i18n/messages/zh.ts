@@ -509,6 +509,13 @@ export const zh: Messages = {
     deleteGroup: "Delete group",
     poweredBy: "Ayuuto made simple with",
   },
+  install: {
+    title: "在手机上安装 ReplyBooker",
+    button: "安装应用",
+    iosBefore: "点击",
+    iosAfter: "然后选择“添加到主屏幕”。",
+    dismiss: "关闭",
+  },
   nav: {
     label: "控制台",
     overview: "概览",

@@ -511,6 +511,13 @@ export const lg: Messages = {
     deleteGroup: "Sazaamu ekibiina",
     poweredBy: "Ayuuto ennyangu okuva mu",
   },
+  install: {
+    title: "Teeka ReplyBooker ku ssimu yo",
+    button: "Teeka app",
+    iosBefore: "Nyiga",
+    iosAfter: "olwo \"Add to Home Screen\".",
+    dismiss: "Ggalawo",
+  },
   nav: {
     label: "Dashboard",
     overview: "Okulaba okutufu",

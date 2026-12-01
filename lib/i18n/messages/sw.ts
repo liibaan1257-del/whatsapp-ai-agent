@@ -509,6 +509,13 @@ export const sw: Messages = {
     deleteGroup: "Futa kikundi",
     poweredBy: "Ayuuto rahisi kupitia",
   },
+  install: {
+    title: "Sakinisha ReplyBooker kwenye simu yako",
+    button: "Sakinisha programu",
+    iosBefore: "Gusa",
+    iosAfter: "kisha \"Add to Home Screen\".",
+    dismiss: "Funga",
+  },
   nav: {
     label: "Dashibodi",
     overview: "Muhtasari",

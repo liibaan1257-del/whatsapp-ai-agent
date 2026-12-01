@@ -509,6 +509,13 @@ export const ru: Messages = {
     deleteGroup: "Delete group",
     poweredBy: "Ayuuto made simple with",
   },
+  install: {
+    title: "Установите ReplyBooker на телефон",
+    button: "Установить приложение",
+    iosBefore: "Нажмите",
+    iosAfter: "затем «На экран Домой».",
+    dismiss: "Закрыть",
+  },
   nav: {
     label: "Панель управления",
     overview: "Обзор",

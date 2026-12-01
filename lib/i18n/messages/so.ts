@@ -508,6 +508,13 @@ export const so: Messages = {
     deleteGroup: "Tirtir kooxda",
     poweredBy: "Ayuuto fudud oo ay suurtagelisay",
   },
+  install: {
+    title: "Ku rakib ReplyBooker taleefankaaga",
+    button: "Ku rakib app-ka",
+    iosBefore: "Riix",
+    iosAfter: "kadibna \"Add to Home Screen\".",
+    dismiss: "Xir",
+  },
   nav: {
     label: "Dashboard",
     overview: "Guud ahaan",

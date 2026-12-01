@@ -508,6 +508,13 @@ export const es: Messages = {
     deleteGroup: "Delete group",
     poweredBy: "Ayuuto made simple with",
   },
+  install: {
+    title: "Instala ReplyBooker en tu teléfono",
+    button: "Instalar app",
+    iosBefore: "Toca",
+    iosAfter: "y luego \"Añadir a pantalla de inicio\".",
+    dismiss: "Cerrar",
+  },
   nav: {
     label: "Panel",
     overview: "Resumen",

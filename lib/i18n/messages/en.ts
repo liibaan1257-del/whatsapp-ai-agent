@@ -507,6 +507,13 @@ export const en = {
     deleteGroup: "Delete group",
     poweredBy: "Ayuuto made simple with",
   },
+  install: {
+    title: "Install ReplyBooker on your phone",
+    button: "Install app",
+    iosBefore: "Tap",
+    iosAfter: "then \"Add to Home Screen\".",
+    dismiss: "Close",
+  },
   nav: {
     label: "Dashboard",
     overview: "Overview",
