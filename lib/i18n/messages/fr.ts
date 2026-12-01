@@ -513,6 +513,7 @@ export const fr: Messages = {
     button: "Installer l'app",
     iosBefore: "Touchez",
     iosAfter: "puis « Sur l'écran d'accueil ».",
+    androidHint: "Ouvrez le menu du navigateur ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
     dismiss: "Fermer",
   },
   nav: {

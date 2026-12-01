@@ -513,6 +513,7 @@ export const es: Messages = {
     button: "Instalar app",
     iosBefore: "Toca",
     iosAfter: "y luego \"Añadir a pantalla de inicio\".",
+    androidHint: "Abre el menú del navegador ⋮ y toca \"Instalar app\" o \"Añadir a pantalla de inicio\".",
     dismiss: "Cerrar",
   },
   nav: {

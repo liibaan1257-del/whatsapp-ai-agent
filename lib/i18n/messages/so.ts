@@ -513,6 +513,7 @@ export const so: Messages = {
     button: "Ku rakib app-ka",
     iosBefore: "Riix",
     iosAfter: "kadibna \"Add to Home Screen\".",
+    androidHint: "Fur menu-ga browser-ka ⋮ kadibna riix \"Install app\" ama \"Add to Home screen\".",
     dismiss: "Xir",
   },
   nav: {

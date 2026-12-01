@@ -513,6 +513,7 @@ export const de: Messages = {
     button: "App installieren",
     iosBefore: "Tippe auf",
     iosAfter: "und dann „Zum Home-Bildschirm“.",
+    androidHint: "Öffne das Browsermenü ⋮ und tippe auf „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
     dismiss: "Schließen",
   },
   nav: {

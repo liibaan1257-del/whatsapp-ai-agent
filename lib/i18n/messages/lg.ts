@@ -516,6 +516,7 @@ export const lg: Messages = {
     button: "Teeka app",
     iosBefore: "Nyiga",
     iosAfter: "olwo \"Add to Home Screen\".",
+    androidHint: "Ggulawo menu ya browser ⋮ onyige \"Install app\" oba \"Add to Home screen\".",
     dismiss: "Ggalawo",
   },
   nav: {

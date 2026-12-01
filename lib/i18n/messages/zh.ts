@@ -514,6 +514,7 @@ export const zh: Messages = {
     button: "安装应用",
     iosBefore: "点击",
     iosAfter: "然后选择“添加到主屏幕”。",
+    androidHint: "打开浏览器菜单 ⋮，点击“安装应用”或“添加到主屏幕”。",
     dismiss: "关闭",
   },
   nav: {

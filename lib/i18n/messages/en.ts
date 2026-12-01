@@ -512,6 +512,7 @@ export const en = {
     button: "Install app",
     iosBefore: "Tap",
     iosAfter: "then \"Add to Home Screen\".",
+    androidHint: "Open the browser menu ⋮ and tap \"Install app\" or \"Add to Home screen\".",
     dismiss: "Close",
   },
   nav: {

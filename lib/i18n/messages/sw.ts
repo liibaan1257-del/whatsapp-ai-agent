@@ -514,6 +514,7 @@ export const sw: Messages = {
     button: "Sakinisha programu",
     iosBefore: "Gusa",
     iosAfter: "kisha \"Add to Home Screen\".",
+    androidHint: "Fungua menyu ya kivinjari ⋮ kisha gusa \"Install app\" au \"Add to Home screen\".",
     dismiss: "Funga",
   },
   nav: {

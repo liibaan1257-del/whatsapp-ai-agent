@@ -27,11 +27,12 @@ export function InstallApp() {
     } catch {
       /* storage blocked */
     }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
     if (standalone || dismissed) return;
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
     /* eslint-disable react-hooks/set-state-in-effect */
     setIos(isIos);
-    setHidden(!isIos);
+    setHidden(false);
     /* eslint-enable react-hooks/set-state-in-effect */
     const onPrompt = (e: Event) => {
       e.preventDefault();
@@ -84,7 +85,9 @@ export function InstallApp() {
         <p className="mt-1 text-xs text-muted-foreground">
           {t.iosBefore} <Share className="inline size-3.5 align-text-bottom" aria-label="Share" /> {t.iosAfter}
         </p>
-      ) : null}
+      ) : (
+        <p className="mt-1 text-xs text-muted-foreground">{t.androidHint}</p>
+      )}
     </div>
   );
 }
