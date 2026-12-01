@@ -102,7 +102,7 @@ export function SomaliLanding({ slug }: { slug: SomaliPageSlug }) {
                 {p.chat.map((c, i) => (
                   <div key={i} className={c.from === "customer" ? "flex justify-end" : "flex justify-start"}>
                     <div className={c.from === "customer" ? "max-w-[85%] rounded-xl bg-brand/20 px-3.5 py-2 shadow-xs" : "max-w-[85%] rounded-xl bg-background px-3.5 py-2 shadow-xs"}>
-                      <p>{c.text}</p>
+                      <p className="whitespace-pre-line">{c.text}</p>
                       {c.booked ? (
                         <p className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-brand/15 px-2 py-0.5 text-xs font-medium text-brand">
                           <CalendarCheck className="size-3" />

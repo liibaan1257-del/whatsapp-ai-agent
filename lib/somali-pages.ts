@@ -43,7 +43,7 @@ export const SOMALI_STEPS: { title: string; text: string }[] = [
 
 const PRICE_FAQ: Faq = {
   q: "Immisa ayay ku kacaysaa?",
-  a: `Cashir (cashir + buugga deynta) waa $${PRICES_USD.cashier} bishii, Full (wax walba, bot AI-na ku jiro) waa $${PRICES_USD.starter} bishii ama $${YEARLY_PRICES_USD.starter} sannadkii (500 jawaabood AI). Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada oo dhan ayaa laguu celinayaa. Ku xidhidda WhatsApp-ku waxay bilaabantaa marka aad bixiso bisha 1aad.`,
+  a: `Cashier waa $${PRICES_USD.cashier} bishii ama $${YEARLY_PRICES_USD.cashier} sannadkii: cashir online iyo offline, rasiid, stock, warbixin iyo buugga deynta. Full waa $${PRICES_USD.starter} bishii ama $${YEARLY_PRICES_USD.starter} sannadkii: wax walba iyo bot-ka WhatsApp AI (500 jawaabood bishii). Dejintu waa bilaash, waxaana jira dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada oo dhan ayaa laguu celinayaa.`,
 };
 
 const NUMBER_FAQ: Faq = {
@@ -415,6 +415,159 @@ export const SOMALI_PAGES = {
       },
     ],
   },
+
+  "cashir-app-soomaali": {
+    path: "/cashir-app-soomaali",
+    title: "Cashir app Af-Soomaali ah: iib, rasiid iyo stock, xitaa internet la'aan",
+    description:
+      "Cashir (POS) Af-Soomaali ah oo taleefankaaga ku shaqeeya: iibka diiwaangeli, rasiid lambar leh bixi, stock-ga la soco, faa'iidadana arag. Offline wuu shaqeeyaa. $10 bishii, dejin bilaash.",
+    kicker: "Cashir · POS · Offline",
+    intro:
+      "Ka tag buugga iyo xisaabta gacanta. ReplyBooker waa cashir Af-Soomaali ah oo taleefan kasta ku shaqeeya: taabo alaabta, rasiid bixi, iib kastana stock-ga ayuu ka jarayaa. Internet-ku haddii uu go'o, sii iibi, marka uu soo noqdana wuu is-cusbooneysiinayaa.",
+    chatLabel: "Rasiid macmiil loo diray WhatsApp",
+    chatName: "Makhaayadda Barwaaqo",
+    chat: [
+      { from: "bot", text: "🧾 Rasiid #24 · Makhaayadda Barwaaqo\n2 × Shawarma = 20,000\n1 × Shaah = 1,000\nWadarta: UGX 21,000\nMahadsanid! 💚" },
+      { from: "customer", text: "Mahadsanid, rasiidka waan helay 👍" },
+    ],
+    benefitsTitle: "Waxa cashirku kuu qabanayo",
+    benefits: [
+      "Iib degdeg ah: taabo alaabta, + iyo − ayaa tirada beddela",
+      "Rasiid lambar leh: daabac ama WhatsApp ugu dir macmiilka",
+      "Offline: internet la'aan sii iibi, wuuna is-cusbooneysiinayaa",
+      "Stock: iib kasta wuu ka jaraa, digniinna wuu ku siinayaa marka alaab yaraato",
+      "Warbixin: iibka maanta, 7 iyo 30 maalmood, iyo faa'iidada",
+      "Kharashaad: kiro, mushahar, alaab-iibsi, si aad u aragto faa'iidada dhabta ah",
+    ],
+    stepsTitle: "Sida loo bilaabo",
+    steps: [
+      { title: "Isdiiwaangeli", text: "Gal replybooker.com/so/signup oo samee akoon (email, password iyo lambarkaaga WhatsApp). Hal daqiiqo ayay qaadanaysaa." },
+      { title: "Dooro nooca ganacsigaaga", text: "Hal riix: makhaayad, dukaan, supermarket, farmashiye… Alaab iyo qiimo tusaale ah ayaa la gelinayaa, adiguna ku beddel kuwaaga." },
+      { title: "Iibi oo rasiid bixi", text: "Cashirka gal, taabo alaabta, kadib \"Diiwaangeli iibka\". Rasiid lambar leh ayaa soo baxaya: daabac ama WhatsApp ku dir." },
+      { title: "Arag faa'iidada", text: "Warbixinta ka arag iibka maanta, alaabta ugu iibka badan, kharashka iyo faa'iidada dhabta ah." },
+    ],
+    faq: [
+      { q: "Ma u baahanahay computer ama mashiin gaar ah?", a: "Maya. Taleefan kasta oo browser leh (Chrome, Safari) ayuu ku shaqeeyaa. Haddii aad rabto, printer rasiid ah waad ku xiri kartaa." },
+      { q: "Internet-ku haddii uu go'o maxaa dhacaya?", a: "Sii iibi. Iibka taleefanka ayaa lagu kaydinayaa, marka internet-ku soo noqdana si toos ah ayaa loo dirayaa. Waxba kuma lumayaan." },
+      { q: "Lacagta dalkayga ma isticmaali karaa?", a: "Haa: USD, UGX, KES, ETB, SOS iyo lacag kasta. Xogta ganacsiga ayaad ka dooranaysaa." },
+      PRICE_FAQ,
+    ],
+  },
+  "app-stock-dukaan": {
+    path: "/app-stock-dukaan",
+    title: "App stock dukaan: ogow inta alaab kasta ka hartay",
+    description:
+      "App stock (kayd) Af-Soomaali ah oo dukaankaaga u gaar ah: iib kasta stock-ga ayuu ka jaraa, digniin ayuu ku siiyaa marka alaab yaraato, barcode-na wuu akhriyaa. Cashir iyo warbixin ayuu la socdaa.",
+    kicker: "Stock · Kayd · Dukaan",
+    intro:
+      "Ma ogtahay imisa kiish oo bariis ah ayaa kuu haray? ReplyBooker wuxuu la socdaa stock-ga alaab kasta: iib kasta oo cashirka ama WhatsApp-ka ka yimaada wuu ka jaraa, marka alaab yaraatana wuu kuu sheegayaa, si aadan macmiil u waayin.",
+    chatLabel: "Digniin stock oo mulkiilaha loo diray",
+    chatName: "ReplyBooker",
+    chat: [
+      { from: "bot", text: "⚠️ Stock-gu wuu yaraaday\n• Sonkor 2kg: 4 ayaa haray\n• Caano 1L: 0 (dhammaaday)\nKu dar: replybooker.com/dashboard/stock" },
+      { from: "customer", text: "Mahadsanid, berri ayaan dalbanayaa 👍" },
+    ],
+    benefitsTitle: "Maxaad u isticmaashaa",
+    benefits: [
+      "Iib kasta si toos ah ayuu stock-ga uga jaraa (cashir iyo WhatsApp)",
+      "Digniin marka alaab yaraato, si aad wakhti ugu dalbato",
+      "Bot-ku ma iibiyo alaabta dhammaatay",
+      "Barcode: kamarada taleefanka ama scanner ku akhri",
+      "\"+ Ku dar\" marka alaab cusub timaado, \"Dhig\" marka aad gacanta ku tiriso",
+      "Warbixin: alaabta ugu iibka badan iyo faa'iidada",
+    ],
+    stepsTitle: "Sida loo bilaabo",
+    steps: [
+      { title: "Isdiiwaangeli", text: "Gal replybooker.com/so/signup oo samee akoon (email, password iyo lambarkaaga WhatsApp). Hal daqiiqo ayay qaadanaysaa." },
+      { title: "Dooro nooca ganacsigaaga", text: "Hal riix: makhaayad, dukaan, supermarket, farmashiye… Alaab iyo qiimo tusaale ah ayaa la gelinayaa, adiguna ku beddel kuwaaga." },
+      { title: "Iibi oo rasiid bixi", text: "Cashirka gal, taabo alaabta, kadib \"Diiwaangeli iibka\". Rasiid lambar leh ayaa soo baxaya: daabac ama WhatsApp ku dir." },
+      { title: "Arag faa'iidada", text: "Warbixinta ka arag iibka maanta, alaabta ugu iibka badan, kharashka iyo faa'iidada dhabta ah." },
+    ],
+    faq: [
+      { q: "Alaab badan ma geli karaa hal mar?", a: "Haa. Bogga Stock, tirada ku qor alaab kasta agteeda, kadib hal mar riix \"Kaydi dhammaan\"." },
+      { q: "Laamo badan ma leeyahay stock gooni ah?", a: "Hadda stock-gu waa mid laamaha oo dhan, laakiin iibka laan kasta waa la kala saarayaa (qorshaha Full)." },
+      { q: "Barcode ma ku shaqeeyaa iPhone?", a: "Kamarada barcode-ku waxay ku shaqeysaa Chrome (Android). iPhone-ka, scanner USB ah isticmaal ama lambarka gacanta ku qor." },
+      PRICE_FAQ,
+    ],
+  },
+  "cashier-app-uganda": {
+    path: "/cashier-app-uganda",
+    title: "Cashier app for shops and restaurants in Uganda (works offline)",
+    description:
+      "A simple POS cashier for Uganda on any phone: ring up sales in UGX, give numbered receipts on WhatsApp, track stock and profit, and keep selling when the internet drops. Pay by MTN or Airtel Mobile Money. Free setup.",
+    kicker: "Cashier · POS · Uganda",
+    intro:
+      "Stop writing sales in a book. ReplyBooker is a cashier for shops, restaurants and supermarkets in Kampala and across Uganda: tap items, give a receipt on WhatsApp, and every sale updates your stock. No internet? Keep selling, it syncs when you're back online.",
+    chatLabel: "A receipt sent to a customer on WhatsApp",
+    chatName: "Barwaaqo Restaurant",
+    chat: [
+      { from: "bot", text: "🧾 Receipt #24 · Barwaaqo Restaurant\n2 × Shawarma = 20,000\n1 × Tea = 1,000\nTotal: UGX 21,000\nThank you! 💚" },
+      { from: "customer", text: "Got it, thank you 👍" },
+    ],
+    benefitsTitle: "What it does for you",
+    benefits: [
+      "Fast selling: tap items, + and − change the quantity",
+      "Numbered receipts: print or send on WhatsApp",
+      "Works offline and syncs when the internet is back",
+      "Stock with low-stock alerts",
+      "Daily, 7-day and 30-day sales reports and profit",
+      "Prices in UGX; pay by MTN or Airtel Mobile Money",
+    ],
+    stepsTitle: "How to start",
+    steps: [
+      { title: "Sign up", text: "Go to replybooker.com/en/signup and create an account (email, password and your WhatsApp number). It takes one minute." },
+      { title: "Pick your business type", text: "One tap: restaurant, shop, supermarket, pharmacy… Typical items and prices in UGX are filled in, and you change them to your own." },
+      { title: "Sell and give receipts", text: "Open the cashier, tap items, then \"Record sale\". A numbered receipt appears: print it or send it on WhatsApp." },
+      { title: "See your profit", text: "Reports show today's sales, best sellers, expenses and your real profit." },
+    ],
+    lang: "en",
+    faq: [
+      { q: "Do I need a computer or a special machine?", a: "No. It works on any phone with a browser (Chrome, Safari). You can connect a receipt printer if you want." },
+      { q: "What happens when the internet goes off?", a: "Keep selling. Sales are saved on the phone and sent automatically when the internet is back. Nothing is lost." },
+      { q: "Can I pay with Mobile Money?", a: "Yes: MTN Mobile Money or Airtel Money in Uganda (also EVC Plus and Dahabshiil)." },
+      { q: "How much does it cost?", a: `Cashier is $${PRICES_USD.cashier}/month or $${YEARLY_PRICES_USD.cashier}/year (online and offline cashier, receipts, stock, reports, debt book). Full is $${PRICES_USD.starter}/month and adds the WhatsApp AI bot. Free setup and a 7-day money-back guarantee.` },
+    ],
+  },
+  "whatsapp-bot-uganda": {
+    path: "/whatsapp-bot-uganda",
+    title: "WhatsApp bot for businesses in Uganda: answers in English and Luganda 24/7",
+    description:
+      "An AI assistant on your WhatsApp that answers customers in English, Luganda and Swahili 24/7, gives your prices in UGX, takes orders and books appointments. Free setup in Kampala, pay by Mobile Money.",
+    kicker: "WhatsApp AI · Uganda",
+    intro:
+      "Customers message you at night and on busy days, and some never get a reply. ReplyBooker answers them on WhatsApp in their own language (English, Luganda, Swahili and more), tells them your prices in UGX, takes their order and books their appointment, even while you sleep.",
+    chatLabel: "A customer asking on WhatsApp",
+    chatName: "Supermarket Nasra",
+    chat: [
+      { from: "customer", text: "Mulimu sukaali 2kg? Ssente meka?" },
+      { from: "bot", text: "Yee 😊 Sukaali 2kg: UGX 9,000. Njagala nkuwandiikire order?" },
+      { from: "customer", text: "Yee, 2 please, deliver to Kisenyi" },
+      { from: "bot", text: "✅ Order received: 2 × Sugar 2kg = UGX 18,000. We'll deliver to Kisenyi 🛵" },
+    ],
+    benefitsTitle: "What it does for you",
+    benefits: [
+      "Answers 24/7 in English, Luganda, Swahili and Somali",
+      "Gives your exact prices in UGX, never invents them",
+      "Takes orders and books appointments, then tells you on WhatsApp",
+      "Reminds customers the day before their appointment",
+      "Cashier, stock and reports included",
+      "Free setup; pay by MTN or Airtel Mobile Money",
+    ],
+    stepsTitle: "How to start",
+    steps: [
+      { title: "Sign up", text: "Go to replybooker.com/en/signup and create an account (email, password and your WhatsApp number). It takes one minute." },
+      { title: "Pick your business type", text: "One tap: restaurant, shop, supermarket, pharmacy… Typical items and prices in UGX are filled in, and you change them to your own." },
+      { title: "Sell and give receipts", text: "Open the cashier, tap items, then \"Record sale\". A numbered receipt appears: print it or send it on WhatsApp." },
+      { title: "See your profit", text: "Reports show today's sales, best sellers, expenses and your real profit." },
+    ],
+    lang: "en",
+    faq: [
+      { q: "Does it really speak Luganda?", a: "Yes. The bot replies in the language the customer writes in: Luganda, English, Swahili, Somali and more." },
+      { q: "Which WhatsApp number does it use?", a: "A business number connected to Meta's official WhatsApp Business API. That number can't be in the WhatsApp app at the same time, so a second SIM is best. We set it up with you." },
+      { q: "Can I see the conversations?", a: "Yes. Every conversation is in your dashboard, and you get a WhatsApp or email alert for each new order or booking." },
+      { q: "How much does it cost?", a: `Full (WhatsApp AI bot plus cashier, stock and reports) is $${PRICES_USD.starter}/month or $${YEARLY_PRICES_USD.starter}/year. Cashier only is $${PRICES_USD.cashier}/month. Free setup and a 7-day money-back guarantee.` },
+    ],
+  },
 } satisfies Record<string, SomaliPage>;
 
 export type SomaliPageSlug = keyof typeof SOMALI_PAGES;
@@ -429,7 +582,13 @@ export const SOMALI_LINKS: { path: string; label: string }[] = [
   { path: "/bot-whatsapp-makhaayad", label: "Bot WhatsApp makhaayad" },
   { path: "/ballan-qabsasho-whatsapp", label: "Ballan qabsasho WhatsApp" },
   { path: "/buugga-deynta", label: "Buugga Deynta" },
+  { path: "/cashir-app-soomaali", label: "Cashir app Af-Soomaali" },
+  { path: "/app-stock-dukaan", label: "App stock dukaan" },
 ];
 
 /** English landing pages built with the same component (sitemap). */
-export const ENGLISH_LINKS: { path: string; label: string }[] = [{ path: "/debt-book-app", label: "Debt book app" }];
+export const ENGLISH_LINKS: { path: string; label: string }[] = [
+  { path: "/debt-book-app", label: "Debt book app" },
+  { path: "/cashier-app-uganda", label: "Cashier app Uganda" },
+  { path: "/whatsapp-bot-uganda", label: "WhatsApp bot Uganda" },
+];
