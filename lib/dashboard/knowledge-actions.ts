@@ -71,6 +71,8 @@ export async function saveKnowledge(payload: unknown): Promise<KnowledgeState> {
       reminder_template: k.reminder_template,
       reminder_template_lang: k.reminder_template_lang,
       ai_enabled: k.ai_enabled,
+      welcome_video_url: k.welcome_video_url || null,
+      welcome_video_caption: k.welcome_video_caption,
     })
     .eq("owner_id", owner.id);
 

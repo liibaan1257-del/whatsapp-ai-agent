@@ -7,6 +7,7 @@ import {
   parseInbound,
   safeEqual,
   sendText,
+  sendVideo,
   verifySignature,
   type InboundMessage,
   type SendError,
@@ -101,7 +102,7 @@ async function processMessages(messages: InboundMessage[]) {
       // Route by the business's WhatsApp phone number id (set on the Knowledge page).
       const { data: business } = await db
         .from("business_knowledge")
-        .select("id")
+        .select("id, welcome_video_url, welcome_video_caption")
         .eq("whatsapp_phone_number_id", m.phoneNumberId)
         .maybeSingle();
       if (!business) {
@@ -111,6 +112,24 @@ async function processMessages(messages: InboundMessage[]) {
       }
 
       const onSendError = (error: SendError) => recordEvent("send_failed", describeSendError(error));
+
+      // Welcome video: on a customer's very first message to this business, send
+      // the configured video once, before anything else. "First" = no existing
+      // conversation yet (the engine creates it below).
+      if (business.welcome_video_url) {
+        const { data: existing } = await db
+          .from("conversations")
+          .select("id")
+          .eq("business_id", business.id)
+          .eq("channel", "whatsapp")
+          .eq("customer_phone", m.from)
+          .maybeSingle();
+        if (!existing) {
+          if (await sendVideo(m.phoneNumberId, m.from, business.welcome_video_url, business.welcome_video_caption, onSendError)) {
+            await recordEvent("welcome_video");
+          }
+        }
+      }
 
       if (m.text === null) {
         await sendText(m.phoneNumberId, m.from, UNSUPPORTED_REPLY, onSendError);

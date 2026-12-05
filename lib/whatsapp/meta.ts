@@ -135,6 +135,53 @@ export async function sendText(
   }
 }
 
+/** WhatsApp's limit for a media caption. */
+const MAX_CAPTION = 1024;
+
+/**
+ * Sends a video message from the business's number by public https link
+ * (e.g. an .mp4). Used for the automatic welcome video on a customer's first
+ * message. Returns false (and logs) on failure, like sendText.
+ */
+export async function sendVideo(
+  phoneNumberId: string,
+  to: string,
+  link: string,
+  caption?: string | null,
+  onError?: (error: SendError) => void | Promise<void>,
+): Promise<boolean> {
+  const token = serverEnv.whatsappAccessToken();
+  if (!token) {
+    logger.warn("whatsapp_send_skipped", { reason: "WHATSAPP_ACCESS_TOKEN not set" });
+    await onError?.({ reason: "WHATSAPP_ACCESS_TOKEN not set" });
+    return false;
+  }
+  const base = (process.env.WHATSAPP_API_BASE ?? "https://graph.facebook.com").replace(/\/+$/, "");
+  const url = `${base}/${serverEnv.whatsappGraphVersion()}/${encodeURIComponent(phoneNumberId)}/messages`;
+  const trimmed = caption?.trim();
+  const video: { link: string; caption?: string } = { link };
+  if (trimmed) video.caption = trimmed.slice(0, MAX_CAPTION);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", to, type: "video", video }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) {
+      const detail = await res.json().catch(() => null);
+      logger.error("whatsapp_video_failed", { status: res.status, code: detail?.error?.code, type: detail?.error?.type });
+      await onError?.({ status: res.status, code: detail?.error?.code, reason: detail?.error?.type });
+      return false;
+    }
+    return true;
+  } catch (error) {
+    logger.error("whatsapp_video_failed", { error: error instanceof Error ? error.message : String(error) });
+    await onError?.({ reason: error instanceof Error ? error.name : "network_error" });
+    return false;
+  }
+}
+
 /**
  * Sends an approved message template (needed outside WhatsApp's 24-hour
  * window). Body parameters fill {{1}}, {{2}}, … in order.

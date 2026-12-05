@@ -94,6 +94,8 @@ export function KnowledgeForm({
   const [reminders, setReminders] = useState(initial.reminders_enabled);
   const [template, setTemplate] = useState(initial.reminder_template);
   const [templateLang, setTemplateLang] = useState(initial.reminder_template_lang);
+  const [welcomeVideo, setWelcomeVideo] = useState(initial.welcome_video_url ?? "");
+  const [welcomeCaption, setWelcomeCaption] = useState(initial.welcome_video_caption);
   const [state, setState] = useState<KnowledgeState>({});
   const [pending, startTransition] = useTransition();
   const fe = state.fieldErrors ?? {};
@@ -115,8 +117,10 @@ export function KnowledgeForm({
       reminders_enabled: reminders,
       reminder_template: template.trim(),
       reminder_template_lang: templateLang.trim(),
+      welcome_video_url: welcomeVideo.trim() || null,
+      welcome_video_caption: welcomeCaption,
     }),
-    [name, description, timezone, currency, timeFormat, aiEnabled, services, hours, faqs, policy, phoneId, twilioNumber, reminders, template, templateLang],
+    [name, description, timezone, currency, timeFormat, aiEnabled, services, hours, faqs, policy, phoneId, twilioNumber, reminders, template, templateLang, welcomeVideo, welcomeCaption],
   );
   const preview = useMemo(() => describeBusiness({ ...(payload as unknown as Knowledge), id: initial.id }), [payload, initial.id]);
 
@@ -330,6 +334,41 @@ export function KnowledgeForm({
             onChange={(e) => setPolicy(e.target.value)}
             placeholder={t.policyPlaceholder}
           />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t.welcomeVideoTitle}</CardTitle>
+          <CardDescription>{t.welcomeVideoHint}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="welcome_video_url">{t.welcomeVideoUrl}</Label>
+            <Input
+              id="welcome_video_url"
+              dir="ltr"
+              type="url"
+              inputMode="url"
+              value={welcomeVideo}
+              maxLength={2048}
+              onChange={(e) => setWelcomeVideo(e.target.value.trim())}
+              placeholder="https://.../welcome.mp4"
+              aria-invalid={fe.welcome_video_url ? true : undefined}
+            />
+            <ErrorText msg={fe.welcome_video_url} />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="welcome_video_caption">{t.welcomeVideoCaption}</Label>
+            <Textarea
+              id="welcome_video_caption"
+              value={welcomeCaption}
+              maxLength={1024}
+              onChange={(e) => setWelcomeCaption(e.target.value)}
+              placeholder={t.welcomeVideoCaptionPlaceholder}
+            />
+          </div>
+          <p className="text-xs text-muted-foreground">{t.welcomeVideoNote}</p>
         </CardContent>
       </Card>
 

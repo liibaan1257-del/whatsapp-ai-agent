@@ -63,6 +63,15 @@ export const knowledgeSchema = z.object({
     .nullable()
     .default(null),
   ai_enabled: z.boolean().default(true),
+  // Welcome video: a public https link (e.g. an .mp4) the bot sends automatically
+  // the first time a new customer messages, with an optional caption.
+  welcome_video_url: z
+    .preprocess(
+      (v) => (typeof v === "string" && v.trim() === "" ? null : v),
+      z.string().trim().max(2048).regex(/^https:\/\/\S+$/, "Use a full https:// video link.").nullable(),
+    )
+    .default(null),
+  welcome_video_caption: z.string().trim().max(1024).default(""),
   // Appointment reminders (sent by the daily job a day before).
   reminders_enabled: z.boolean().default(true),
   reminder_template: z
