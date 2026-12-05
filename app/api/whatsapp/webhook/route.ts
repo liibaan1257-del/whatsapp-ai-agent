@@ -148,6 +148,12 @@ async function processMessages(messages: InboundMessage[]) {
       });
       if (result.status === "replied") {
         if (await sendText(m.phoneNumberId, m.from, result.reply, onSendError)) await recordEvent("replied");
+        // A topic video the AI chose to send, after the text reply.
+        if (result.video) {
+          if (await sendVideo(m.phoneNumberId, m.from, result.video.url, result.video.caption, onSendError)) {
+            await recordEvent("topic_video");
+          }
+        }
       } else {
         logger.info("webhook_no_reply", { status: result.status, conversationId: result.conversationId });
         await recordEvent("no_reply", result.status);

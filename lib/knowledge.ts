@@ -36,6 +36,12 @@ export const faqSchema = z.object({
   answer: z.string().trim().min(1, "Answer is required.").max(2000),
 });
 
+export const topicVideoSchema = z.object({
+  title: z.string().trim().min(1, "Title is required.").max(100),
+  url: z.string().trim().max(2048).regex(/^https:\/\/\S+$/, "Use a full https:// video link."),
+  caption: z.string().trim().max(1024).default(""),
+});
+
 export const knowledgeSchema = z.object({
   business_name: z.string().trim().max(120).default(""),
   description: z.string().trim().max(2000).default(""),
@@ -72,6 +78,9 @@ export const knowledgeSchema = z.object({
     )
     .default(null),
   welcome_video_caption: z.string().trim().max(1024).default(""),
+  // Topic/course videos the bot can send mid-conversation when a customer asks
+  // for that topic. The AI picks one by its title; the webhook sends the video.
+  topic_videos: z.array(topicVideoSchema).max(50).default([]),
   // Appointment reminders (sent by the daily job a day before).
   reminders_enabled: z.boolean().default(true),
   reminder_template: z
@@ -89,6 +98,7 @@ export const knowledgeSchema = z.object({
 export type Service = z.infer<typeof serviceSchema>;
 export type Opening = z.infer<typeof openingSchema>;
 export type Faq = z.infer<typeof faqSchema>;
+export type TopicVideo = z.infer<typeof topicVideoSchema>;
 /** soldOut: items whose stock is 0 (filled in by the agent engine, never stored on the row). */
 export type Knowledge = z.infer<typeof knowledgeSchema> & { id: string; soldOut?: string[] };
 export type TimeFormat = Knowledge["time_format"];

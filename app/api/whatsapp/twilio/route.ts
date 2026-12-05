@@ -3,7 +3,7 @@ import { handleCustomerMessage } from "@/lib/agent/engine";
 import { serverEnv } from "@/lib/env";
 import { logger } from "@/lib/logger";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { parseTwilioInbound, sendTwilioText, verifyTwilioSignature, type TwilioInbound } from "@/lib/whatsapp/twilio";
+import { parseTwilioInbound, sendTwilioText, sendTwilioVideo, verifyTwilioSignature, type TwilioInbound } from "@/lib/whatsapp/twilio";
 
 /** Time for the AI and the reply after Twilio has its answer (seconds). */
 export const maxDuration = 60;
@@ -58,15 +58,29 @@ export async function POST(request: NextRequest) {
 async function processMessage(m: TwilioInbound) {
   try {
     // Route by the business's Twilio WhatsApp number (set on the Knowledge page).
-    const { data: business } = await createAdminClient()
+    const db = createAdminClient();
+    const { data: business } = await db
       .from("business_knowledge")
-      .select("id")
+      .select("id, welcome_video_url, welcome_video_caption")
       .eq("twilio_whatsapp_number", m.to)
       .maybeSingle();
     if (!business) {
       logger.warn("twilio_unknown_number", { to: m.to });
       return;
     }
+
+    // Welcome video on the customer's first message (no conversation yet).
+    if (business.welcome_video_url) {
+      const { data: existing } = await db
+        .from("conversations")
+        .select("id")
+        .eq("business_id", business.id)
+        .eq("channel", "whatsapp")
+        .eq("customer_phone", m.from)
+        .maybeSingle();
+      if (!existing) await sendTwilioVideo(m.to, m.from, business.welcome_video_url, business.welcome_video_caption);
+    }
+
     if (m.text === null) {
       await sendTwilioText(m.to, m.from, UNSUPPORTED_REPLY);
       logger.info("twilio_unsupported_type");
@@ -81,8 +95,10 @@ async function processMessage(m: TwilioInbound) {
       externalId: m.messageId,
       provider: "twilio",
     });
-    if (result.status === "replied") await sendTwilioText(m.to, m.from, result.reply);
-    else logger.info("twilio_no_reply", { status: result.status, conversationId: result.conversationId });
+    if (result.status === "replied") {
+      await sendTwilioText(m.to, m.from, result.reply);
+      if (result.video) await sendTwilioVideo(m.to, m.from, result.video.url, result.video.caption);
+    } else logger.info("twilio_no_reply", { status: result.status, conversationId: result.conversationId });
   } catch (error) {
     logger.error("twilio_processing_failed", { error: error instanceof Error ? error.message : String(error) });
   }

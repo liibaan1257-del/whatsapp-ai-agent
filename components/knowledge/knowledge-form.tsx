@@ -11,7 +11,7 @@ import { describeBusiness } from "@/lib/ai/prompt";
 import { useI18n } from "@/components/i18n/provider";
 import { saveKnowledge, type KnowledgeState } from "@/lib/dashboard/knowledge-actions";
 import { fmt } from "@/lib/i18n/config";
-import { DAYS, type Day, type Faq, type Knowledge, type Service, type TimeFormat } from "@/lib/knowledge";
+import { DAYS, type Day, type Faq, type Knowledge, type Service, type TimeFormat, type TopicVideo } from "@/lib/knowledge";
 import { cn } from "@/lib/utils";
 
 type Hours = Record<Day, { open: boolean; from: string; to: string }>;
@@ -96,6 +96,7 @@ export function KnowledgeForm({
   const [templateLang, setTemplateLang] = useState(initial.reminder_template_lang);
   const [welcomeVideo, setWelcomeVideo] = useState(initial.welcome_video_url ?? "");
   const [welcomeCaption, setWelcomeCaption] = useState(initial.welcome_video_caption);
+  const [topicVideos, setTopicVideos] = useState<TopicVideo[]>(initial.topic_videos);
   const [state, setState] = useState<KnowledgeState>({});
   const [pending, startTransition] = useTransition();
   const fe = state.fieldErrors ?? {};
@@ -119,8 +120,9 @@ export function KnowledgeForm({
       reminder_template_lang: templateLang.trim(),
       welcome_video_url: welcomeVideo.trim() || null,
       welcome_video_caption: welcomeCaption,
+      topic_videos: topicVideos,
     }),
-    [name, description, timezone, currency, timeFormat, aiEnabled, services, hours, faqs, policy, phoneId, twilioNumber, reminders, template, templateLang, welcomeVideo, welcomeCaption],
+    [name, description, timezone, currency, timeFormat, aiEnabled, services, hours, faqs, policy, phoneId, twilioNumber, reminders, template, templateLang, welcomeVideo, welcomeCaption, topicVideos],
   );
   const preview = useMemo(() => describeBusiness({ ...(payload as unknown as Knowledge), id: initial.id }), [payload, initial.id]);
 
@@ -131,6 +133,7 @@ export function KnowledgeForm({
 
   const updateService = (i: number, patch: Partial<Service>) => setServices((s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   const updateFaq = (i: number, patch: Partial<Faq>) => setFaqs((f) => f.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const updateVideo = (i: number, patch: Partial<TopicVideo>) => setTopicVideos((v) => v.map((x, j) => (j === i ? { ...x, ...patch } : x)));
 
   return (
     <form
@@ -369,6 +372,42 @@ export function KnowledgeForm({
             />
           </div>
           <p className="text-xs text-muted-foreground">{t.welcomeVideoNote}</p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t.topicVideosTitle}</CardTitle>
+          <CardDescription>{t.topicVideosHint}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {topicVideos.length === 0 ? <p className="text-sm text-muted-foreground">{t.noTopicVideos}</p> : null}
+          {topicVideos.map((v, i) => (
+            <div key={i} className="space-y-2 rounded-lg border p-3">
+              <div className="flex items-start gap-2">
+                <div className="flex-1 space-y-1">
+                  <Label htmlFor={`tv-title-${i}`} className="text-xs text-muted-foreground">{t.videoTopicLabel}</Label>
+                  <Input id={`tv-title-${i}`} value={v.title} maxLength={100} onChange={(e) => updateVideo(i, { title: e.target.value })} placeholder={t.videoTopicPlaceholder} aria-invalid={fe[`topic_videos.${i}.title`] ? true : undefined} />
+                  <ErrorText msg={fe[`topic_videos.${i}.title`]} />
+                </div>
+                <Button type="button" variant="ghost" size="icon" className="mt-5" aria-label={t.removeTopicVideo} onClick={() => setTopicVideos((x) => x.filter((_, j) => j !== i))}>
+                  <Trash2 />
+                </Button>
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor={`tv-url-${i}`} className="text-xs text-muted-foreground">{t.videoUrlLabel}</Label>
+                <Input id={`tv-url-${i}`} dir="ltr" type="url" inputMode="url" value={v.url} maxLength={2048} onChange={(e) => updateVideo(i, { url: e.target.value.trim() })} placeholder="https://.../lesson1.mp4" aria-invalid={fe[`topic_videos.${i}.url`] ? true : undefined} />
+                <ErrorText msg={fe[`topic_videos.${i}.url`]} />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor={`tv-cap-${i}`} className="text-xs text-muted-foreground">{t.videoCaptionLabel}</Label>
+                <Input id={`tv-cap-${i}`} value={v.caption} maxLength={1024} onChange={(e) => updateVideo(i, { caption: e.target.value })} placeholder={t.videoCaptionPlaceholder} />
+              </div>
+            </div>
+          ))}
+          <Button type="button" variant="outline" size="sm" disabled={topicVideos.length >= 50} onClick={() => setTopicVideos((x) => [...x, { title: "", url: "", caption: "" }])}>
+            <Plus /> {t.addTopicVideo}
+          </Button>
         </CardContent>
       </Card>
 

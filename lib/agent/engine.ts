@@ -35,7 +35,15 @@ export type IncomingMessage = {
 };
 
 export type EngineResult =
-  | { status: "replied"; conversationId: string; reply: string; intent: Intent; bookingId: string | null }
+  | {
+      status: "replied";
+      conversationId: string;
+      reply: string;
+      intent: Intent;
+      bookingId: string | null;
+      /** A topic video the AI chose to send (sent after the text reply), or null. */
+      video: { url: string; caption: string | null } | null;
+    }
   | {
       status: "duplicate" | "ai_disabled" | "ai_not_configured" | "rate_limited" | "inactive" | "quota_exceeded";
       conversationId: string | null;
@@ -149,7 +157,16 @@ export async function handleCustomerMessage(msg: IncomingMessage): Promise<Engin
     return { status: "error", conversationId: conv.id, code };
   }
   let { reply } = result.output;
-  const { intent, booking, order, customer_name, language } = result.output;
+  const { intent, booking, order, customer_name, language, video_title } = result.output;
+
+  // A topic video the AI chose to send: match its title to the business's list
+  // (case-insensitive). Sent after the text reply by the caller (webhook).
+  let video: { url: string; caption: string | null } | null = null;
+  if (video_title) {
+    const wanted = video_title.trim().toLowerCase();
+    const match = knowledge.topic_videos.find((v) => v.title.trim().toLowerCase() === wanted);
+    if (match) video = { url: match.url, caption: match.caption || null };
+  }
 
   // Remember the customer's name and language (used for automatic messages later).
   const convUpdate: Record<string, string> = {};
@@ -285,5 +302,5 @@ export async function handleCustomerMessage(msg: IncomingMessage): Promise<Engin
     outputTokens: result.usage.outputTokens,
     costUsd: result.costUsd,
   });
-  return { status: "replied", conversationId: conv.id, reply, intent, bookingId };
+  return { status: "replied", conversationId: conv.id, reply, intent, bookingId, video };
 }

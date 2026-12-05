@@ -13,7 +13,7 @@ import { fmt } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 
-export type TestMessage = { id: string; role: "customer" | "assistant"; content: string; intent?: string | null; bookingId?: string | null };
+export type TestMessage = { id: string; role: "customer" | "assistant"; content: string; intent?: string | null; bookingId?: string | null; video?: { url: string; caption: string | null } | null };
 
 const MAX = 4000;
 
@@ -48,7 +48,7 @@ export function ChatTester({ initial, businessName }: { initial: TestMessage[]; 
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error ?? fmt(t.chat.requestFailed, { status: res.status }));
-      setMessages((m) => [...m, { id: `a-${Date.now()}`, role: "assistant", content: data.reply, intent: data.intent, bookingId: data.bookingId }]);
+      setMessages((m) => [...m, { id: `a-${Date.now()}`, role: "assistant", content: data.reply, intent: data.intent, bookingId: data.bookingId, video: data.video }]);
     } catch (e) {
       setError(e instanceof Error ? e.message : t.chat.errors.generic);
     } finally {
@@ -108,6 +108,12 @@ export function ChatTester({ initial, businessName }: { initial: TestMessage[]; 
             <div className={cn("max-w-[85%] rounded-xl px-3.5 py-2 text-sm whitespace-pre-wrap shadow-xs", m.role === "customer" ? "bg-brand/20" : "bg-background")}>
               <span className="sr-only">{m.role === "customer" ? t.chat.you : t.chat.agent} </span>
               {m.content}
+              {m.role === "assistant" && m.video ? (
+                <span className="mt-2 block">
+                  <video src={m.video.url} controls playsInline className="w-full max-w-[220px] rounded-lg" />
+                  {m.video.caption ? <span className="mt-1 block text-xs text-muted-foreground">{m.video.caption}</span> : null}
+                </span>
+              ) : null}
               {m.role === "assistant" && (m.intent || m.bookingId) ? (
                 <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
                   {m.intent ? <Badge variant="secondary">{fmt(t.chat.intent, { intent: t.intent[m.intent as keyof Messages["intent"]] ?? m.intent })}</Badge> : null}

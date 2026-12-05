@@ -17,7 +17,8 @@ function fieldMessage(path: PropertyKey[], e: Messages["knowledge"]["errors"], r
   const last = path.at(-1);
   if (top === "working_hours") return last === "open" || last === "close" ? e.hhmm : e.hoursOrder;
   if (last === "duration_minutes") return e.duration;
-  if (last === "name" || last === "question" || last === "answer") return e.required;
+  if (last === "name" || last === "question" || last === "answer" || last === "title") return e.required;
+  if (top === "topic_videos" && last === "url") return e.invalid;
   if (top === "whatsapp_phone_number_id") return e.phoneDigits;
   if (top === "twilio_whatsapp_number") return e.twilioFormat;
   if (top === "reminder_template") return r.errTemplate;
@@ -73,6 +74,7 @@ export async function saveKnowledge(payload: unknown): Promise<KnowledgeState> {
       ai_enabled: k.ai_enabled,
       welcome_video_url: k.welcome_video_url || null,
       welcome_video_caption: k.welcome_video_caption,
+      topic_videos: k.topic_videos,
     })
     .eq("owner_id", owner.id);
 

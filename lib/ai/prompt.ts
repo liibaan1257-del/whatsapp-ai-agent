@@ -36,5 +36,14 @@ export function describeBusiness(k: Knowledge): string {
     lines.push("", "FAQs:");
     for (const f of k.faqs) lines.push(`Q: ${f.question}`, `A: ${f.answer}`);
   }
+
+  if (k.topic_videos.length) {
+    lines.push(
+      "",
+      "Videos you can send:",
+      "When the customer asks for one of these topics or for its video, set `video_title` to the exact title below and the video is sent to them automatically. Only set it when a video clearly fits what they asked for; otherwise leave it null.",
+    );
+    for (const v of k.topic_videos) lines.push(`- ${v.title}${v.caption ? `: ${v.caption}` : ""}`);
+  }
   return lines.join("\n");
 }

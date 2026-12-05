@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
       text: message,
     });
     if (result.status === "replied") {
-      return Response.json({ reply: result.reply, intent: result.intent, bookingId: result.bookingId });
+      return Response.json({ reply: result.reply, intent: result.intent, bookingId: result.bookingId, video: result.video });
     }
     if (result.status === "error") {
       // A database error usually means the wrong secret key: say which problem it is.

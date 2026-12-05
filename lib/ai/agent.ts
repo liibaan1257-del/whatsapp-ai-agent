@@ -27,7 +27,7 @@ export type Intent = (typeof INTENTS)[number];
  * the exact services, so a reply written in Somali or Spanish still books
  * "Haircut" rather than a translation of it.
  */
-function agentOutputSchema(serviceNames: string[]) {
+function agentOutputSchema(serviceNames: string[], videoTitles: string[]) {
   const names = [...new Set(serviceNames.map((n) => n.trim()).filter(Boolean))];
   // A plain string (an enum would make a slightly-off answer fail to parse);
   // the exact names are spelled out, and checkBooking verifies them anyway.
@@ -38,8 +38,18 @@ function agentOutputSchema(serviceNames: string[]) {
         ? `Exactly one of: ${names.map((n) => JSON.stringify(n)).join(", ")}. Copy it as written, never translated.`
         : "Exact service name from the list.",
     );
+  const titles = [...new Set(videoTitles.map((n) => n.trim()).filter(Boolean))];
+  const video_title = z
+    .string()
+    .nullable()
+    .describe(
+      titles.length
+        ? `The video to send the customer now, or null. When set, exactly one of: ${titles.map((n) => JSON.stringify(n)).join(", ")} (copy it as written). Set it only when the customer asks for that topic or its video; otherwise null.`
+        : "Always null: the business has no videos to send.",
+    );
   return AgentOutput.extend({
     booking: AgentOutput.shape.booking.unwrap().extend({ service }).nullable().describe(AgentOutput.shape.booking.description ?? ""),
+    video_title,
   });
 }
 
@@ -48,6 +58,10 @@ const AgentOutput = z.object({
   intent: z.enum(INTENTS).describe("What the customer's latest message is mainly about."),
   customer_name: z.string().nullable().describe("The customer's name if they have told you, else null."),
   language: z.string().describe("The language of the customer's latest message as a BCP 47 code, e.g. en, es, fr, ar, so, sw, lg, de, pt-BR. Use 'lg' for Luganda and 'sw' for Swahili."),
+  video_title: z
+    .string()
+    .nullable()
+    .describe("The exact title of one of the business's videos to send the customer now, when they ask for that topic or its video; otherwise null."),
   booking: z
     .object({
       service: z.string().describe("Exact service name from the list."),
@@ -95,6 +109,7 @@ What you do:
 - Answer questions about the business, its services, prices, opening hours, FAQs and booking policy, using only the business information below. If something isn't covered, say you'll check with the team instead of guessing. Never invent services, prices, discounts or availability.
 - Help customers book appointments. To book you need: the service (one from the list), the date, the start time and the customer's name. In "booking", write the service name exactly as it appears in the list, even when you talk to the customer in another language. Ask for whatever is missing, one or two questions at a time. Bookings must be in the future and inside opening hours.
 - Before booking, repeat the details back (service, day and date, time, name) and ask the customer to confirm. Only fill in "booking" after the customer clearly says yes to those exact details. Then reply that the booking request is received and the team will confirm it. Never claim a booking is final.
+- Send a video when it helps. If the business lists videos (see "Videos you can send") and the customer asks for that topic or its video (for example a lesson, a course or a how-to), set "video_title" to the exact title and the video is sent to them automatically. Mention in your reply that you're sending it. Never promise a video that isn't in the list.
 - Take orders for businesses that sell goods or food (shops, restaurants). To take an order you need the items and quantities and the customer's name; ask for a delivery address only if the business delivers. Use the item names from the business's list where they match. Repeat the order back (items, quantities and, when you know them, prices and total) and ask the customer to confirm. Only fill in "order" after the customer clearly says yes. Then reply that the order is received and the team will prepare it. Use "order" for buying goods or food, and "booking" for appointments — never both for the same message.
 
 Style:
@@ -143,7 +158,15 @@ export async function runAgent(
     max_tokens: 16000,
     betas: [FALLBACK_BETA],
     fallbacks: "default",
-    output_config: { effort: "medium", format: betaZodOutputFormat(agentOutputSchema(knowledge.services.map((s) => s.name))) },
+    output_config: {
+      effort: "medium",
+      format: betaZodOutputFormat(
+        agentOutputSchema(
+          knowledge.services.map((s) => s.name),
+          knowledge.topic_videos.map((v) => v.title),
+        ),
+      ),
+    },
     system: [
       // Stable instructions + business info first (cacheable), the clock last.
       { type: "text", text: INSTRUCTIONS },
@@ -166,7 +189,7 @@ export async function runAgent(
   );
   const refused = response.stop_reason === "refusal" || !response.parsed_output;
   const output: AgentOutput = refused
-    ? { reply: REFUSAL_REPLY, intent: "other", customer_name: null, language: "en", booking: null, order: null }
+    ? { reply: REFUSAL_REPLY, intent: "other", customer_name: null, language: "en", video_title: null, booking: null, order: null }
     : { ...response.parsed_output!, reply: response.parsed_output!.reply.trim() || REFUSAL_REPLY };
 
   return {

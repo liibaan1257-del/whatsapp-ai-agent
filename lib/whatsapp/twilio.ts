@@ -53,6 +53,40 @@ export function parseTwilioInbound(params: URLSearchParams): TwilioInbound | nul
   };
 }
 
+/** Sends a WhatsApp video (by public URL, optional caption) through Twilio. Returns false (and logs) on failure. */
+export async function sendTwilioVideo(fromNumber: string, toDigits: string, mediaUrl: string, caption?: string | null): Promise<boolean> {
+  const sid = serverEnv.twilioAccountSid();
+  const token = serverEnv.twilioAuthToken();
+  if (!sid || !token) {
+    logger.warn("twilio_send_skipped", { reason: "TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN not set" });
+    return false;
+  }
+  const base = (process.env.TWILIO_API_BASE ?? "https://api.twilio.com").replace(/\/+$/, "");
+  const params = new URLSearchParams({ From: `whatsapp:${fromNumber}`, To: `whatsapp:+${toDigits}`, MediaUrl: mediaUrl });
+  const cap = caption?.trim();
+  if (cap) params.set("Body", cap.slice(0, MAX_BODY));
+  try {
+    const res = await fetch(`${base}/2010-04-01/Accounts/${encodeURIComponent(sid)}/Messages.json`, {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${Buffer.from(`${sid}:${token}`).toString("base64")}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: params,
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) {
+      const detail = await res.json().catch(() => null);
+      logger.error("twilio_video_failed", { status: res.status, code: detail?.code });
+      return false;
+    }
+    return true;
+  } catch (error) {
+    logger.error("twilio_video_failed", { error: error instanceof Error ? error.message : String(error) });
+    return false;
+  }
+}
+
 /** Sends a WhatsApp text through Twilio's Messages API. Returns false (and logs) on failure. */
 export async function sendTwilioText(fromNumber: string, toDigits: string, body: string): Promise<boolean> {
   const sid = serverEnv.twilioAccountSid();
