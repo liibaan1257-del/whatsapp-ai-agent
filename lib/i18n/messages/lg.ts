@@ -5,7 +5,7 @@ export const lg: Messages = {
   meta: {
     appName: "ReplyBooker",
     description:
-      "ReplyBooker ye receptionist wa AI ku WhatsApp: addamu bakasitoma bo essaawa 24/7 mu lulimi lwabwe era akuumira ekiseera ky'appointment mu bwewunzise. Guarantee ya okuzzibwa ssente mu nnaku 7. Erimu ne kasa (POS) ne risiiti, ekitabo ky'amabanja n'okutwala oda ku WhatsApp.",
+      "ReplyBooker ye receptionist wa AI ku WhatsApp: addamu bakasitoma bo essaawa 24/7 mu lulimi lwabwe era akuumira ekiseera ky'appointment mu bwewunzise. Erimu ne kasa (POS) ne risiiti, ekitabo ky'amabanja n'okutwala oda ku WhatsApp.",
     dashboard: "Dashboard",
   },
   common: {
@@ -55,7 +55,7 @@ export const lg: Messages = {
     tryDemo: "Gigezese kati ku WhatsApp",
     tryDemoHint: "Weereza obubaka eri salon yaffe ey'okugezesa olabe AI ng'eyanukula era ng'ekuuma ekiseera mu sikonda.",
     tryDemoText: "Nkulamusizza! Omuwendo gw'okusalwa enviiri guli meka?",
-    noCard: "Guarantee ya okuzzibwa ssente mu nnaku 7. Keetegefu mu ddakiika 10.",
+    noCard: "Keetegefu mu ddakiika 10. Sasula na Mobile Money.",
     videoTitle: "Kiraba mu sikonda 40",
     demo: {
       business: "Bella Salon",
@@ -113,7 +113,7 @@ export const lg: Messages = {
       },
     ],
     pricingTitle: "Emiwendo emyangu",
-    guarantee: "✅ Guarantee ya okuzzibwa ssente mu nnaku 7: bwe kitakuyamba, tukuzzaako ssente zo zonna.",
+    guarantee: "✅ Keetegefu mu ddakiika 10. Sasula na Mobile Money.",
     pricingSubtitle: "Sasula na Mobile Money, Waafi oba bank transfer.",
     referralNote: "Yita bizinensi: ofuna omwezi gwa bwereere bwe bewandiisa.",
     yearly: "oba {price}/omwaka (emyezi 2 gwa bwereere)",
@@ -207,7 +207,7 @@ export const lg: Messages = {
       },
     ],
     finalTitle: "Leka WhatsApp yo ekukolere",
-    finalBody: "Tandika leero. Bwe kitayamba bizinensi yo mu nnaku 7, tukuzzaako ssente zo zonna.",
+    finalBody: "Tandika leero. Teekateeka mu ddakiika 10 era addamu bakasitoma ku WhatsApp.",
     rights: "Eddembe lyonna likuumiddwa.",
   },
   auth: {
@@ -241,7 +241,7 @@ export const lg: Messages = {
     verifyBanner: "Kakasa email yo: tuweerezza link eri {email}. Ogyetaaga nga tonnaba kugatta WhatsApp.",
     verifyWait: "Linda ddakiika emu nga tonnaba kuweereza email endala.",
     openGmail: "Ggulawo Gmail",
-    signupPerks: ["Guarantee ya okuzzibwa ssente mu nnaku 7", "Sasula na Mobile Money", "Keetegefu mu ddakiika 10"],
+    signupPerks: ["Sasula na Mobile Money", "Keetegefu mu ddakiika 10"],
     forgot: "Weerabidde pasiwaadi?",
     forgotTitle: "Zzaawo pasiwaadi yo",
     forgotDescription: "Yingiza email yo ne tukuweereza link okuteekawo pasiwaadi empya.",
@@ -747,7 +747,7 @@ export const lg: Messages = {
     trialLeft: "Okugezesa kwa bwereere: ennaku {days} ezisigadde.",
     trialLastDay: "Okugezesa kwa bwereere: leero lwe lunaku olusembayo.",
     expired: "Obuyinza bwo buweddeko: omukozi wo wa AI takyaddamu bakasitoma. Twogerere okweyongera.",
-    payToStart: "Londa pulaani otandike: Ekitabo ky'amabanja, WhatsApp bot n'okujjukiza bigulawo bw'osasula. Guarantee ya okuzzibwa ssente mu nnaku 7.",
+    payToStart: "Londa pulaani otandike: Ekitabo ky'amabanja, WhatsApp bot n'okujjukiza bigulawo bw'osasula.",
     choosePlan: "Londa pulaani",
     expiresSoon: "Pulaani yo ekoma mu nnaku {days}. Twogerere okugiddamu.",
     contact: "Twogerere ku WhatsApp",
@@ -893,7 +893,7 @@ export const lg: Messages = {
     otherTitle: "Era ekoleddwa eri",
     badge: "Eri {plural}",
     title: "AI WhatsApp receptionist eri {plural}",
-    description: "ReplyBooker addamu bakasitoma bo ku WhatsApp essaawa 24/7 mu lulimi lwabwe, annyonnyola emiwendo gyo era akuuma appointment mu bwewunzise. Ekoleddwa eri {plural}. Guarantee ya okuzzibwa ssente mu nnaku 7.",
+    description: "ReplyBooker addamu bakasitoma bo ku WhatsApp essaawa 24/7 mu lulimi lwabwe, annyonnyola emiwendo gyo era akuuma appointment mu bwewunzise. Ekoleddwa eri {plural}.",
     heroSubtitle: "Bakasitoma bakuweereza ku WhatsApp ng'oli mukwakkwano, oggaddewo oba weebase. ReplyBooker ebaddamu mu sikonda, mu lulimi lwabwe, era ekukuumira appointment.",
     benefitsTitle: "Lwaki {plural} bakozesa ReplyBooker",
     benefits: [
@@ -902,7 +902,7 @@ export const lg: Messages = {
       "Addamu mu Luganda, Oluswayiri, Olungereza, Olwarabu, Olufaransa, Olusipanya, Olulasa, Olucayina n'endala."
     ],
     exampleTitle: "Bakasitoma bo kye bajja okulaba",
-    ctaTitle: "Tandika leero, guarantee ya okuzzibwa ssente mu nnaku 7",
+    ctaTitle: "Tandika leero",
     list: {
       salon: {
         name: "Saluuni z'enviiri",
@@ -1044,8 +1044,8 @@ export const lg: Messages = {
         body: "Oteekwa okuwa email entuufu era okukuuma pasiwaadi yo nga nnywevu. Gw'ovunaanyizibwa ku buli kikolebwa na akawunti yo. Akawunti emu ya bizinensi emu.",
       },
       {
-        title: "3. Pulaani n'okuzzibwa ssente",
-        body: "Empeereza ekola ku pulaani esasulwa (Ekitabo ky'amabanja, Full oba Pro); akawunti empya zisobola okukozesa Chat tester nga tezinnasasula. Bw'otomatira, saba okuzzibwa ssente mu nnaku 7 okuva ku kusasula kwo okusooka ne tukuzzaako zonna. Buli pulaani erimu omuwendo gwa buli mwezi ogw'okuddamu kwa AI; obuyinza bwe buweddeko oba okuddamu bwe kuweddeko, AI eyimirira okuddamu okutuusa pulaani lw'eddibwamu, naye obubaka bwo bukyaterekebwa.",
+        title: "3. Pulaani",
+        body: "Empeereza ekola ku pulaani esasulwa (Ekitabo ky'amabanja, Full oba Pro); akawunti empya zisobola okukozesa Chat tester nga tezinnasasula. Buli pulaani erimu omuwendo gwa buli mwezi ogw'okuddamu kwa AI; obuyinza bwe buweddeko oba okuddamu bwe kuweddeko, AI eyimirira okuddamu okutuusa pulaani lw'eddibwamu, naye obubaka bwo bukyaterekebwa.",
       },
       {
         title: "4. Okusasula n'okuzzibwa ssente",
@@ -1155,7 +1155,7 @@ export const lg: Messages = {
     qrPage: "QR: olupapula lwo",
     qrWhatsapp: "QR: okwogera ku WhatsApp",
     lockedTitle: "Olupapula lwo lwa dduuka luggulawo ku pulaani esasulwa",
-    lockedBody: "Funa olupapula lwa bizinensi yo ne poosita ya QR eleeta bakasitoma ku WhatsApp yo. Ekitabo ky'amabanja $10/omwezi oba Full $20/omwezi, guarantee ya okuzzibwa ssente mu nnaku 7.",
+    lockedBody: "Funa olupapula lwa bizinensi yo ne poosita ya QR eleeta bakasitoma ku WhatsApp yo. Ekitabo ky'amabanja $10/omwezi oba Full $20/omwezi.",
     lockedCta: "Londa pulaani",
     services: "Ebintu & emiwendo",
     hours: "Essaawa z'oggulawo",
@@ -1261,7 +1261,7 @@ export const lg: Messages = {
       other: "Mobile money",
     },
     bookLockedTitle: "Ekitabo ky'amabanja kiggulawo ku pulaani esasulwa",
-    bookLockedBody: "Wandiika bakasitoma kye bakubanja, obajjukize ku WhatsApp era okuume okusasula ebitundu. Ekitabo ky'amabanja $10/omwezi oba Full $20/omwezi, na guarantee ya okuzzibwa ssente mu nnaku 7.",
+    bookLockedBody: "Wandiika bakasitoma kye bakubanja, obajjukize ku WhatsApp era okuume okusasula ebitundu. Ekitabo ky'amabanja $10/omwezi oba Full $20/omwezi.",
     errors: {
       pay: "Londa enkola era oyingize ennamba (ennukuta 3 obusembayo).",
       partAmount: "Yingiza omuwendo ogusinga 0 era ogutasukka ekisigadde.",

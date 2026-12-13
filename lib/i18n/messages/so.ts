@@ -52,7 +52,7 @@ export const so: Messages = {
     tryDemo: "Hadda ku tijaabi WhatsApp",
     tryDemoHint: "Fariin u dir salon-kayaga tijaabada ah oo arag sida AI-gu ugu jawaabo oo u qabto ballan ilbiriqsiyo gudahood.",
     tryDemoText: "Salaan! Timo-jaridku waa immisa?",
-    noCard: "Dammaanad 7 maalmood: lacag-celin. 10 daqiiqo ayuu ku diyaar yahay.",
+    noCard: "10 daqiiqo ayuu ku diyaar yahay. Ku bixi Mobile Money / EVC.",
     videoTitle: "Ku arag 40 ilbiriqsi",
     demo: {
       business: "Bella Salon",
@@ -110,7 +110,7 @@ export const so: Messages = {
       },
     ],
     pricingTitle: "Qiimo fudud",
-    guarantee: "✅ Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada oo dhan ayaa laguu celinayaa.",
+    guarantee: "✅ 10 daqiiqo ayuu ku diyaar yahay. Ku bixi Mobile Money / EVC.",
     pricingSubtitle: "Ku bixi Mobile Money, EVC, Waafi ama bank.",
     referralNote: "Ganacsi kale soo gudbi: bil bilaash ah ayaad helaysaa marka ay bixiyaan.",
     yearly: "ama {price} sannadkii (2 bilood bilaash)",
@@ -204,7 +204,7 @@ export const so: Messages = {
       },
     ],
     finalTitle: "WhatsApp-kaagu ha kuu shaqeeyo",
-    finalBody: "Maanta bilow. Haddii 7 maalmood gudahood uusan ganacsigaaga caawin, lacagtaada oo dhan ayaa laguu celinayaa.",
+    finalBody: "Maanta bilow. 10 daqiiqo ku diyaargarow oo macaamiishaada WhatsApp uga jawaab.",
     rights: "Xuquuqda oo dhan way dhowran tahay.",
   },
   auth: {
@@ -238,7 +238,7 @@ export const so: Messages = {
     verifyBanner: "Xaqiiji email-kaaga: link ayaan u dirnay {email}. Waxaad u baahan tahay ka hor intaadan WhatsApp xirin.",
     verifyWait: "Fadlan daqiiqad sug ka hor intaadan email kale dirin.",
     openGmail: "Fur Gmail",
-    signupPerks: ["Dammaanad 7 maalmood: lacag-celin", "Ku bixi Mobile Money / EVC", "10 daqiiqo ayuu ku diyaar yahay"],
+    signupPerks: ["Ku bixi Mobile Money / EVC", "10 daqiiqo ayuu ku diyaar yahay", "Goorta aad rabto jooji"],
     forgot: "Furaha sirta ma illowday?",
     forgotTitle: "Dib u dhig furaha sirta",
     forgotDescription: "Geli email-kaaga, waxaan kuu soo diraynaa link aad ku dejiso furaha sirta cusub.",
@@ -742,7 +742,7 @@ export const so: Messages = {
     trialLeft: "Tijaabo bilaash ah: {days} maalmood ayaa ka hadhay.",
     trialLastDay: "Tijaabo bilaash ah: maanta waa maalinta ugu dambeysa.",
     expired: "Waqtigaagu wuu dhammaaday: wakiilkaaga AI kama jawaabayo macaamiisha. Nala soo xiriir si aad u sii wadato.",
-    payToStart: "Dooro qorshe si aad u bilowdo: Buugga Deynta, bot-ka WhatsApp iyo xasuusinta waxay furmayaan marka aad bixiso. Dammaanad 7 maalmood: lacag-celin.",
+    payToStart: "Dooro qorshe si aad u bilowdo: Buugga Deynta, bot-ka WhatsApp iyo xasuusinta waxay furmayaan marka aad bixiso.",
     choosePlan: "Dooro qorshe",
     expiresSoon: "Qorshahaagu wuxuu dhammaanayaa {days} maalmood gudahood. Nala soo xiriir si aad u cusboonaysiiso.",
     contact: "WhatsApp nagala soo xiriir",
@@ -888,7 +888,7 @@ export const so: Messages = {
     otherTitle: "Sidoo kale waxaa loogu talagalay",
     badge: "{plural}",
     title: "Qaabilaad AI ah oo WhatsApp ah: {plural}",
-    description: "ReplyBooker wuxuu macaamiishaada uga jawaabaa WhatsApp 24/7 luqaddooda, wuxuu sharxaa qiimahaaga, wuxuuna si toos ah u qabtaa ballamaha. Loo sameeyay {plural}. Dammaanad 7 maalmood.",
+    description: "ReplyBooker wuxuu macaamiishaada uga jawaabaa WhatsApp 24/7 luqaddooda, wuxuu sharxaa qiimahaaga, wuxuuna si toos ah u qabtaa ballamaha. Loo sameeyay {plural}.",
     heroSubtitle: "Macaamiishu waxay kuu soo qoraan WhatsApp marka aad mashquul tahay, xidhan tahay ama hurdo. ReplyBooker wuxuu uga jawaabaa ilbiriqsiyo gudahood, luqaddooda, wuxuuna kuu qabtaa ballanta.",
     benefitsTitle: "Sababta {plural} u isticmaalaan ReplyBooker",
     benefits: [
@@ -897,7 +897,7 @@ export const so: Messages = {
       "Wuxuu ku jawaabaa Soomaali, Sawaaxili, Ingiriisi, Carabi, Faransiis, Isbaanish, Ruush, Shiinees iyo kuwo kale."
     ],
     exampleTitle: "Waxa macaamiishaadu arki doonaan",
-    ctaTitle: "Maanta bilow, dammaanad 7 maalmood",
+    ctaTitle: "Maanta bilow",
     list: {
       salon: {
         name: "Salonnada timaha",
@@ -1039,8 +1039,8 @@ export const so: Messages = {
         body: "Waa inaad bixisaa email sax ah oo aad ilaalisaa furaha sirta. Adiga ayaa mas'uul ka ah wax kasta oo akoonkaaga lagu sameeyo. Hal akoon waa hal ganacsi.",
       },
       {
-        title: "3. Qorshayaasha iyo lacag-celinta",
-        body: "Adeeggu wuxuu ku socdaa qorshe lacag leh (Buug, Full ama Pro); akoonnada cusub waxay isticmaali karaan Tijaabi chat-ka ka hor intaysan bixin. Haddii aadan ku qancin, codso lacag-celin 7 maalmood gudahood marka aad bixiso, lacagta oo dhan ayaa laguu celinayaa. Qorshe kastaa wuxuu leeyahay tiro jawaabo AI ah bishii; marka waqtigu dhammaado ama jawaabaha la isticmaalo, AI-gu wuu joojiyaa ilaa qorshaha la cusboonaysiiyo, laakiin fariimahaagu weli waa la kaydinayaa.",
+        title: "3. Qorshayaasha",
+        body: "Adeeggu wuxuu ku socdaa qorshe lacag leh (Buug, Full ama Pro); akoonnada cusub waxay isticmaali karaan Tijaabi chat-ka ka hor intaysan bixin. Qorshe kastaa wuxuu leeyahay tiro jawaabo AI ah bishii; marka waqtigu dhammaado ama jawaabaha la isticmaalo, AI-gu wuu joojiyaa ilaa qorshaha la cusboonaysiiyo, laakiin fariimahaagu weli waa la kaydinayaa.",
       },
       {
         title: "4. Lacag bixinta iyo celinta",
@@ -1149,7 +1149,7 @@ export const so: Messages = {
     qrPage: "QR: boggaaga",
     qrWhatsapp: "QR: WhatsApp chat",
     lockedTitle: "Bogga dukaankaagu wuxuu furmayaa marka aad bixiso",
-    lockedBody: "Hel bog ganacsigaaga u gaar ah iyo boodh QR ah oo macaamiil u keena WhatsApp-kaaga. Cashir $10 bishii ama Full $20 bishii, dammaanad 7 maalmood: lacag-celin.",
+    lockedBody: "Hel bog ganacsigaaga u gaar ah iyo boodh QR ah oo macaamiil u keena WhatsApp-kaaga. Cashir $10 bishii ama Full $20 bishii.",
     lockedCta: "Dooro qorshe",
     services: "Alaabta iyo qiimaha",
     hours: "Saacadaha furan",
@@ -1255,7 +1255,7 @@ export const so: Messages = {
       other: "Mobile money",
     },
     bookLockedTitle: "Buugga Deynta wuxuu furmayaa marka aad bixiso",
-    bookLockedBody: "Qor deymaha macaamiisha, WhatsApp ku xasuusi, lacag qayb ahna la soco. Cashir $10 bishii ama Full $20 bishii. Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa.",
+    bookLockedBody: "Qor deymaha macaamiisha, WhatsApp ku xasuusi, lacag qayb ahna la soco. Cashir $10 bishii ama Full $20 bishii.",
     errors: {
       pay: "Dooro habka oo geli lambarka (ugu yaraan 3 xaraf).",
       partAmount: "Geli lacag ka badan 0, oo aan ka badnayn inta haray.",

@@ -53,7 +53,7 @@ export const zh: Messages = {
     tryDemo: "立即在 WhatsApp 上体验",
     tryDemoHint: "给我们的演示美发店发消息，几秒钟内即可看到 AI 回复并完成预约。",
     tryDemoText: "你好！剪发多少钱？",
-    noCard: "7-day money-back guarantee. Ready in 10 minutes.",
+    noCard: "Ready in 10 minutes. Pay by Mobile Money.",
     videoTitle: "40 秒了解",
     demo: {
       business: "Bella 美发沙龙",
@@ -111,7 +111,7 @@ export const zh: Messages = {
       },
     ],
     pricingTitle: "简单透明的价格",
-    guarantee: "✅ 7-day money-back guarantee: if it doesn't help, we refund you in full.",
+    guarantee: "✅ Ready in 10 minutes. Pay by Mobile Money — cancel anytime.",
     pricingSubtitle: "Pay by Mobile Money, Waafi or bank transfer.",
     referralNote: "Invite a business: you get a free month when they subscribe.",
     yearly: "或 {price}/年（赠送 2 个月）",
@@ -205,7 +205,7 @@ export const zh: Messages = {
       },
     ],
     finalTitle: "让您的 WhatsApp 为您工作",
-    finalBody: "Start today. If it doesn't help your business within 7 days, we refund you in full.",
+    finalBody: "Start today. Set up in 10 minutes and answer customers on WhatsApp.",
     rights: "保留所有权利。",
   },
   auth: {
@@ -239,7 +239,7 @@ export const zh: Messages = {
     verifyBanner: "请确认您的邮箱：我们已向 {email} 发送链接。连接 WhatsApp 前需要先确认。",
     verifyWait: "请等待一分钟后再发送邮件。",
     openGmail: "打开 Gmail",
-    signupPerks: ["7-day money-back guarantee", "Pay by Mobile Money", "Ready in 10 minutes"],
+    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
     forgot: "忘记密码？",
     forgotTitle: "重置密码",
     forgotDescription: "输入您的电子邮箱，我们将向您发送设置新密码的链接。",
@@ -745,7 +745,7 @@ export const zh: Messages = {
     trialLeft: "免费试用：剩余 {days} 天。",
     trialLastDay: "免费试用：今天是最后一天。",
     expired: "您的使用权限已到期：AI 助理不再回复客户。请联系我们以继续使用。",
-    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay. 7-day money-back guarantee.",
+    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay.",
     choosePlan: "Choose a plan",
     expiresSoon: "您的套餐将在 {days} 天后到期。请联系我们续费。",
     contact: "通过 WhatsApp 联系我们",
@@ -900,7 +900,7 @@ export const zh: Messages = {
       "支持索马里语、斯瓦希里语、英语、阿拉伯语、法语、西班牙语、德语、俄语、中文等语言回复。"
     ],
     exampleTitle: "您的客户将看到的内容",
-    ctaTitle: "Start today, 7-day money-back guarantee",
+    ctaTitle: "Start today",
     list: {
       salon: {
         name: "美发沙龙",
@@ -1153,7 +1153,7 @@ export const zh: Messages = {
     qrPage: "QR: your page",
     qrWhatsapp: "QR: WhatsApp chat",
     lockedTitle: "Your shop page opens on a paid plan",
-    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month, 7-day money-back guarantee.",
+    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month.",
     lockedCta: "Choose a plan",
     services: "Products & prices",
     hours: "Opening hours",
@@ -1259,7 +1259,7 @@ export const zh: Messages = {
       other: "Mobile money",
     },
     bookLockedTitle: "The debt book opens on a paid plan",
-    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month, with a 7-day money-back guarantee.",
+    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month.",
     errors: {
       pay: "Pick a method and enter the number (at least 3 characters).",
       partAmount: "Enter an amount above 0 and no more than what is left.",

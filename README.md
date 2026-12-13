@@ -53,7 +53,7 @@ WhatsApp Cloud API (Meta) · Vercel.
   owners download all their data (JSON) and can delete their account
   permanently. A customer's conversation (messages + bookings) can be erased
   from its page. Only necessary cookies (session, language): no cookie banner needed.
-- **Plans & manual billing**: every new business gets a 14-day free trial
+- **Plans & manual billing**: every new business is on a paid plan
   (200 AI replies/month); Starter 500, Pro 2,000. When access ends the AI stops
   replying (messages are still saved) and the dashboard shows "Contact us on
   WhatsApp" with a ready-made payment message (`NEXT_PUBLIC_CONTACT_WHATSAPP`).

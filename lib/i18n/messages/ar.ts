@@ -52,7 +52,7 @@ export const ar: Messages = {
     tryDemo: "جرّبه الآن على واتساب",
     tryDemoHint: "راسل صالوننا التجريبي وشاهد الذكاء الاصطناعي يرد ويحجز خلال ثوانٍ.",
     tryDemoText: "مرحباً! كم سعر قص الشعر؟",
-    noCard: "7-day money-back guarantee. Ready in 10 minutes.",
+    noCard: "Ready in 10 minutes. Pay by Mobile Money.",
     videoTitle: "شاهده في 40 ثانية",
     demo: {
       business: "صالون بيلا",
@@ -110,7 +110,7 @@ export const ar: Messages = {
       },
     ],
     pricingTitle: "أسعار بسيطة",
-    guarantee: "✅ 7-day money-back guarantee: if it doesn't help, we refund you in full.",
+    guarantee: "✅ Ready in 10 minutes. Pay by Mobile Money — cancel anytime.",
     pricingSubtitle: "Pay by Mobile Money, Waafi or bank transfer.",
     referralNote: "Invite a business: you get a free month when they subscribe.",
     yearly: "أو {price} سنويًا (شهران مجانًا)",
@@ -204,7 +204,7 @@ export const ar: Messages = {
       },
     ],
     finalTitle: "دع واتساب يعمل من أجلك",
-    finalBody: "Start today. If it doesn't help your business within 7 days, we refund you in full.",
+    finalBody: "Start today. Set up in 10 minutes and answer customers on WhatsApp.",
     rights: "جميع الحقوق محفوظة.",
   },
   auth: {
@@ -238,7 +238,7 @@ export const ar: Messages = {
     verifyBanner: "أكّد بريدك الإلكتروني: أرسلنا رابطًا إلى {email}. تحتاجه قبل ربط واتساب.",
     verifyWait: "يرجى الانتظار دقيقة قبل إرسال رسالة أخرى.",
     openGmail: "افتح Gmail",
-    signupPerks: ["7-day money-back guarantee", "Pay by Mobile Money", "Ready in 10 minutes"],
+    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
     forgot: "نسيت كلمة المرور؟",
     forgotTitle: "إعادة تعيين كلمة المرور",
     forgotDescription: "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.",
@@ -742,7 +742,7 @@ export const ar: Messages = {
     trialLeft: "تجربة مجانية: متبقٍ {days} أيام.",
     trialLastDay: "تجربة مجانية: اليوم هو اليوم الأخير.",
     expired: "انتهى اشتراكك: لم يعد وكيل الذكاء الاصطناعي يرد على العملاء. تواصل معنا للمتابعة.",
-    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay. 7-day money-back guarantee.",
+    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay.",
     choosePlan: "Choose a plan",
     expiresSoon: "تنتهي خطتك خلال {days} أيام. تواصل معنا للتجديد.",
     contact: "تواصل معنا عبر واتساب",
@@ -897,7 +897,7 @@ export const ar: Messages = {
       "يرد بالصومالية والسواحيلية والإنجليزية والعربية والفرنسية والإسبانية والروسية والصينية وغيرها."
     ],
     exampleTitle: "ما سيراه عملاؤك",
-    ctaTitle: "Start today, 7-day money-back guarantee",
+    ctaTitle: "Start today",
     list: {
       salon: {
         name: "صالونات الشعر",
@@ -1149,7 +1149,7 @@ export const ar: Messages = {
     qrPage: "QR: your page",
     qrWhatsapp: "QR: WhatsApp chat",
     lockedTitle: "Your shop page opens on a paid plan",
-    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month, 7-day money-back guarantee.",
+    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month.",
     lockedCta: "Choose a plan",
     services: "Products & prices",
     hours: "Opening hours",
@@ -1255,7 +1255,7 @@ export const ar: Messages = {
       other: "Mobile money",
     },
     bookLockedTitle: "The debt book opens on a paid plan",
-    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month, with a 7-day money-back guarantee.",
+    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month.",
     errors: {
       pay: "Pick a method and enter the number (at least 3 characters).",
       partAmount: "Enter an amount above 0 and no more than what is left.",

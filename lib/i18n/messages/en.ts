@@ -2,7 +2,7 @@
 export const en = {
   meta: {
     appName: "ReplyBooker",
-    description: "ReplyBooker is an AI receptionist for WhatsApp: it answers your customers 24/7 in their own language and books appointments automatically. 7-day money-back guarantee. It also includes a built-in cashier (POS) with receipts, a debt book and WhatsApp order-taking.",
+    description: "ReplyBooker is an AI receptionist for WhatsApp: it answers your customers 24/7 in their own language and books appointments automatically. It also includes a built-in cashier (POS) with receipts, a debt book and WhatsApp order-taking.",
     dashboard: "Dashboard",
   },
   common: {
@@ -51,7 +51,7 @@ export const en = {
     tryDemo: "Try it now on WhatsApp",
     tryDemoHint: "Message our demo salon and watch the AI answer and book in seconds.",
     tryDemoText: "Hi! How much is a haircut?",
-    noCard: "7-day money-back guarantee. Ready in 10 minutes.",
+    noCard: "Ready in 10 minutes. Pay by Mobile Money.",
     videoTitle: "See it in 40 seconds",
     demo: {
       business: "Bella Salon",
@@ -109,7 +109,7 @@ export const en = {
       },
     ],
     pricingTitle: "Simple pricing",
-    guarantee: "✅ 7-day money-back guarantee: if it doesn't help, we refund you in full.",
+    guarantee: "✅ Ready in 10 minutes. Pay by Mobile Money — cancel anytime.",
     pricingSubtitle: "Pay by Mobile Money, Waafi or bank transfer.",
     referralNote: "Invite a business: you get a free month when they subscribe.",
     yearly: "or {price}/year (2 months free)",
@@ -203,7 +203,7 @@ export const en = {
       },
     ],
     finalTitle: "Let your WhatsApp work for you",
-    finalBody: "Start today. If it doesn't help your business within 7 days, we refund you in full.",
+    finalBody: "Start today. Set up in 10 minutes and answer customers on WhatsApp.",
     rights: "All rights reserved.",
   },
   auth: {
@@ -237,7 +237,7 @@ export const en = {
     verifyBanner: "Confirm your email: we sent a link to {email}. You need it before connecting WhatsApp.",
     verifyWait: "Please wait a minute before sending another email.",
     openGmail: "Open Gmail",
-    signupPerks: ["7-day money-back guarantee", "Pay by Mobile Money", "Ready in 10 minutes"],
+    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
     forgot: "Forgot password?",
     forgotTitle: "Reset your password",
     forgotDescription: "Enter your email and we'll send you a link to set a new password.",
@@ -743,7 +743,7 @@ export const en = {
     trialLeft: "Free trial: {days} days left.",
     trialLastDay: "Free trial: today is the last day.",
     expired: "Your access has ended: your AI agent no longer replies to customers. Contact us to continue.",
-    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay. 7-day money-back guarantee.",
+    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay.",
     choosePlan: "Choose a plan",
     expiresSoon: "Your plan ends in {days} days. Contact us to renew.",
     contact: "Contact us on WhatsApp",
@@ -889,7 +889,7 @@ export const en = {
     otherTitle: "Also made for",
     badge: "For {plural}",
     title: "AI WhatsApp receptionist for {plural}",
-    description: "ReplyBooker answers your customers on WhatsApp 24/7 in their own language, explains your prices and books appointments automatically. Built for {plural}. 7-day money-back guarantee.",
+    description: "ReplyBooker answers your customers on WhatsApp 24/7 in their own language, explains your prices and books appointments automatically. Built for {plural}.",
     heroSubtitle: "Customers message you on WhatsApp while you're busy, closed or asleep. ReplyBooker answers them in seconds, in their own language, and books the appointment for you.",
     benefitsTitle: "Why {plural} use ReplyBooker",
     benefits: [
@@ -898,7 +898,7 @@ export const en = {
       "Answers in Somali, Swahili, English, Arabic, French, Spanish, Russian, Chinese and more."
     ],
     exampleTitle: "What your customers will see",
-    ctaTitle: "Start today, 7-day money-back guarantee",
+    ctaTitle: "Start today",
     list: {
       salon: {
         name: "Hair salons",
@@ -1040,8 +1040,8 @@ export const en = {
         body: "You must give a correct email and keep your password safe. You are responsible for everything done with your account. One account is for one business.",
       },
       {
-        title: "3. Plans and refunds",
-        body: "The service runs on a paid plan (Debt book, Full or Pro); new accounts can use the Chat tester before paying. If you are not satisfied, ask for a refund within 7 days of your first payment and we refund it in full. Each plan includes a monthly number of AI replies; when access ends or the replies are used up, the AI stops answering until the plan is renewed, but your messages are still saved.",
+        title: "3. Plans",
+        body: "The service runs on a paid plan (Debt book, Full or Pro); new accounts can use the Chat tester before paying. Each plan includes a monthly number of AI replies; when access ends or the replies are used up, the AI stops answering until the plan is renewed, but your messages are still saved.",
       },
       {
         title: "4. Payment and refunds",
@@ -1151,7 +1151,7 @@ export const en = {
     qrPage: "QR: your page",
     qrWhatsapp: "QR: WhatsApp chat",
     lockedTitle: "Your shop page opens on a paid plan",
-    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month, 7-day money-back guarantee.",
+    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month.",
     lockedCta: "Choose a plan",
     services: "Products & prices",
     hours: "Opening hours",
@@ -1257,7 +1257,7 @@ export const en = {
       other: "Mobile money",
     },
     bookLockedTitle: "The debt book opens on a paid plan",
-    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month, with a 7-day money-back guarantee.",
+    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month.",
     errors: {
       pay: "Pick a method and enter the number (at least 3 characters).",
       partAmount: "Enter an amount above 0 and no more than what is left.",

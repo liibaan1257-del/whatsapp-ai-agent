@@ -52,7 +52,7 @@ export const fr: Messages = {
     tryDemo: "Essayez-le sur WhatsApp",
     tryDemoHint: "Écrivez à notre salon de démonstration et voyez l'IA répondre et réserver en quelques secondes.",
     tryDemoText: "Bonjour ! Combien coûte une coupe ?",
-    noCard: "7-day money-back guarantee. Ready in 10 minutes.",
+    noCard: "Ready in 10 minutes. Pay by Mobile Money.",
     videoTitle: "Découvrez-le en 40 secondes",
     demo: {
       business: "Salon Bella",
@@ -110,7 +110,7 @@ export const fr: Messages = {
       },
     ],
     pricingTitle: "Des tarifs simples",
-    guarantee: "✅ 7-day money-back guarantee: if it doesn't help, we refund you in full.",
+    guarantee: "✅ Ready in 10 minutes. Pay by Mobile Money — cancel anytime.",
     pricingSubtitle: "Pay by Mobile Money, Waafi or bank transfer.",
     referralNote: "Invite a business: you get a free month when they subscribe.",
     yearly: "ou {price}/an (2 mois offerts)",
@@ -204,7 +204,7 @@ export const fr: Messages = {
       },
     ],
     finalTitle: "Laissez WhatsApp travailler pour vous",
-    finalBody: "Start today. If it doesn't help your business within 7 days, we refund you in full.",
+    finalBody: "Start today. Set up in 10 minutes and answer customers on WhatsApp.",
     rights: "Tous droits réservés.",
   },
   auth: {
@@ -238,7 +238,7 @@ export const fr: Messages = {
     verifyBanner: "Confirmez votre e-mail : nous avons envoyé un lien à {email}. Il est nécessaire avant de connecter WhatsApp.",
     verifyWait: "Veuillez patienter une minute avant d'envoyer un autre e-mail.",
     openGmail: "Ouvrir Gmail",
-    signupPerks: ["7-day money-back guarantee", "Pay by Mobile Money", "Ready in 10 minutes"],
+    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
     forgot: "Mot de passe oublié ?",
     forgotTitle: "Réinitialiser le mot de passe",
     forgotDescription: "Saisissez votre e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
@@ -742,7 +742,7 @@ export const fr: Messages = {
     trialLeft: "Essai gratuit : encore {days} jours.",
     trialLastDay: "Essai gratuit : dernier jour aujourd'hui.",
     expired: "Votre accès a pris fin : votre agent IA ne répond plus aux clients. Contactez-nous pour continuer.",
-    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay. 7-day money-back guarantee.",
+    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay.",
     choosePlan: "Choose a plan",
     expiresSoon: "Votre abonnement se termine dans {days} jours. Contactez-nous pour le renouveler.",
     contact: "Contactez-nous sur WhatsApp",
@@ -897,7 +897,7 @@ export const fr: Messages = {
       "Répond en somali, swahili, anglais, arabe, français, espagnol, russe, chinois et plus."
     ],
     exampleTitle: "Ce que verront vos clients",
-    ctaTitle: "Start today, 7-day money-back guarantee",
+    ctaTitle: "Start today",
     list: {
       salon: {
         name: "Salons de coiffure",
@@ -1149,7 +1149,7 @@ export const fr: Messages = {
     qrPage: "QR: your page",
     qrWhatsapp: "QR: WhatsApp chat",
     lockedTitle: "Your shop page opens on a paid plan",
-    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month, 7-day money-back guarantee.",
+    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month.",
     lockedCta: "Choose a plan",
     services: "Products & prices",
     hours: "Opening hours",
@@ -1255,7 +1255,7 @@ export const fr: Messages = {
       other: "Mobile money",
     },
     bookLockedTitle: "The debt book opens on a paid plan",
-    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month, with a 7-day money-back guarantee.",
+    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month.",
     errors: {
       pay: "Pick a method and enter the number (at least 3 characters).",
       partAmount: "Enter an amount above 0 and no more than what is left.",

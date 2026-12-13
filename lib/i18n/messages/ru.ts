@@ -53,7 +53,7 @@ export const ru: Messages = {
     tryDemo: "Попробуйте прямо сейчас в WhatsApp",
     tryDemoHint: "Напишите в наш демо-салон и посмотрите, как ИИ отвечает и записывает за считаные секунды.",
     tryDemoText: "Здравствуйте! Сколько стоит стрижка?",
-    noCard: "7-day money-back guarantee. Ready in 10 minutes.",
+    noCard: "Ready in 10 minutes. Pay by Mobile Money.",
     videoTitle: "Смотрите за 40 секунд",
     demo: {
       business: "Салон Bella",
@@ -111,7 +111,7 @@ export const ru: Messages = {
       },
     ],
     pricingTitle: "Простые тарифы",
-    guarantee: "✅ 7-day money-back guarantee: if it doesn't help, we refund you in full.",
+    guarantee: "✅ Ready in 10 minutes. Pay by Mobile Money — cancel anytime.",
     pricingSubtitle: "Pay by Mobile Money, Waafi or bank transfer.",
     referralNote: "Invite a business: you get a free month when they subscribe.",
     yearly: "или {price}/год (2 месяца бесплатно)",
@@ -205,7 +205,7 @@ export const ru: Messages = {
       },
     ],
     finalTitle: "Пусть ваш WhatsApp работает на вас",
-    finalBody: "Start today. If it doesn't help your business within 7 days, we refund you in full.",
+    finalBody: "Start today. Set up in 10 minutes and answer customers on WhatsApp.",
     rights: "Все права защищены.",
   },
   auth: {
@@ -239,7 +239,7 @@ export const ru: Messages = {
     verifyBanner: "Подтвердите e-mail: мы отправили ссылку на {email}. Это нужно перед подключением WhatsApp.",
     verifyWait: "Подождите минуту, прежде чем отправить ещё одно письмо.",
     openGmail: "Открыть Gmail",
-    signupPerks: ["7-day money-back guarantee", "Pay by Mobile Money", "Ready in 10 minutes"],
+    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
     forgot: "Забыли пароль?",
     forgotTitle: "Сброс пароля",
     forgotDescription: "Введите адрес эл. почты, и мы отправим вам ссылку для установки нового пароля.",
@@ -745,7 +745,7 @@ export const ru: Messages = {
     trialLeft: "Пробный период: осталось дней — {days}.",
     trialLastDay: "Пробный период: сегодня последний день.",
     expired: "Ваш доступ закончился: ИИ-агент больше не отвечает клиентам. Свяжитесь с нами, чтобы продолжить.",
-    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay. 7-day money-back guarantee.",
+    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay.",
     choosePlan: "Choose a plan",
     expiresSoon: "Ваш тариф закончится через {days} дн. Свяжитесь с нами, чтобы продлить его.",
     contact: "Написать нам в WhatsApp",
@@ -900,7 +900,7 @@ export const ru: Messages = {
       "Отвечает на сомалийском, суахили, английском, арабском, французском, испанском, немецком, русском, китайском и других языках."
     ],
     exampleTitle: "Что увидят ваши клиенты",
-    ctaTitle: "Start today, 7-day money-back guarantee",
+    ctaTitle: "Start today",
     list: {
       salon: {
         name: "Парикмахерские",
@@ -1153,7 +1153,7 @@ export const ru: Messages = {
     qrPage: "QR: your page",
     qrWhatsapp: "QR: WhatsApp chat",
     lockedTitle: "Your shop page opens on a paid plan",
-    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month, 7-day money-back guarantee.",
+    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month.",
     lockedCta: "Choose a plan",
     services: "Products & prices",
     hours: "Opening hours",
@@ -1259,7 +1259,7 @@ export const ru: Messages = {
       other: "Mobile money",
     },
     bookLockedTitle: "The debt book opens on a paid plan",
-    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month, with a 7-day money-back guarantee.",
+    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month.",
     errors: {
       pay: "Pick a method and enter the number (at least 3 characters).",
       partAmount: "Enter an amount above 0 and no more than what is left.",

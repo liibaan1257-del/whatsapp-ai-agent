@@ -25,7 +25,7 @@ const WA_TEXT = "Asc, ReplyBooker ayaan rabaa 👋 (whatsapp-chatbot-soomaali)";
 const PATH = "/whatsapp-chatbot-soomaali";
 const TITLE = "WhatsApp AI Chatbot ku hadla Af-Soomaali";
 const DESCRIPTION =
-  "ReplyBooker waa kaaliye AI ah oo WhatsApp-ka macaamiishaada Af-Soomaali ugaga jawaaba 24/7, qiimahaaga sharxa, ballamahana qabta. Dammaanad 7 maalmood: lacag-celin.";
+  "ReplyBooker waa kaaliye AI ah oo WhatsApp-ka macaamiishaada Af-Soomaali ugaga jawaaba 24/7, qiimahaaga sharxa, ballamahana qabta.";
 
 const CHAT: { from: "customer" | "bot"; text: string; booked?: boolean }[] = [
   { from: "customer", text: "Asc, xagee joogtaan? Shixnad Nairobi ilaa Muqdisho immisa ayay ku kacaysaa?" },
@@ -60,7 +60,7 @@ const BUSINESSES = [
 const REGIONS = ["Soomaaliya", "Somaliland", "Kenya", "Uganda", "Itoobiya", "Jabuuti", "Qurbajoogta (Yurub, Maraykan, Khaliijka)"];
 
 const STEPS: { title: string; text: string }[] = [
-  { title: "Isdiiwaangeli", text: "Gal replybooker.com, samee akoon, kadib dooro qorshe. Dammaanad 7 maalmood: lacag-celin." },
+  { title: "Isdiiwaangeli", text: "Gal replybooker.com, samee akoon, kadib dooro qorshe." },
   { title: "Ku qor ganacsigaaga", text: "\"Xogta ganacsiga\" → \"Dejin degdeg ah\": dhowr jumladood ku qor waxa aad iibiso, qiimaha, saacadaha iyo goobta, kadibna riix \"AI ha buuxiyo\". AI-ga ayaa buuxinaya adeegyada iyo su'aalaha." },
   { title: "Tijaabi chat-ka", text: "\"Tijaabi chat-ka\" ku weydii su'aal sida macmiil oo kale, tusaale \"Bariisku immisa waaye?\", oo arag jawaabta Af-Soomaaliga ah." },
   { title: "WhatsApp-ka ku xidh", text: "Marka aad bixiso bisha 1aad, lambar WhatsApp Business ah oo cusub ayaan kuu xidhaynaa. Kadib chatbot-kaagu wuxuu macaamiishaada uga jawaabayaa 24 saac." },
@@ -89,7 +89,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Immisa ayay ku kacaysaa?",
-    a: `Dammaanad 7 maalmood: haddii aadan ku qancin, lacagtaada ayaa laguu celinayaa. Full (wax walba) waa $${PRICES_USD.starter} bishii ama $${YEARLY_PRICES_USD.starter} sannadkii (500 jawaabood AI), Cashir-kuna waa $${PRICES_USD.cashier} bishii. Ku xidhidda WhatsApp-ku waxay bilaabantaa marka aad bixiso bisha 1aad.`,
+    a: `Full (wax walba) waa $${PRICES_USD.starter} bishii ama $${YEARLY_PRICES_USD.starter} sannadkii (500 jawaabood AI), Cashir-kuna waa $${PRICES_USD.cashier} bishii. Ku xidhidda WhatsApp-ku waxay bilaabantaa marka aad bixiso bisha 1aad.`,
   },
   {
     q: "Ma joojin karaa AI-ga haddii aan rabo inaan anigu jawaabo?",
@@ -286,7 +286,7 @@ export default function SomaliChatbotPage() {
 
         <section className="border-t bg-brand/10">
           <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
-            <h2 className="text-3xl font-semibold tracking-tight">Maanta bilow · dammaanad 7 maalmood</h2>
+            <h2 className="text-3xl font-semibold tracking-tight">Maanta bilow</h2>
             <p className="mt-2 text-muted-foreground">{m.landing.finalBody}</p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <WhatsAppCta label={WA_LABEL} text={WA_TEXT} className="py-4 text-lg" />

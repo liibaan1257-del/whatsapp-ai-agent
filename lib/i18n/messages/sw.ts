@@ -53,7 +53,7 @@ export const sw: Messages = {
     tryDemo: "Ijaribu sasa kwenye WhatsApp",
     tryDemoHint: "Tuma ujumbe kwa saluni yetu ya majaribio na uone AI ikijibu na kupanga miadi ndani ya sekunde.",
     tryDemoText: "Habari! Kunyoa nywele ni bei gani?",
-    noCard: "7-day money-back guarantee. Ready in 10 minutes.",
+    noCard: "Ready in 10 minutes. Pay by Mobile Money.",
     videoTitle: "Ione kwa sekunde 40",
     demo: {
       business: "Bella Salon",
@@ -111,7 +111,7 @@ export const sw: Messages = {
       },
     ],
     pricingTitle: "Bei rahisi",
-    guarantee: "✅ 7-day money-back guarantee: if it doesn't help, we refund you in full.",
+    guarantee: "✅ Ready in 10 minutes. Pay by Mobile Money — cancel anytime.",
     pricingSubtitle: "Pay by Mobile Money, Waafi or bank transfer.",
     referralNote: "Invite a business: you get a free month when they subscribe.",
     yearly: "au {price}/mwaka (miezi 2 bure)",
@@ -205,7 +205,7 @@ export const sw: Messages = {
       },
     ],
     finalTitle: "Acha WhatsApp yako ikufanyie kazi",
-    finalBody: "Start today. If it doesn't help your business within 7 days, we refund you in full.",
+    finalBody: "Start today. Set up in 10 minutes and answer customers on WhatsApp.",
     rights: "Haki zote zimehifadhiwa.",
   },
   auth: {
@@ -239,7 +239,7 @@ export const sw: Messages = {
     verifyBanner: "Thibitisha barua pepe yako: tumetuma kiungo kwa {email}. Unakihitaji kabla ya kuunganisha WhatsApp.",
     verifyWait: "Tafadhali subiri dakika moja kabla ya kutuma barua pepe nyingine.",
     openGmail: "Fungua Gmail",
-    signupPerks: ["7-day money-back guarantee", "Pay by Mobile Money", "Ready in 10 minutes"],
+    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
     forgot: "Umesahau nenosiri?",
     forgotTitle: "Weka upya nenosiri lako",
     forgotDescription: "Weka barua pepe yako na tutakutumia kiungo cha kuweka nenosiri jipya.",
@@ -745,7 +745,7 @@ export const sw: Messages = {
     trialLeft: "Jaribio la bure: zimebaki siku {days}.",
     trialLastDay: "Jaribio la bure: leo ni siku ya mwisho.",
     expired: "Ufikiaji wako umeisha: wakala wako wa AI hajibu tena wateja. Wasiliana nasi ili kuendelea.",
-    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay. 7-day money-back guarantee.",
+    payToStart: "Choose a plan to start: the Debt book, WhatsApp bot and reminders open once you pay.",
     choosePlan: "Choose a plan",
     expiresSoon: "Mpango wako unaisha baada ya siku {days}. Wasiliana nasi ili kuurefusha.",
     contact: "Wasiliana nasi kwenye WhatsApp",
@@ -900,7 +900,7 @@ export const sw: Messages = {
       "Hujibu kwa Kisomali, Kiswahili, Kiingereza, Kiarabu, Kifaransa, Kihispania, Kirusi, Kichina na zaidi."
     ],
     exampleTitle: "Kile wateja wako wataona",
-    ctaTitle: "Start today, 7-day money-back guarantee",
+    ctaTitle: "Start today",
     list: {
       salon: {
         name: "Saluni za nywele",
@@ -1153,7 +1153,7 @@ export const sw: Messages = {
     qrPage: "QR: your page",
     qrWhatsapp: "QR: WhatsApp chat",
     lockedTitle: "Your shop page opens on a paid plan",
-    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month, 7-day money-back guarantee.",
+    lockedBody: "Get a page for your business and a QR poster that brings customers to your WhatsApp. Cashier $10/month or Full $20/month.",
     lockedCta: "Choose a plan",
     services: "Products & prices",
     hours: "Opening hours",
@@ -1259,7 +1259,7 @@ export const sw: Messages = {
       other: "Mobile money",
     },
     bookLockedTitle: "The debt book opens on a paid plan",
-    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month, with a 7-day money-back guarantee.",
+    bookLockedBody: "Record what customers owe, remind them on WhatsApp and track part payments. Cashier $10/month or Full $20/month.",
     errors: {
       pay: "Pick a method and enter the number (at least 3 characters).",
       partAmount: "Enter an amount above 0 and no more than what is left.",
