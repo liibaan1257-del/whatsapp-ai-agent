@@ -1,6 +1,6 @@
 import "server-only";
 import { after } from "next/server";
-import { describeAiError, isAiConfigured, runAgent, type ChatTurn, type Intent } from "@/lib/ai/agent";
+import { describeAiError, isAiConfigured, runAgent, type ChatTurn, type InboundImage, type Intent } from "@/lib/ai/agent";
 import { checkBooking } from "@/lib/ai/booking";
 import { checkOrder } from "@/lib/ai/order";
 import { hasInventory, isActive, monthStart, replyLimit } from "@/lib/billing";
@@ -32,6 +32,8 @@ export type IncomingMessage = {
   externalId?: string | null;
   /** WhatsApp provider the message came through (replies sent later use the same). */
   provider?: "meta" | "twilio";
+  /** A photo the customer sent with this message, already downloaded; shown to the AI for this turn only. */
+  image?: InboundImage | null;
 };
 
 export type EngineResult =
@@ -59,6 +61,7 @@ const MAX_TEXT = 4000;
 export async function handleCustomerMessage(msg: IncomingMessage): Promise<EngineResult> {
   const db = createAdminClient();
   const text = msg.text.trim().slice(0, MAX_TEXT);
+  const hasImage = Boolean(msg.image);
   const name = msg.customerName?.trim().slice(0, 120) || null;
 
   // 1. Find or create the conversation.
@@ -84,12 +87,15 @@ export async function handleCustomerMessage(msg: IncomingMessage): Promise<Engin
   if (name && !conv.customer_name) await db.from("conversations").update({ customer_name: name }).eq("id", conv.id);
 
   // 2. Save the customer's message (the unique index drops webhook retries).
-  if (!text) return { status: "error", conversationId: conv.id, code: "empty_message" };
+  // A photo with no caption still counts as a message; it's stored as a short
+  // placeholder (the image itself is shown to the AI for this turn, not saved).
+  if (!text && !hasImage) return { status: "error", conversationId: conv.id, code: "empty_message" };
+  const storedContent = text || "📷";
   const { error: msgError } = await db.from("messages").insert({
     conversation_id: conv.id,
     business_id: msg.businessId,
     role: "customer",
-    content: text,
+    content: storedContent,
     external_id: msg.externalId ?? null,
   });
   if (msgError?.code === "23505") return { status: "duplicate", conversationId: conv.id };
@@ -150,7 +156,7 @@ export async function handleCustomerMessage(msg: IncomingMessage): Promise<Engin
 
   let result;
   try {
-    result = await runAgent(knowledge, history);
+    result = await runAgent(knowledge, history, new Date(), undefined, msg.image ?? null);
   } catch (error) {
     const code = describeAiError(error);
     logger.error("ai_failed", { conversationId: conv.id, code, error: error instanceof Error ? error.message : String(error) });

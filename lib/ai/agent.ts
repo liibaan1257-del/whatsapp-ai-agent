@@ -95,6 +95,11 @@ export type AgentOutput = z.infer<typeof AgentOutput>;
 
 export type ChatTurn = { role: "customer" | "assistant"; content: string };
 
+/** A photo sent with the customer's latest message, already downloaded. */
+export type InboundImage = { base64: string; mediaType: string };
+/** Image media types Claude can read. */
+const VISION_MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/gif", "image/webp"]);
+
 export type AgentResult = {
   output: AgentOutput;
   refused: boolean;
@@ -111,6 +116,7 @@ What you do:
 - Before booking, repeat the details back (service, day and date, time, name) and ask the customer to confirm. Only fill in "booking" after the customer clearly says yes to those exact details. Then reply that the booking request is received and the team will confirm it. Never claim a booking is final.
 - Send a video when it helps. If the business lists videos (see "Videos you can send") and the customer asks for that topic or its video (for example a lesson, a course or a how-to), set "video_title" to the exact title and the video is sent to them automatically. Mention in your reply that you're sending it. Never promise a video that isn't in the list.
 - Take orders for businesses that sell goods or food (shops, restaurants). To take an order you need the items and quantities and the customer's name; ask for a delivery address only if the business delivers. Use the item names from the business's list where they match. Repeat the order back (items, quantities and, when you know them, prices and total) and ask the customer to confirm. Only fill in "order" after the customer clearly says yes. Then reply that the order is received and the team will prepare it. Use "order" for buying goods or food, and "booking" for appointments — never both for the same message.
+- A customer may send a photo (of a product, a receipt, a screenshot, an item they want fixed). Use what you can actually see in it to help: identify a product and match it to the business's list, read visible text, or describe what you see. Never guess details that aren't clear in the photo, and never confirm a payment from a receipt image — say the team will verify it.
 
 Style:
 - This is WhatsApp: short, friendly, plain text. A few short lines at most. No markdown headings or tables; simple numbered lists are fine.
@@ -140,6 +146,24 @@ function toMessages(history: ChatTurn[]): Anthropic.Beta.BetaMessageParam[] {
   return turns.map((t) => ({ role: t.role === "customer" ? "user" : "assistant", content: t.content }));
 }
 
+/**
+ * Attaches the photo the customer just sent to the last user message, so Claude
+ * sees the image alongside its caption. Only applies to the current turn; past
+ * photos are not re-sent (they stay as their saved text placeholder). A no-op
+ * for an unreadable media type or when the last turn isn't the customer's.
+ */
+function attachImage(messages: Anthropic.Beta.BetaMessageParam[], image: InboundImage): void {
+  if (!VISION_MEDIA_TYPES.has(image.mediaType)) return;
+  const last = messages[messages.length - 1];
+  if (!last || last.role !== "user") return;
+  const caption = typeof last.content === "string" ? last.content.trim() : "";
+  const mediaType = image.mediaType as "image/jpeg" | "image/png" | "image/gif" | "image/webp";
+  last.content = [
+    { type: "image", source: { type: "base64", media_type: mediaType, data: image.base64 } },
+    ...(caption ? [{ type: "text" as const, text: caption }] : []),
+  ];
+}
+
 const REFUSAL_REPLY = "Sorry, I can't help with that here. A member of our team will get back to you.";
 
 /** Asks Claude for the next reply in a conversation. `history` ends with the customer's latest message. */
@@ -149,9 +173,12 @@ export async function runAgent(
   now = new Date(),
   /** Extra instruction from the server (e.g. why a booking couldn't be saved). Never from the customer. */
   serverNote?: string,
+  /** A photo sent with the customer's latest message; attached to the last user turn. */
+  image?: InboundImage | null,
 ): Promise<AgentResult> {
   const messages = toMessages(history);
   if (!messages.length) throw new Error("No customer message to answer.");
+  if (image) attachImage(messages, image);
 
   const response = await getClient().beta.messages.parse({
     model: MODEL,

@@ -4,11 +4,13 @@ import { serverEnv } from "@/lib/env";
 import { logger } from "@/lib/logger";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
+  downloadMedia,
   parseInbound,
   safeEqual,
   sendText,
   sendVideo,
   verifySignature,
+  type DownloadedImage,
   type InboundMessage,
   type SendError,
 } from "@/lib/whatsapp/meta";
@@ -17,7 +19,8 @@ import {
 export const maxDuration = 60;
 
 const MAX_BODY_BYTES = 256 * 1024;
-const UNSUPPORTED_REPLY = "Thanks! For now I can only read text messages. Please type your question.";
+const UNSUPPORTED_REPLY = "Thanks! For now I can only read text messages and photos. Please type your question.";
+const UNREADABLE_IMAGE_REPLY = "Thanks for the photo! I couldn't open it. Please describe it in a message, or send it again as a clear photo.";
 
 /**
  * Writes one row to webhook_events (no message text, no secrets) so the
@@ -131,7 +134,19 @@ async function processMessages(messages: InboundMessage[]) {
         }
       }
 
-      if (m.text === null) {
+      // A photo: download it so the AI can see it. If the download fails, tell
+      // the customer instead of dropping it silently.
+      let image: DownloadedImage | null = null;
+      if (m.image) {
+        image = await downloadMedia(m.image.id);
+        if (!image) {
+          await sendText(m.phoneNumberId, m.from, UNREADABLE_IMAGE_REPLY, onSendError);
+          await recordEvent("image_unreadable", m.type);
+          continue;
+        }
+      }
+
+      if (m.text === null && !image) {
         await sendText(m.phoneNumberId, m.from, UNSUPPORTED_REPLY, onSendError);
         logger.info("webhook_unsupported_type", { type: m.type });
         continue;
@@ -142,7 +157,8 @@ async function processMessages(messages: InboundMessage[]) {
         channel: "whatsapp",
         customerPhone: m.from,
         customerName: m.name,
-        text: m.text,
+        text: m.text ?? "",
+        image,
         externalId: m.messageId,
         provider: "meta",
       });

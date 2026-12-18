@@ -27,9 +27,11 @@ export type InboundMessage = {
   from: string;
   name: string | null;
   messageId: string;
-  /** Text content; null for media and other non-text messages. */
+  /** Text content (or an image's caption); null for media with no caption and other non-text messages. */
   text: string | null;
   type: string;
+  /** A photo the customer sent (WhatsApp `image`), to be downloaded; null otherwise. */
+  image: { id: string; caption: string | null } | null;
 };
 
 type Payload = {
@@ -47,6 +49,7 @@ type Payload = {
           text?: { body?: string };
           button?: { text?: string };
           interactive?: { button_reply?: { title?: string }; list_reply?: { title?: string } };
+          image?: { id?: string; caption?: string; mime_type?: string };
         }[];
       };
     }[];
@@ -66,6 +69,7 @@ export function parseInbound(body: unknown): InboundMessage[] {
       for (const m of value?.messages ?? []) {
         if (!m.id || !m.from) continue;
         const contact = value?.contacts?.find((c) => c.wa_id === m.from) ?? value?.contacts?.[0];
+        const image = m.type === "image" && m.image?.id ? { id: m.image.id, caption: m.image.caption?.trim() || null } : null;
         const text =
           m.type === "text"
             ? (m.text?.body ?? null)
@@ -73,7 +77,9 @@ export function parseInbound(body: unknown): InboundMessage[] {
               ? (m.button?.text ?? null)
               : m.type === "interactive"
                 ? (m.interactive?.button_reply?.title ?? m.interactive?.list_reply?.title ?? null)
-                : null;
+                : m.type === "image"
+                  ? (image?.caption ?? null)
+                  : null;
         out.push({
           phoneNumberId,
           from: m.from,
@@ -81,6 +87,7 @@ export function parseInbound(body: unknown): InboundMessage[] {
           messageId: m.id,
           text,
           type: m.type ?? "unknown",
+          image,
         });
       }
     }
@@ -220,5 +227,60 @@ export async function sendTemplate(phoneNumberId: string, to: string, name: stri
   } catch (error) {
     logger.error("whatsapp_template_failed", { error: error instanceof Error ? error.message : String(error) });
     return false;
+  }
+}
+
+/** Image media types Claude can read, used for photos a customer sends. */
+const VISION_MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/gif", "image/webp"]);
+/** Per-image byte limit (Claude's own limit). Larger photos are skipped. */
+const MAX_MEDIA_BYTES = 5 * 1024 * 1024;
+
+export type DownloadedImage = { base64: string; mediaType: string };
+
+/**
+ * Downloads a WhatsApp media object (a photo a customer sent) via Meta's media
+ * API: GET /{id} returns a short-lived URL, then the bytes are fetched with the
+ * same bearer token. Returns null (and logs) on any problem — an unreadable
+ * type, an oversized file or a network error — so the caller falls back to the
+ * text-only path. Only image types Claude can read are returned.
+ */
+export async function downloadMedia(mediaId: string): Promise<DownloadedImage | null> {
+  const token = serverEnv.whatsappAccessToken();
+  if (!token) return null;
+  const base = (process.env.WHATSAPP_API_BASE ?? "https://graph.facebook.com").replace(/\/+$/, "");
+  try {
+    const lookup = await fetch(`${base}/${serverEnv.whatsappGraphVersion()}/${encodeURIComponent(mediaId)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!lookup.ok) {
+      logger.warn("media_lookup_failed", { status: lookup.status });
+      return null;
+    }
+    const info = (await lookup.json().catch(() => null)) as { url?: string; mime_type?: string; file_size?: number } | null;
+    const url = info?.url;
+    const mediaType = (info?.mime_type ?? "").split(";")[0].trim();
+    if (!url || !VISION_MEDIA_TYPES.has(mediaType)) {
+      logger.info("media_unsupported", { mediaType: mediaType || "none" });
+      return null;
+    }
+    if (info?.file_size && info.file_size > MAX_MEDIA_BYTES) {
+      logger.info("media_too_large", { size: info.file_size });
+      return null;
+    }
+    const bin = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20_000) });
+    if (!bin.ok) {
+      logger.warn("media_download_failed", { status: bin.status });
+      return null;
+    }
+    const buf = Buffer.from(await bin.arrayBuffer());
+    if (buf.byteLength > MAX_MEDIA_BYTES) {
+      logger.info("media_too_large", { size: buf.byteLength });
+      return null;
+    }
+    return { base64: buf.toString("base64"), mediaType };
+  } catch (error) {
+    logger.warn("media_download_error", { error: error instanceof Error ? error.name : "unknown" });
+    return null;
   }
 }
