@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * the assistant itself answers in the visitor's own language.
  */
 
-type Turn = { role: "user" | "assistant"; content: string };
+type Turn = { role: "user" | "assistant"; content: string; time: string };
 
 const COPY = {
   en: {
@@ -48,6 +48,7 @@ const COPY = {
 
 const MAX_USER_TURNS = 5;
 
+/** Current HH:MM. Only ever called in event handlers or effects, never during render/prerender. */
 function stamp(): string {
   const d = new Date();
   return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
@@ -55,7 +56,7 @@ function stamp(): string {
 
 export function DemoChat({ lang }: { lang: Locale }) {
   const t = lang === "so" ? COPY.so : COPY.en;
-  const [messages, setMessages] = useState<Turn[]>([{ role: "assistant", content: t.greeting }]);
+  const [messages, setMessages] = useState<Turn[]>([{ role: "assistant", content: t.greeting, time: "" }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [showCta, setShowCta] = useState(false);
@@ -65,6 +66,11 @@ export function DemoChat({ lang }: { lang: Locale }) {
   const userTurns = messages.filter((m) => m.role === "user").length;
   const atLimit = limited || userTurns >= MAX_USER_TURNS;
 
+  // Stamp the greeting after mount, so no clock is read during prerender.
+  useEffect(() => {
+    setMessages((prev) => (prev.length === 1 && !prev[0].time ? [{ ...prev[0], time: stamp() }] : prev));
+  }, []);
+
   useEffect(() => {
     const el = threadRef.current;
     if (el) el.scrollTop = el.scrollHeight;
@@ -73,7 +79,7 @@ export function DemoChat({ lang }: { lang: Locale }) {
   async function ask(text: string) {
     const question = text.trim();
     if (!question || busy || atLimit) return;
-    const next: Turn[] = [...messages, { role: "user", content: question }];
+    const next: Turn[] = [...messages, { role: "user", content: question, time: stamp() }];
     setMessages(next);
     setInput("");
     setBusy(true);
@@ -85,15 +91,15 @@ export function DemoChat({ lang }: { lang: Locale }) {
       });
       if (res.status === 429) {
         setLimited(true);
-        setMessages((prev) => [...prev, { role: "assistant", content: t.limit }]);
+        setMessages((prev) => [...prev, { role: "assistant", content: t.limit, time: stamp() }]);
         return;
       }
       const data = (await res.json().catch(() => null)) as { reply?: string } | null;
       const reply = res.ok && data?.reply ? data.reply : t.error;
-      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+      setMessages((prev) => [...prev, { role: "assistant", content: reply, time: stamp() }]);
       if (next.filter((m) => m.role === "user").length >= 2) setShowCta(true);
     } catch {
-      setMessages((prev) => [...prev, { role: "assistant", content: t.error }]);
+      setMessages((prev) => [...prev, { role: "assistant", content: t.error, time: stamp() }]);
     } finally {
       setBusy(false);
     }
@@ -127,7 +133,7 @@ export function DemoChat({ lang }: { lang: Locale }) {
               )}
             >
               <p className="whitespace-pre-wrap">{msg.content}</p>
-              <span className="mt-1 block text-right text-[0.65rem] text-muted-foreground">{stamp()}</span>
+              {msg.time ? <span className="mt-1 block text-right text-[0.65rem] text-muted-foreground">{msg.time}</span> : null}
             </div>
           ))}
           {busy ? (
