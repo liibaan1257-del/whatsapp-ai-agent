@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
+import { DemoChat } from "@/components/marketing/demo-chat";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { NewsletterForm } from "@/components/marketing/newsletter-form";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -105,7 +106,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </span>
             </a>
           </div>
-          <PhoneDemo demo={t.demo} />
+          <DemoChat lang={locale} />
         </section>
 
         {/* 40-second promo video (English, works for every market) */}
@@ -292,46 +293,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </main>
 
       <SiteFooter m={m} />
-    </div>
-  );
-}
-
-/** A WhatsApp-style conversation showing the agent answering and booking. */
-function PhoneDemo({ demo }: { demo: { business: string; online: string; c1: string; a1: string; c2: string; a2: string; booked: string } }) {
-  const bubble = "max-w-[85%] rounded-xl px-3.5 py-2 text-sm shadow-xs";
-  return (
-    <div className="mx-auto w-full max-w-sm" aria-hidden="true">
-      <div className="overflow-hidden rounded-[2rem] border-8 border-foreground/10 bg-card shadow-xl">
-        <div className="flex items-center gap-3 bg-brand px-4 py-3 text-brand-foreground">
-          <span className="grid size-9 place-items-center rounded-full bg-brand-foreground/20">
-            <MessageCircle className="size-4" />
-          </span>
-          <div className="leading-tight">
-            <p className="text-sm font-semibold">{demo.business}</p>
-            <p className="text-xs">{demo.online}</p>
-          </div>
-        </div>
-        <div className="space-y-3 bg-muted/40 p-4">
-          <div className="flex justify-end">
-            <p className={cn(bubble, "bg-brand/20")}>{demo.c1}</p>
-          </div>
-          <div className="flex justify-start">
-            <p className={cn(bubble, "bg-background")}>{demo.a1}</p>
-          </div>
-          <div className="flex justify-end">
-            <p className={cn(bubble, "bg-brand/20")}>{demo.c2}</p>
-          </div>
-          <div className="flex justify-start">
-            <div className={cn(bubble, "bg-background")}>
-              <p>{demo.a2}</p>
-              <p className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-brand/15 px-2 py-0.5 text-xs font-medium text-brand">
-                <CalendarCheck className="size-3" />
-                {demo.booked}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
