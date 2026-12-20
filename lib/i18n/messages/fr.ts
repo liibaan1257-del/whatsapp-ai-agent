@@ -123,7 +123,7 @@ export const fr: Messages = {
     plans: {
       trial: {
         name: "Essai gratuit",
-        desc: "14 jours pour tout essayer.",
+        desc: "Découvrez le tableau de bord et le testeur de chat. WhatsApp se connecte avec une formule payante.",
       },
       book: {
         name: "Debt book",
@@ -196,7 +196,7 @@ export const fr: Messages = {
       },
       {
         q: "Comment payer ?",
-        a: "Après l'essai, payez chaque mois par Mobile Money, Waafi ou virement. Écrivez-nous sur WhatsApp et nous activons votre formule tout de suite.",
+        a: "Payez chaque mois par Mobile Money, Waafi ou virement. Écrivez-nous sur WhatsApp et nous activons votre formule tout de suite.",
       },
       {
         q: "Mes données sont-elles en sécurité ?",
@@ -888,7 +888,7 @@ export const fr: Messages = {
     otherTitle: "Aussi pour",
     badge: "Pour les {plural}",
     title: "Réceptionniste IA sur WhatsApp pour les {plural}",
-    description: "ReplyBooker répond à vos clients sur WhatsApp 24h/24 dans leur langue, explique vos tarifs et prend les rendez-vous automatiquement. Conçu pour les {plural}. Essai gratuit de 14 jours.",
+    description: "ReplyBooker répond à vos clients sur WhatsApp 24h/24 dans leur langue, explique vos tarifs et prend les rendez-vous automatiquement. Conçu pour les {plural}.",
     heroSubtitle: "Vos clients vous écrivent sur WhatsApp quand vous êtes occupé, fermé ou endormi. ReplyBooker leur répond en quelques secondes, dans leur langue, et prend le rendez-vous pour vous.",
     benefitsTitle: "Pourquoi les {plural} utilisent ReplyBooker",
     benefits: [
@@ -994,7 +994,7 @@ export const fr: Messages = {
   },
   referral: {
     title: "Invitez une entreprise, gagnez un mois offert",
-    hint: "Partagez votre lien. L'entreprise invitée a un essai gratuit de 30 jours au lieu de 14, et vous gagnez 1 mois offert dès qu'elle s'abonne.",
+    hint: "Partagez votre lien. Vous gagnez 1 mois offert dès que l'entreprise invitée s'abonne.",
     linkLabel: "Votre lien d'invitation",
     copy: "Copier le lien",
     copied: "Copié !",
@@ -1039,8 +1039,8 @@ export const fr: Messages = {
         body: "Vous devez fournir un e-mail exact et protéger votre mot de passe. Vous êtes responsable de tout ce qui est fait avec votre compte. Un compte correspond à une entreprise.",
       },
       {
-        title: "3. Essai gratuit et formules",
-        body: "Les nouveaux comptes bénéficient d'un essai gratuit de 14 jours. Ensuite, le service continue avec une formule payante (Full ou Pro). Chaque formule comprend un nombre mensuel de réponses IA ; quand l'accès prend fin ou que les réponses sont épuisées, l'IA cesse de répondre jusqu'au renouvellement, mais vos messages restent enregistrés.",
+        title: "3. Formules",
+        body: "Le service fonctionne avec une formule payante (Carnet de dettes, Full ou Pro) ; les nouveaux comptes peuvent utiliser le testeur de chat avant de payer. Chaque formule comprend un nombre mensuel de réponses IA ; quand l'accès prend fin ou que les réponses sont épuisées, l'IA cesse de répondre jusqu'au renouvellement, mais vos messages restent enregistrés.",
       },
       {
         title: "4. Paiement et remboursements",

@@ -123,7 +123,7 @@ export const es: Messages = {
     plans: {
       trial: {
         name: "Prueba gratis",
-        desc: "14 días para probarlo todo.",
+        desc: "Explora el panel y el probador de chat. WhatsApp se conecta en un plan de pago.",
       },
       book: {
         name: "Debt book",
@@ -196,7 +196,7 @@ export const es: Messages = {
       },
       {
         q: "¿Cómo pago?",
-        a: "Tras la prueba gratis, paga cada mes con Mobile Money, Waafi o transferencia. Escríbenos por WhatsApp y activamos tu plan al momento.",
+        a: "Paga cada mes con Mobile Money, Waafi o transferencia. Escríbenos por WhatsApp y activamos tu plan al momento.",
       },
       {
         q: "¿Mis datos están seguros?",
@@ -888,7 +888,7 @@ export const es: Messages = {
     otherTitle: "También para",
     badge: "Para {plural}",
     title: "Recepcionista con IA en WhatsApp para {plural}",
-    description: "ReplyBooker responde a tus clientes en WhatsApp 24/7 en su idioma, explica tus precios y reserva citas automáticamente. Hecho para {plural}. Prueba gratis de 14 días.",
+    description: "ReplyBooker responde a tus clientes en WhatsApp 24/7 en su idioma, explica tus precios y reserva citas automáticamente. Hecho para {plural}.",
     heroSubtitle: "Tus clientes te escriben por WhatsApp cuando estás ocupado, cerrado o durmiendo. ReplyBooker les responde en segundos, en su idioma, y reserva la cita por ti.",
     benefitsTitle: "Por qué {plural} usan ReplyBooker",
     benefits: [
@@ -994,7 +994,7 @@ export const es: Messages = {
   },
   referral: {
     title: "Invita a un negocio y gana un mes gratis",
-    hint: "Comparte tu enlace. El negocio que invites tendrá una prueba gratis de 30 días en lugar de 14, y tú ganas 1 mes gratis en cuanto se suscriba.",
+    hint: "Comparte tu enlace. Ganas 1 mes gratis en cuanto se suscriba el negocio que invites.",
     linkLabel: "Tu enlace de invitación",
     copy: "Copiar enlace",
     copied: "¡Copiado!",
@@ -1039,8 +1039,8 @@ export const es: Messages = {
         body: "Debes dar un correo correcto y proteger tu contraseña. Eres responsable de todo lo que se haga con tu cuenta. Una cuenta corresponde a un negocio.",
       },
       {
-        title: "3. Prueba gratis y planes",
-        body: "Las cuentas nuevas tienen 14 días de prueba gratis. Después, el servicio continúa con un plan de pago (Full o Pro). Cada plan incluye un número mensual de respuestas de IA; cuando termina el acceso o se agotan, la IA deja de responder hasta renovar, pero tus mensajes se siguen guardando.",
+        title: "3. Planes",
+        body: "El servicio funciona con un plan de pago (Libro de deudas, Full o Pro); las cuentas nuevas pueden usar el probador de chat antes de pagar. Cada plan incluye un número mensual de respuestas de IA; cuando termina el acceso o se agotan, la IA deja de responder hasta renovar, pero tus mensajes se siguen guardando.",
       },
       {
         title: "4. Pago y reembolsos",

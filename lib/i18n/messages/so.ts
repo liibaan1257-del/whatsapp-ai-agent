@@ -123,7 +123,7 @@ export const so: Messages = {
     plans: {
       trial: {
         name: "Tijaabo bilaash ah",
-        desc: "14 maalmood oo aad bot-kaaga ku tijaabiso dashboard-ka. WhatsApp-ku wuxuu ku xidhmaa qorshe lacag leh.",
+        desc: "Baadh dashboard-ka iyo Tijaabi chat-ka. WhatsApp-ku wuxuu ku xidhmaa qorshe lacag leh.",
       },
       book: {
         name: "Buug",

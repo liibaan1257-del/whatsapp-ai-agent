@@ -123,7 +123,7 @@ export const de: Messages = {
     plans: {
       trial: {
         name: "Kostenloser Test",
-        desc: "14 Tage, um alles auszuprobieren.",
+        desc: "Erkunde das Dashboard und den Chat-Tester. WhatsApp wird in einem bezahlten Tarif verbunden.",
       },
       book: {
         name: "Debt book",
@@ -196,7 +196,7 @@ export const de: Messages = {
       },
       {
         q: "Wie bezahle ich?",
-        a: "Nach dem Test monatlich per Mobile Money, Waafi oder Überweisung. Schreiben Sie uns auf WhatsApp, wir aktivieren Ihren Tarif sofort.",
+        a: "Zahlen Sie monatlich per Mobile Money, Waafi oder Überweisung. Schreiben Sie uns auf WhatsApp, wir aktivieren Ihren Tarif sofort.",
       },
       {
         q: "Sind meine Daten sicher?",
@@ -888,7 +888,7 @@ export const de: Messages = {
     otherTitle: "Auch gemacht für",
     badge: "Für {plural}",
     title: "KI-Rezeptionist auf WhatsApp für {plural}",
-    description: "ReplyBooker beantwortet deine Kunden auf WhatsApp rund um die Uhr in ihrer Sprache, erklärt deine Preise und bucht Termine automatisch. Gemacht für {plural}. 14 Tage kostenlos testen.",
+    description: "ReplyBooker beantwortet deine Kunden auf WhatsApp rund um die Uhr in ihrer Sprache, erklärt deine Preise und bucht Termine automatisch. Gemacht für {plural}.",
     heroSubtitle: "Kunden schreiben dir auf WhatsApp, während du beschäftigt bist, geschlossen hast oder schläfst. ReplyBooker antwortet in Sekunden in ihrer Sprache und bucht den Termin für dich.",
     benefitsTitle: "Warum {plural} ReplyBooker nutzen",
     benefits: [
@@ -994,7 +994,7 @@ export const de: Messages = {
   },
   referral: {
     title: "Lade ein Unternehmen ein, erhalte einen Gratismonat",
-    hint: "Teile deinen Link. Das eingeladene Unternehmen testet 30 statt 14 Tage kostenlos, und du bekommst 1 Gratismonat, sobald es ein Abo abschließt.",
+    hint: "Teile deinen Link. Du bekommst 1 Gratismonat, sobald das eingeladene Unternehmen ein Abo abschließt.",
     linkLabel: "Dein Einladungslink",
     copy: "Link kopieren",
     copied: "Kopiert!",
@@ -1039,8 +1039,8 @@ export const de: Messages = {
         body: "Sie müssen eine korrekte E-Mail angeben und Ihr Passwort schützen. Sie sind für alles verantwortlich, was mit Ihrem Konto geschieht. Ein Konto gilt für ein Unternehmen.",
       },
       {
-        title: "3. Kostenloser Test und Tarife",
-        body: "Neue Konten erhalten einen 14-tägigen kostenlosen Test. Danach läuft der Dienst mit einem bezahlten Tarif (Full oder Pro) weiter. Jeder Tarif enthält eine monatliche Anzahl KI-Antworten; endet der Zugang oder sind sie aufgebraucht, antwortet die KI bis zur Verlängerung nicht mehr, Ihre Nachrichten werden aber weiter gespeichert.",
+        title: "3. Tarife",
+        body: "Der Dienst läuft mit einem bezahlten Tarif (Schuldenbuch, Full oder Pro); neue Konten können vor dem Bezahlen den Chat-Tester nutzen. Jeder Tarif enthält eine monatliche Anzahl KI-Antworten; endet der Zugang oder sind sie aufgebraucht, antwortet die KI bis zur Verlängerung nicht mehr, Ihre Nachrichten werden aber weiter gespeichert.",
       },
       {
         title: "4. Zahlung und Erstattung",

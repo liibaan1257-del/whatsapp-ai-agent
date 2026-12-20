@@ -126,7 +126,7 @@ export const lg: Messages = {
     plans: {
       trial: {
         name: "Okugezesa kwa bwereere",
-        desc: "Ennaku 14 okugezesa bot yo mu dashboard. WhatsApp egattibwa ku pulaani esasulwa.",
+        desc: "Keberako dashboard ne Chat tester. WhatsApp egattibwa ku pulaani esasulwa.",
       },
       book: {
         name: "Ekitabo ky'amabanja",

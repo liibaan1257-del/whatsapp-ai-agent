@@ -4,7 +4,7 @@ import type { Messages } from "./en";
 export const zh: Messages = {
   meta: {
     appName: "ReplyBooker",
-    description: "ReplyBooker 是一款 WhatsApp AI 前台助理：全天候用客户的语言回复消息，并自动安排预约。14 天免费试用。 还内置收银台（POS）、收据、欠账簿和 WhatsApp 接单。",
+    description: "ReplyBooker 是一款 WhatsApp AI 前台助理：全天候用客户的语言回复消息，并自动安排预约。还内置收银台（POS）、收据、欠账簿和 WhatsApp 接单。",
     dashboard: "控制台",
   },
   common: {
@@ -124,7 +124,7 @@ export const zh: Messages = {
     plans: {
       trial: {
         name: "免费试用",
-        desc: "14 天体验全部功能。",
+        desc: "体验仪表板和聊天测试器。WhatsApp 在付费套餐中连接。",
       },
       book: {
         name: "Debt book",
@@ -197,7 +197,7 @@ export const zh: Messages = {
       },
       {
         q: "如何付款？",
-        a: "免费试用结束后，可通过 Mobile Money、Waafi 或银行转账按月付款。通过 WhatsApp 联系我们，我们会立即为您开通套餐。",
+        a: "可通过 Mobile Money、Waafi 或银行转账按月付款。通过 WhatsApp 联系我们，我们会立即为您开通套餐。",
       },
       {
         q: "我的数据安全吗？",
@@ -891,7 +891,7 @@ export const zh: Messages = {
     otherTitle: "同样适用于",
     badge: "专为{plural}打造",
     title: "面向{plural}的 WhatsApp AI 前台助理",
-    description: "ReplyBooker 全天候在 WhatsApp 上用客户的语言回复消息，介绍您的价格并自动安排预约。专为{plural}打造。14 天免费试用。",
+    description: "ReplyBooker 全天候在 WhatsApp 上用客户的语言回复消息，介绍您的价格并自动安排预约。专为{plural}打造。",
     heroSubtitle: "当您忙碌、打烊或休息时，客户仍会在 WhatsApp 上给您发消息。ReplyBooker 会在几秒内用客户的语言回复，并为您安排预约。",
     benefitsTitle: "为什么{plural}选择 ReplyBooker",
     benefits: [
@@ -997,7 +997,7 @@ export const zh: Messages = {
   },
   referral: {
     title: "邀请商家，免费获得一个月",
-    hint: "分享您的链接。受邀商家可获得 30 天免费试用（而非 14 天），对方订阅后，您即可获得 1 个月免费使用。",
+    hint: "分享您的链接。受邀商家订阅后，您即可获得 1 个月免费使用。",
     linkLabel: "您的邀请链接",
     copy: "复制链接",
     copied: "已复制！",
@@ -1042,8 +1042,8 @@ export const zh: Messages = {
         body: "您必须提供正确的电子邮箱并妥善保管密码。您需对使用您账户进行的一切操作负责。一个账户仅限一个商家使用。",
       },
       {
-        title: "3. 免费试用和套餐",
-        body: "新账户可获得 14 天免费试用。试用结束后，服务将以付费套餐（Full或专业版）继续。每个套餐包含每月一定数量的 AI 回复；当使用权限到期或回复额度用完时，AI 将停止回复，直至套餐续订，但您的消息仍会被保存。",
+        title: "3. 套餐",
+        body: "服务以付费套餐运行（欠账簿、Full 或专业版）；新账户在付费前可使用聊天测试器。每个套餐包含每月一定数量的 AI 回复；当使用权限到期或回复额度用完时，AI 将停止回复，直至套餐续订，但您的消息仍会被保存。",
       },
       {
         title: "4. 付款和退款",

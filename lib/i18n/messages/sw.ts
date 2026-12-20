@@ -4,7 +4,7 @@ import type { Messages } from "./en";
 export const sw: Messages = {
   meta: {
     appName: "ReplyBooker",
-    description: "ReplyBooker ni mhudumu wa AI kwa WhatsApp: anajibu wateja wako saa 24 kwa lugha yao na anapanga miadi kiotomatiki. Jaribio la bure la siku 14. Pia ina keshia (POS) yenye risiti, daftari la madeni na kupokea oda kwa WhatsApp.",
+    description: "ReplyBooker ni mhudumu wa AI kwa WhatsApp: anajibu wateja wako saa 24 kwa lugha yao na anapanga miadi kiotomatiki. Pia ina keshia (POS) yenye risiti, daftari la madeni na kupokea oda kwa WhatsApp.",
     dashboard: "Dashibodi",
   },
   common: {
@@ -124,7 +124,7 @@ export const sw: Messages = {
     plans: {
       trial: {
         name: "Jaribio la bure",
-        desc: "Siku 14 za kujaribu kila kitu.",
+        desc: "Chunguza dashibodi na kijaribio cha gumzo. WhatsApp huunganishwa kwenye mpango wa kulipia.",
       },
       book: {
         name: "Debt book",
@@ -197,7 +197,7 @@ export const sw: Messages = {
       },
       {
         q: "Ninalipaje?",
-        a: "Baada ya jaribio la bure, lipa kila mwezi kwa Mobile Money, Waafi au uhamisho wa benki. Wasiliana nasi kwenye WhatsApp na tunawasha mpango wako mara moja.",
+        a: "Lipa kila mwezi kwa Mobile Money, Waafi au uhamisho wa benki. Wasiliana nasi kwenye WhatsApp na tunawasha mpango wako mara moja.",
       },
       {
         q: "Je, data yangu iko salama?",
@@ -891,7 +891,7 @@ export const sw: Messages = {
     otherTitle: "Pia imetengenezwa kwa",
     badge: "Kwa {plural}",
     title: "Mhudumu wa AI wa WhatsApp kwa {plural}",
-    description: "ReplyBooker hujibu wateja wako kwenye WhatsApp saa 24/7 kwa lugha yao, hueleza bei zako na kupanga miadi kiotomatiki. Imetengenezwa kwa {plural}. Jaribio la bure la siku 14.",
+    description: "ReplyBooker hujibu wateja wako kwenye WhatsApp saa 24/7 kwa lugha yao, hueleza bei zako na kupanga miadi kiotomatiki. Imetengenezwa kwa {plural}.",
     heroSubtitle: "Wateja hukutumia ujumbe kwenye WhatsApp ukiwa na shughuli, umefunga au umelala. ReplyBooker huwajibu ndani ya sekunde, kwa lugha yao, na kukupangia miadi.",
     benefitsTitle: "Kwa nini {plural} hutumia ReplyBooker",
     benefits: [
@@ -997,7 +997,7 @@ export const sw: Messages = {
   },
   referral: {
     title: "Alika biashara, pata mwezi wa bure",
-    hint: "Shiriki kiungo chako. Biashara unayoialika inapata jaribio la bure la siku 30 badala ya 14, nawe unapata mwezi 1 wa bure mara wanapolipia.",
+    hint: "Shiriki kiungo chako. Unapata mwezi 1 wa bure mara biashara unayoialika inapolipia.",
     linkLabel: "Kiungo chako cha mwaliko",
     copy: "Nakili kiungo",
     copied: "Imenakiliwa!",
@@ -1042,8 +1042,8 @@ export const sw: Messages = {
         body: "Lazima utoe barua pepe sahihi na kulinda nenosiri lako. Unawajibika kwa kila kinachofanywa kwa akaunti yako. Akaunti moja ni kwa biashara moja.",
       },
       {
-        title: "3. Jaribio la bure na mipango",
-        body: "Akaunti mpya hupata jaribio la bure la siku 14. Baada ya hapo huduma inaendelea kwa mpango wa kulipia (Full au Pro). Kila mpango una idadi ya majibu ya AI kwa mwezi; ufikiaji ukiisha au majibu yakiisha, AI huacha kujibu hadi mpango urefushwe, lakini ujumbe wako bado huhifadhiwa.",
+        title: "3. Mipango",
+        body: "Huduma hufanya kazi kwa mpango wa kulipia (Daftari la madeni, Full au Pro); akaunti mpya zinaweza kutumia kijaribio cha gumzo kabla ya kulipa. Kila mpango una idadi ya majibu ya AI kwa mwezi; ufikiaji ukiisha au majibu yakiisha, AI huacha kujibu hadi mpango urefushwe, lakini ujumbe wako bado huhifadhiwa.",
       },
       {
         title: "4. Malipo na marejesho",

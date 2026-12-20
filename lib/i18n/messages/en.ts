@@ -122,7 +122,7 @@ export const en = {
     plans: {
       trial: {
         name: "Free trial",
-        desc: "14 days to try your bot in the dashboard. WhatsApp connects on a paid plan.",
+        desc: "Explore the dashboard and Chat tester. WhatsApp connects on a paid plan.",
       },
       book: {
         name: "Debt book",
