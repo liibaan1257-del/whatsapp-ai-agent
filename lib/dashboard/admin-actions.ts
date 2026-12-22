@@ -287,9 +287,9 @@ async function rewardReferrer(db: ReturnType<typeof createAdminClient>, business
 const SETUP_WINDOW_DAYS = 21;
 
 /**
- * Operator only: email every owner who is still on an active free trial,
- * signed up in the last 3 weeks and hasn't added any service yet, with the
- * Quick setup steps (Somali + English). Returns how many emails were sent.
+ * Operator only: email every owner who signed up in the last 3 weeks and
+ * hasn't added any service yet (whether or not a trial is still active), with
+ * the Quick setup steps (Somali + English). Returns how many emails were sent.
  */
 export async function sendSetupReminders(_prev: AdminState, _formData: FormData): Promise<AdminState> {
   const m = await requestMessages();
@@ -303,7 +303,6 @@ export async function sendSetupReminders(_prev: AdminState, _formData: FormData)
     .from("business_knowledge")
     .select("owner_id, business_name, services, access_until")
     .eq("plan", "trial")
-    .gt("access_until", new Date(now).toISOString())
     .gte("created_at", new Date(now - SETUP_WINDOW_DAYS * 86_400_000).toISOString())
     .limit(100);
   if (error) return { error: m.admin.failed };
@@ -318,7 +317,6 @@ export async function sendSetupReminders(_prev: AdminState, _formData: FormData)
     const p = profiles?.find((x) => x.id === r.owner_id);
     if (!p?.email) continue;
     const name = (p.full_name ?? "").split(" ")[0];
-    const until = new Intl.DateTimeFormat("so", { day: "numeric", month: "short", timeZone: "Africa/Mogadishu" }).format(new Date(r.access_until));
     const ok = await sendEmail({
       to: p.email,
       replyTo: contactEmail(),
@@ -334,7 +332,7 @@ export async function sendSetupReminders(_prev: AdminState, _formData: FormData)
         '3. Riix "AI ha buuxiyo" ✨',
         '4. Kadib "Tijaabi chat-ka" ku tijaabi bot-kaaga 💬',
         "",
-        `Tijaabadaadu waa bilaash ilaa ${until}.`,
+        "Dashboard-ka iyo Chat tester-ka bilaash ayaad ugu tijaabin kartaa. WhatsApp-ku wuxuu ku xidhmaa qorshe lacag leh ($20 bishii).",
         help ? `Caawimo ma rabtaa? WhatsApp: ${help}` : "Caawimo ma rabtaa? Iimaylkan uga jawaab.",
         "",
         "---",
@@ -343,6 +341,7 @@ export async function sendSetupReminders(_prev: AdminState, _formData: FormData)
         "",
         "Your ReplyBooker bot isn't set up yet. It takes about a minute:",
         `open ${site}/dashboard/knowledge, describe your business in the "Quick setup" box (what you sell, prices, hours, location), press "Fill in with AI", then try it in the Chat tester.`,
+        "The dashboard and Chat tester are free; WhatsApp connects on a paid plan ($20/month).",
         "",
         "Liban, ReplyBooker",
       ].join("\n"),
