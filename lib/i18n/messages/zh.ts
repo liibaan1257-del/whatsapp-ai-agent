@@ -763,6 +763,8 @@ export const zh: Messages = {
     prices: "收银：10 美元/月或 100 美元/年 · Full（全部功能）：20 美元/月或 200 美元/年（500 条 AI 回复）",
     howToPay: "可通过 Mobile Money、Waafi 或银行转账付款：联系我们，我们会立即为您开通套餐。",
     payTo: "请将款项转入以下任一账户，然后通过 WhatsApp 将收据发给我们：",
+    paidButton: "我已付款 — 激活我的套餐",
+    paidSent: "谢谢！我们已收到通知，会核实您的付款并在几分钟内激活您的套餐。",
     plans: {
       trial: "免费试用",
       book: "Debt book",

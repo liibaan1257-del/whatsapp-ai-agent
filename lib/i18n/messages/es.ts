@@ -760,6 +760,8 @@ export const es: Messages = {
     prices: "Caja: 10 $/mes o 100 $/año · Full (todo): 20 $/mes o 200 $/año (500 respuestas de IA)",
     howToPay: "Paga por Mobile Money, Waafi o transferencia bancaria: contáctanos y activamos tu plan al momento.",
     payTo: "Envía el pago a una de estas cuentas y luego mándanos el comprobante por WhatsApp:",
+    paidButton: "Ya pagué — activar mi plan",
+    paidSent: "¡Gracias! Nos avisaron: verificaremos tu pago y activaremos tu plan en unos minutos.",
     plans: {
       trial: "Prueba gratis",
       book: "Debt book",

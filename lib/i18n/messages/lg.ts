@@ -765,6 +765,8 @@ export const lg: Messages = {
     prices: "Kasa: $10/omwezi oba $100/omwaka · Full (byonna): $20/omwezi oba $200/omwaka (AI eddamu 500)",
     howToPay: "Sasula na Mobile Money, Waafi oba bank transfer: twogerere ne tukwanjulira pulaani yo mangu ddala.",
     payTo: "Weereza ssente ku emu ku akawunti zino, n'oluvannyuma otuweereze risiiti ku WhatsApp:",
+    paidButton: "Nsasuze — tandika pulaani yange",
+    paidSent: "Weebale! Tutegeezeddwa — tujja kukakasa okusasula kwo n’okutandika pulaani yo mu dakiika ntono.",
     plans: {
       trial: "Okugezesa kwa bwereere",
       book: "Ekitabo ky'amabanja",

@@ -763,6 +763,8 @@ export const sw: Messages = {
     prices: "Keshia: $10/mwezi au $100/mwaka · Full (kila kitu): $20/mwezi au $200/mwaka (majibu 500 ya AI)",
     howToPay: "Lipa kwa Mobile Money, Waafi au uhamisho wa benki: wasiliana nasi na tunawasha mpango wako mara moja.",
     payTo: "Tuma malipo kwa mojawapo ya akaunti hizi, kisha ututumie risiti kwenye WhatsApp:",
+    paidButton: "Nimelipa — washa mpango wangu",
+    paidSent: "Asante! Tumearifiwa — tutathibitisha malipo yako na kuwasha mpango wako ndani ya dakika chache.",
     plans: {
       trial: "Jaribio la bure",
       book: "Debt book",

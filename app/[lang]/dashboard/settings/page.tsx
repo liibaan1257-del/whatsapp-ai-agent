@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Download } from "lucide-react";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { ContactButton } from "@/components/billing/contact-button";
+import { PaidButton } from "@/components/billing/paid-button";
 import { DeleteAccount } from "@/components/settings/delete-account";
 import { LogoCard } from "@/components/settings/logo-card";
 import { ReferralCard } from "@/components/settings/referral-card";
@@ -94,7 +95,10 @@ async function Settings({ m, locale }: { m: Messages; locale: Locale }) {
               ))}
             </ul>
           </div>
-          <ContactButton m={m} email={owner.email} />
+          <div className="flex flex-wrap items-center gap-3">
+            <ContactButton m={m} email={owner.email} />
+            <PaidButton m={m} />
+          </div>
         </CardContent>
       </Card>
 

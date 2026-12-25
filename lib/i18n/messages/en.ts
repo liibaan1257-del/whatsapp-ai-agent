@@ -761,6 +761,8 @@ export const en = {
     prices: "Cashier: $10/month or $100/year · Full (everything): $20/month or $200/year (500 AI replies)",
     howToPay: "Pay by Mobile Money, Waafi or bank transfer: contact us and we activate your plan right away.",
     payTo: "Send the payment to one of these accounts, then send us the receipt on WhatsApp:",
+    paidButton: "I’ve paid — activate my plan",
+    paidSent: "Thank you! We’ve been notified and will verify your payment and activate your plan within minutes.",
     plans: {
       trial: "Free trial",
       book: "Debt book",

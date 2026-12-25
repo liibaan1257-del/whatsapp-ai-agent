@@ -760,6 +760,8 @@ export const so: Messages = {
     prices: "Cashir: $10 bishii ama $100 sannadkii · Full (wax walba): $20 bishii ama $200 sannadkii (500 jawaabood AI)",
     howToPay: "Ku bixi Mobile Money, Waafi ama bank transfer: nala soo xiriir, isla markiiba qorshahaaga ayaan shidaynaa.",
     payTo: "Lacagta u dir mid ka mid ah account-yadan, kadib rasiidka WhatsApp noogu soo dir:",
+    paidButton: "Waan bixiyay — fur qorshahayga",
+    paidSent: "Mahadsanid! Waa nala ogeysiiyay — waxaan hubin doonaa lacagta, qorshahaagana daqiiqado gudahood ayaan furaynaa.",
     plans: {
       trial: "Tijaabo bilaash ah",
       book: "Buug",

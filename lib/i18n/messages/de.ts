@@ -760,6 +760,8 @@ export const de: Messages = {
     prices: "Kasse: 10 $/Monat oder 100 $/Jahr · Full (alles): 20 $/Monat oder 200 $/Jahr (500 KI-Antworten)",
     howToPay: "Bezahlen Sie per Mobile Money, Waafi oder Banküberweisung: Kontaktieren Sie uns, wir aktivieren Ihren Tarif sofort.",
     payTo: "Senden Sie die Zahlung an eines dieser Konten und schicken Sie uns dann den Beleg per WhatsApp:",
+    paidButton: "Ich habe bezahlt — Tarif aktivieren",
+    paidSent: "Danke! Wir wurden benachrichtigt, prüfen deine Zahlung und schalten deinen Tarif in wenigen Minuten frei.",
     plans: {
       trial: "Kostenloser Test",
       book: "Debt book",
