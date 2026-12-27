@@ -9,6 +9,7 @@ import {
   safeEqual,
   sendText,
   sendVideo,
+  transcribeAudio,
   verifySignature,
   type DownloadedImage,
   type InboundMessage,
@@ -19,8 +20,9 @@ import {
 export const maxDuration = 60;
 
 const MAX_BODY_BYTES = 256 * 1024;
-const UNSUPPORTED_REPLY = "Thanks! For now I can only read text messages and photos. Please type your question.";
+const UNSUPPORTED_REPLY = "Thanks! For now I can read text, photos and voice notes. Please send one of those.";
 const UNREADABLE_IMAGE_REPLY = "Thanks for the photo! I couldn't open it. Please describe it in a message, or send it again as a clear photo.";
+const UNREADABLE_AUDIO_REPLY = "Thanks for the voice note! I couldn't understand it. Please type your question, or send a clearer voice note.";
 
 /**
  * Writes one row to webhook_events (no message text, no secrets) so the
@@ -146,7 +148,20 @@ async function processMessages(messages: InboundMessage[]) {
         }
       }
 
-      if (m.text === null && !image) {
+      // A voice note: transcribe it to text so the AI can answer. If transcription
+      // fails, ask the customer to type instead of dropping it silently.
+      let transcript: string | null = null;
+      if (m.audio) {
+        transcript = await transcribeAudio(m.audio.id);
+        if (!transcript) {
+          await sendText(m.phoneNumberId, m.from, UNREADABLE_AUDIO_REPLY, onSendError);
+          await recordEvent("audio_unreadable", m.type);
+          continue;
+        }
+        await recordEvent("audio_transcribed");
+      }
+
+      if (m.text === null && !image && !transcript) {
         await sendText(m.phoneNumberId, m.from, UNSUPPORTED_REPLY, onSendError);
         logger.info("webhook_unsupported_type", { type: m.type });
         continue;
@@ -157,7 +172,7 @@ async function processMessages(messages: InboundMessage[]) {
         channel: "whatsapp",
         customerPhone: m.from,
         customerName: m.name,
-        text: m.text ?? "",
+        text: transcript ?? m.text ?? "",
         image,
         externalId: m.messageId,
         provider: "meta",

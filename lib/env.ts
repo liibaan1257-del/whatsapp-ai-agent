@@ -64,6 +64,8 @@ export const serverEnv = {
   cronSecret: () => clean(process.env.CRON_SECRET),
   // Resend, for emails the app sends itself (e.g. "new signup" to the operator).
   resendApiKey: () => clean(process.env.RESEND_API_KEY),
+  // Groq (Whisper), for transcribing WhatsApp voice notes to text.
+  groqApiKey: () => clean(process.env.GROQ_API_KEY),
 };
 
 /** Which server-side features are configured (names only, never values). */
@@ -75,5 +77,6 @@ export function configStatus() {
     whatsappWebhook: Boolean(serverEnv.whatsappVerifyToken() && serverEnv.whatsappAppSecret()),
     whatsappSend: Boolean(serverEnv.whatsappAccessToken()),
     twilio: Boolean(serverEnv.twilioAccountSid() && serverEnv.twilioAuthToken()),
+    voiceTranscription: Boolean(serverEnv.groqApiKey()),
   };
 }

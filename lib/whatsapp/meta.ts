@@ -32,6 +32,8 @@ export type InboundMessage = {
   type: string;
   /** A photo the customer sent (WhatsApp `image`), to be downloaded; null otherwise. */
   image: { id: string; caption: string | null } | null;
+  /** A voice note / audio the customer sent (WhatsApp `audio`), to be transcribed; null otherwise. */
+  audio: { id: string } | null;
 };
 
 type Payload = {
@@ -50,6 +52,7 @@ type Payload = {
           button?: { text?: string };
           interactive?: { button_reply?: { title?: string }; list_reply?: { title?: string } };
           image?: { id?: string; caption?: string; mime_type?: string };
+          audio?: { id?: string; mime_type?: string; voice?: boolean };
         }[];
       };
     }[];
@@ -70,6 +73,7 @@ export function parseInbound(body: unknown): InboundMessage[] {
         if (!m.id || !m.from) continue;
         const contact = value?.contacts?.find((c) => c.wa_id === m.from) ?? value?.contacts?.[0];
         const image = m.type === "image" && m.image?.id ? { id: m.image.id, caption: m.image.caption?.trim() || null } : null;
+        const audio = m.type === "audio" && m.audio?.id ? { id: m.audio.id } : null;
         const text =
           m.type === "text"
             ? (m.text?.body ?? null)
@@ -88,6 +92,7 @@ export function parseInbound(body: unknown): InboundMessage[] {
           text,
           type: m.type ?? "unknown",
           image,
+          audio,
         });
       }
     }
@@ -281,6 +286,101 @@ export async function downloadMedia(mediaId: string): Promise<DownloadedImage | 
     return { base64: buf.toString("base64"), mediaType };
   } catch (error) {
     logger.warn("media_download_error", { error: error instanceof Error ? error.name : "unknown" });
+    return null;
+  }
+}
+
+/** Groq's Whisper upload limit is 25 MB; keep a margin. WhatsApp voice notes are far smaller. */
+const MAX_AUDIO_BYTES = 20 * 1024 * 1024;
+
+/**
+ * Downloads a WhatsApp audio media object (a voice note) and returns the raw
+ * bytes plus mime type, or null (and logs) on any problem. Unlike downloadMedia
+ * this keeps the bytes (not base64) for forwarding to a transcription API.
+ */
+async function downloadAudio(mediaId: string): Promise<{ bytes: Buffer; mediaType: string } | null> {
+  const token = serverEnv.whatsappAccessToken();
+  if (!token) return null;
+  const base = (process.env.WHATSAPP_API_BASE ?? "https://graph.facebook.com").replace(/\/+$/, "");
+  try {
+    const lookup = await fetch(`${base}/${serverEnv.whatsappGraphVersion()}/${encodeURIComponent(mediaId)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!lookup.ok) {
+      logger.warn("audio_lookup_failed", { status: lookup.status });
+      return null;
+    }
+    const info = (await lookup.json().catch(() => null)) as { url?: string; mime_type?: string; file_size?: number } | null;
+    const url = info?.url;
+    if (!url) {
+      logger.info("audio_no_url");
+      return null;
+    }
+    if (info?.file_size && info.file_size > MAX_AUDIO_BYTES) {
+      logger.info("audio_too_large", { size: info.file_size });
+      return null;
+    }
+    const bin = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(25_000) });
+    if (!bin.ok) {
+      logger.warn("audio_download_failed", { status: bin.status });
+      return null;
+    }
+    const bytes = Buffer.from(await bin.arrayBuffer());
+    if (bytes.byteLength > MAX_AUDIO_BYTES) {
+      logger.info("audio_too_large", { size: bytes.byteLength });
+      return null;
+    }
+    return { bytes, mediaType: (info?.mime_type ?? "").split(";")[0].trim() || "audio/ogg" };
+  } catch (error) {
+    logger.warn("audio_download_error", { error: error instanceof Error ? error.name : "unknown" });
+    return null;
+  }
+}
+
+/** Picks a filename extension Whisper understands from the mime type. */
+function audioExt(mediaType: string): string {
+  if (mediaType.includes("mpeg") || mediaType.includes("mp3")) return "mp3";
+  if (mediaType.includes("m4a") || mediaType.includes("mp4") || mediaType.includes("aac")) return "m4a";
+  if (mediaType.includes("wav")) return "wav";
+  if (mediaType.includes("webm")) return "webm";
+  if (mediaType.includes("amr")) return "amr";
+  return "ogg";
+}
+
+/**
+ * Transcribes a WhatsApp voice note to text with Groq's Whisper API. Returns the
+ * text (any language — Whisper auto-detects, Somali included), or null (and logs)
+ * when transcription is unavailable or fails, so the caller can ask the customer
+ * to type instead. Needs GROQ_API_KEY.
+ */
+export async function transcribeAudio(mediaId: string): Promise<string | null> {
+  const key = serverEnv.groqApiKey();
+  if (!key) {
+    logger.info("transcribe_skipped", { reason: "GROQ_API_KEY not set" });
+    return null;
+  }
+  const audio = await downloadAudio(mediaId);
+  if (!audio) return null;
+  try {
+    const form = new FormData();
+    form.append("file", new Blob([new Uint8Array(audio.bytes)], { type: audio.mediaType }), `voice.${audioExt(audio.mediaType)}`);
+    form.append("model", "whisper-large-v3");
+    form.append("response_format", "text");
+    const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}` },
+      body: form,
+      signal: AbortSignal.timeout(45_000),
+    });
+    if (!res.ok) {
+      logger.warn("transcribe_failed", { status: res.status });
+      return null;
+    }
+    const text = (await res.text().catch(() => "")).trim();
+    return text || null;
+  } catch (error) {
+    logger.warn("transcribe_error", { error: error instanceof Error ? error.name : "unknown" });
     return null;
   }
 }
