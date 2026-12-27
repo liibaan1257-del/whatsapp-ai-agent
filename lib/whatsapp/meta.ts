@@ -350,11 +350,14 @@ function audioExt(mediaType: string): string {
 
 /**
  * Transcribes a WhatsApp voice note to text with Groq's Whisper API. Returns the
- * text (any language — Whisper auto-detects, Somali included), or null (and logs)
- * when transcription is unavailable or fails, so the caller can ask the customer
- * to type instead. Needs GROQ_API_KEY.
+ * text, or null (and logs) when transcription is unavailable or fails, so the
+ * caller can ask the customer to type instead. Needs GROQ_API_KEY.
+ *
+ * `language` is an ISO-639-1 hint (default Somali, this product's main market):
+ * Whisper's auto-detect mis-reads low-resource Somali speech as Arabic, so we
+ * tell it the expected language, which both fixes that and improves accuracy.
  */
-export async function transcribeAudio(mediaId: string): Promise<string | null> {
+export async function transcribeAudio(mediaId: string, language = "so"): Promise<string | null> {
   const key = serverEnv.groqApiKey();
   if (!key) {
     logger.info("transcribe_skipped", { reason: "GROQ_API_KEY not set" });
@@ -366,6 +369,7 @@ export async function transcribeAudio(mediaId: string): Promise<string | null> {
     const form = new FormData();
     form.append("file", new Blob([new Uint8Array(audio.bytes)], { type: audio.mediaType }), `voice.${audioExt(audio.mediaType)}`);
     form.append("model", "whisper-large-v3");
+    if (language) form.append("language", language);
     form.append("response_format", "text");
     const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
       method: "POST",
