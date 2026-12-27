@@ -237,7 +237,7 @@ export const en = {
     verifyBanner: "Confirm your email: we sent a link to {email}. You need it before connecting WhatsApp.",
     verifyWait: "Please wait a minute before sending another email.",
     openGmail: "Open Gmail",
-    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
+    signupPerks: ["Ready in 10 minutes", "Cancel anytime"],
     forgot: "Forgot password?",
     forgotTitle: "Reset your password",
     forgotDescription: "Enter your email and we'll send you a link to set a new password.",

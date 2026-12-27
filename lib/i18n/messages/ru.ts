@@ -239,7 +239,7 @@ export const ru: Messages = {
     verifyBanner: "Подтвердите e-mail: мы отправили ссылку на {email}. Это нужно перед подключением WhatsApp.",
     verifyWait: "Подождите минуту, прежде чем отправить ещё одно письмо.",
     openGmail: "Открыть Gmail",
-    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
+    signupPerks: ["Ready in 10 minutes", "Cancel anytime"],
     forgot: "Забыли пароль?",
     forgotTitle: "Сброс пароля",
     forgotDescription: "Введите адрес эл. почты, и мы отправим вам ссылку для установки нового пароля.",

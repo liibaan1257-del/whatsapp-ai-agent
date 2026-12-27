@@ -239,7 +239,7 @@ export const sw: Messages = {
     verifyBanner: "Thibitisha barua pepe yako: tumetuma kiungo kwa {email}. Unakihitaji kabla ya kuunganisha WhatsApp.",
     verifyWait: "Tafadhali subiri dakika moja kabla ya kutuma barua pepe nyingine.",
     openGmail: "Fungua Gmail",
-    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
+    signupPerks: ["Ready in 10 minutes", "Cancel anytime"],
     forgot: "Umesahau nenosiri?",
     forgotTitle: "Weka upya nenosiri lako",
     forgotDescription: "Weka barua pepe yako na tutakutumia kiungo cha kuweka nenosiri jipya.",

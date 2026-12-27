@@ -241,7 +241,7 @@ export const lg: Messages = {
     verifyBanner: "Kakasa email yo: tuweerezza link eri {email}. Ogyetaaga nga tonnaba kugatta WhatsApp.",
     verifyWait: "Linda ddakiika emu nga tonnaba kuweereza email endala.",
     openGmail: "Ggulawo Gmail",
-    signupPerks: ["Sasula na Mobile Money", "Keetegefu mu ddakiika 10"],
+    signupPerks: ["Keetegefu mu ddakiika 10"],
     forgot: "Weerabidde pasiwaadi?",
     forgotTitle: "Zzaawo pasiwaadi yo",
     forgotDescription: "Yingiza email yo ne tukuweereza link okuteekawo pasiwaadi empya.",

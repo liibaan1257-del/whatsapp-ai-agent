@@ -239,7 +239,7 @@ export const zh: Messages = {
     verifyBanner: "请确认您的邮箱：我们已向 {email} 发送链接。连接 WhatsApp 前需要先确认。",
     verifyWait: "请等待一分钟后再发送邮件。",
     openGmail: "打开 Gmail",
-    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
+    signupPerks: ["Ready in 10 minutes", "Cancel anytime"],
     forgot: "忘记密码？",
     forgotTitle: "重置密码",
     forgotDescription: "输入您的电子邮箱，我们将向您发送设置新密码的链接。",

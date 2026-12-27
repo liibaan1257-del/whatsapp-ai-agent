@@ -238,7 +238,7 @@ export const fr: Messages = {
     verifyBanner: "Confirmez votre e-mail : nous avons envoyé un lien à {email}. Il est nécessaire avant de connecter WhatsApp.",
     verifyWait: "Veuillez patienter une minute avant d'envoyer un autre e-mail.",
     openGmail: "Ouvrir Gmail",
-    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
+    signupPerks: ["Ready in 10 minutes", "Cancel anytime"],
     forgot: "Mot de passe oublié ?",
     forgotTitle: "Réinitialiser le mot de passe",
     forgotDescription: "Saisissez votre e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.",

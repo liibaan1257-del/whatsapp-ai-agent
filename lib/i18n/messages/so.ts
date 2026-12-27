@@ -238,7 +238,7 @@ export const so: Messages = {
     verifyBanner: "Xaqiiji email-kaaga: link ayaan u dirnay {email}. Waxaad u baahan tahay ka hor intaadan WhatsApp xirin.",
     verifyWait: "Fadlan daqiiqad sug ka hor intaadan email kale dirin.",
     openGmail: "Fur Gmail",
-    signupPerks: ["Ku bixi Mobile Money / EVC", "10 daqiiqo ayuu ku diyaar yahay", "Goorta aad rabto jooji"],
+    signupPerks: ["10 daqiiqo ayuu ku diyaar yahay", "Goorta aad rabto jooji"],
     forgot: "Furaha sirta ma illowday?",
     forgotTitle: "Dib u dhig furaha sirta",
     forgotDescription: "Geli email-kaaga, waxaan kuu soo diraynaa link aad ku dejiso furaha sirta cusub.",

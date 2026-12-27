@@ -238,7 +238,7 @@ export const ar: Messages = {
     verifyBanner: "أكّد بريدك الإلكتروني: أرسلنا رابطًا إلى {email}. تحتاجه قبل ربط واتساب.",
     verifyWait: "يرجى الانتظار دقيقة قبل إرسال رسالة أخرى.",
     openGmail: "افتح Gmail",
-    signupPerks: ["Pay by Mobile Money", "Ready in 10 minutes", "Cancel anytime"],
+    signupPerks: ["Ready in 10 minutes", "Cancel anytime"],
     forgot: "نسيت كلمة المرور؟",
     forgotTitle: "إعادة تعيين كلمة المرور",
     forgotDescription: "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.",
