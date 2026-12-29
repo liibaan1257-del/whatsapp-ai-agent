@@ -26,8 +26,13 @@ const COPY = {
     error: "Sorry, something went wrong. Please try again.",
     limit: "That's the demo limit 🙂 Create your own to keep going.",
     ctaTitle: "See how it works? 🎉",
-    ctaBody: "Get your own assistant answering customers 24/7 — ready in 10 minutes.",
-    ctaBtn: "Start now",
+    ctaBody: "Leave your name and WhatsApp — Liban will set up your own bot for free.",
+    ctaBtn: "Have Liban set it up",
+    namePh: "Your name",
+    waPh: "WhatsApp (e.g. 2526…)",
+    leadThanks: "Thank you! 🎉 Liban will message you on WhatsApp soon.",
+    leadErr: "Couldn't send. Please check your number and try again.",
+    orSignup: "or create it yourself →",
     note: "This is a live demo — the real bot runs on Claude AI.",
   },
   so: {
@@ -40,8 +45,13 @@ const COPY = {
     error: "Waan ka xumahay, wax baa khaldamay. Isku day mar kale.",
     limit: "Taasi waa xadka demo-ga 🙂 Samee kaaga si aad u sii wadato.",
     ctaTitle: "Waad aragtay sida ay u shaqeyso? 🎉",
-    ctaBody: "Hel kaaga oo macaamiishaada u jawaaba 24/7 — 10 daqiiqo gudahood.",
-    ctaBtn: "Bilow hadda",
+    ctaBody: "Ku reeb magacaaga iyo WhatsApp — Liban wuu kuu dejin doonaa kaaga BILAASH.",
+    ctaBtn: "Liban ha i soo dejiyo",
+    namePh: "Magacaaga",
+    waPh: "WhatsApp (tusaale 2526…)",
+    leadThanks: "Mahadsanid! 🎉 Liban wuu kugu soo diri doonaa WhatsApp dhawaan.",
+    leadErr: "Lama dirin. Hubi lambarkaaga, isku day mar kale.",
+    orSignup: "ama adiga samee →",
     note: "Kani waa demo dhab ah — botka wuxuu ku shaqeeyaa Claude AI.",
   },
 } as const;
@@ -61,6 +71,9 @@ export function DemoChat({ lang }: { lang: Locale }) {
   const [busy, setBusy] = useState(false);
   const [showCta, setShowCta] = useState(false);
   const [limited, setLimited] = useState(false);
+  const [leadName, setLeadName] = useState("");
+  const [leadWa, setLeadWa] = useState("");
+  const [leadStatus, setLeadStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const threadRef = useRef<HTMLDivElement>(null);
 
   const userTurns = messages.filter((m) => m.role === "user").length;
@@ -102,6 +115,24 @@ export function DemoChat({ lang }: { lang: Locale }) {
       setMessages((prev) => [...prev, { role: "assistant", content: t.error, time: stamp() }]);
     } finally {
       setBusy(false);
+    }
+  }
+
+  /** The visitor leaves their name + WhatsApp so the operator can follow up. */
+  async function submitLead() {
+    const wa = leadWa.replace(/[^0-9]/g, "");
+    if (wa.length < 7 || leadStatus === "sending") return;
+    setLeadStatus("sending");
+    const lastQuestion = [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
+    try {
+      const res = await fetch("/api/demo-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: leadName, whatsapp: wa, question: lastQuestion, lang }),
+      });
+      setLeadStatus(res.ok ? "done" : "error");
+    } catch {
+      setLeadStatus("error");
     }
   }
 
@@ -197,13 +228,57 @@ export function DemoChat({ lang }: { lang: Locale }) {
       {showCta ? (
         <div className="mt-3 rounded-2xl bg-gradient-to-br from-brand to-brand/80 p-4 text-center text-white shadow-lg">
           <h3 className="text-lg font-semibold">{t.ctaTitle}</h3>
-          <p className="mt-0.5 text-sm text-white/90">{t.ctaBody}</p>
-          <Link
-            href="/signup"
-            className="mt-3 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand hover:bg-emerald-50"
-          >
-            {t.ctaBtn} →
-          </Link>
+          {leadStatus === "done" ? (
+            <p className="mt-1 text-sm text-white/95">{t.leadThanks}</p>
+          ) : (
+            <>
+              <p className="mt-0.5 text-sm text-white/90">{t.ctaBody}</p>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submitLead();
+                }}
+                className="mt-3 flex flex-col gap-2"
+              >
+                <label htmlFor="lead_name" className="sr-only">
+                  {t.namePh}
+                </label>
+                <input
+                  id="lead_name"
+                  value={leadName}
+                  onChange={(e) => setLeadName(e.target.value)}
+                  placeholder={t.namePh}
+                  autoComplete="name"
+                  maxLength={80}
+                  className="w-full rounded-full border-0 bg-white/95 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-2 focus:outline-white"
+                />
+                <label htmlFor="lead_wa" className="sr-only">
+                  {t.waPh}
+                </label>
+                <input
+                  id="lead_wa"
+                  value={leadWa}
+                  onChange={(e) => setLeadWa(e.target.value)}
+                  placeholder={t.waPh}
+                  inputMode="tel"
+                  autoComplete="tel"
+                  maxLength={20}
+                  className="w-full rounded-full border-0 bg-white/95 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-2 focus:outline-white"
+                />
+                <button
+                  type="submit"
+                  disabled={leadStatus === "sending" || leadWa.replace(/[^0-9]/g, "").length < 7}
+                  className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand hover:bg-emerald-50 disabled:opacity-60"
+                >
+                  {t.ctaBtn}
+                </button>
+                {leadStatus === "error" ? <p className="text-xs text-white/90">{t.leadErr}</p> : null}
+              </form>
+              <Link href="/signup" className="mt-2 inline-block text-xs font-medium text-white/80 underline hover:text-white">
+                {t.orSignup}
+              </Link>
+            </>
+          )}
         </div>
       ) : null}
 
