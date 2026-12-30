@@ -220,6 +220,7 @@ export const fr: Messages = {
     createAccount: "Créer le compte",
     creatingAccount: "Création du compte…",
     yourName: "Votre nom",
+    businessName: "Nom de l'entreprise",
     whatsapp: "Numéro WhatsApp",
     whatsappHint: "Pour vous aider à la configuration. Avec l’indicatif du pays, ex. +33 6 12 34 56 78.",
     addWhatsappOptional: "Ajouter un numéro WhatsApp (facultatif)",

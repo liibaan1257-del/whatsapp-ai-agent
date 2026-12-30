@@ -221,6 +221,7 @@ export const ru: Messages = {
     createAccount: "Создать аккаунт",
     creatingAccount: "Создание аккаунта…",
     yourName: "Ваше имя",
+    businessName: "Название бизнеса",
     whatsapp: "Номер WhatsApp",
     whatsappHint: "Чтобы мы помогли с настройкой. С кодом страны, например +7 912 345 67 89.",
     addWhatsappOptional: "Добавить номер WhatsApp (необязательно)",

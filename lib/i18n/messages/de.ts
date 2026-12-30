@@ -220,6 +220,7 @@ export const de: Messages = {
     createAccount: "Konto erstellen",
     creatingAccount: "Konto wird erstellt…",
     yourName: "Ihr Name",
+    businessName: "Firmenname",
     whatsapp: "WhatsApp-Nummer",
     whatsappHint: "Damit wir Ihnen bei der Einrichtung helfen können. Mit Ländervorwahl, z. B. +49 151 2345678.",
     addWhatsappOptional: "WhatsApp-Nummer hinzufügen (optional)",

@@ -21,6 +21,7 @@ export function SignupForm() {
   const { m } = useI18n();
   const [state, action, pending] = useActionState<AuthState, FormData>(signup, {});
   const [email, setEmail] = useState("");
+  const [businessName, setBusinessName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
 
   if (state.notice) {
@@ -53,6 +54,17 @@ export function SignupForm() {
         required
         minLength={8}
         error={state.fieldErrors?.password}
+      />
+      <Field
+        id="businessName"
+        label={m.auth.businessName}
+        type="text"
+        autoComplete="organization"
+        required
+        maxLength={100}
+        value={businessName}
+        onChange={(e) => setBusinessName(e.target.value)}
+        error={state.fieldErrors?.businessName}
       />
       <div className="space-y-1">
         <Field
